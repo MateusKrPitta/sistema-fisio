@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import {
   Calendar,
   CheckCircle2,
@@ -1304,10 +1303,16 @@ export function EvaluationHistoryList({
                 <button
                   type="button"
                   onClick={(e) => handleEditWholeRecord(record, e)}
-                  className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-colors cursor-pointer"
+                  disabled={isLoadingThisRecord}
+                  className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-colors cursor-pointer disabled:opacity-50"
                   title="Editar Toda a Avaliação"
+                  aria-label="Editar Toda a Avaliação"
                 >
-                  <Edit3 className="w-4 h-4" />
+                  {isLoadingThisRecord ? (
+                    <Loader2 className="w-4 h-4 text-blue-600 animate-spin" />
+                  ) : (
+                    <Edit3 className="w-4 h-4" />
+                  )}
                 </button>
 
                 {isAdmin && (
@@ -1339,14 +1344,8 @@ export function EvaluationHistoryList({
             </div>
 
             {/* Accordion Body */}
-            <AnimatePresence>
-              {isExpanded && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  className="px-5 pb-6 sm:px-6 space-y-5 border-t border-slate-100 pt-5 bg-slate-50/40"
-                >
+            {isExpanded && (
+              <div className="px-4 pb-5 sm:px-6 sm:pb-6 space-y-5 border-t border-slate-100 pt-5 bg-slate-50/40">
                   {isLoadingThisRecord && !effectiveRecord.answers ? (
                     <div className="p-10 flex flex-col items-center justify-center space-y-3 text-slate-500 bg-white rounded-2xl border border-slate-200">
                       <Loader2 className="w-8 h-8 text-blue-600 animate-spin" />
@@ -1473,15 +1472,15 @@ export function EvaluationHistoryList({
                             key={scaleKey}
                             className={`bg-white rounded-2xl border transition-all ${
                               isEditingThisScale
-                                ? 'border-blue-500 shadow-md ring-2 ring-blue-500/20'
-                                : 'border-slate-200/90 shadow-2xs hover:border-slate-300'
-                            } overflow-hidden`}
+                                ? 'border-blue-500 shadow-md ring-2 ring-blue-500/20 overflow-visible'
+                                : 'border-slate-200/90 shadow-2xs hover:border-slate-300 overflow-hidden'
+                            }`}
                           >
                             {/* Scale Sub-Accordion Header */}
                             <div
                               onClick={(e) => toggleScaleCollapse(scaleKey, e)}
-                              className={`p-4 flex items-center justify-between gap-3 cursor-pointer transition-colors select-none ${
-                                isEditingThisScale ? 'bg-blue-50/40' : 'hover:bg-slate-50/80'
+                              className={`p-4 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 cursor-pointer transition-colors select-none ${
+                                isEditingThisScale ? 'bg-blue-50/40 rounded-t-2xl' : 'hover:bg-slate-50/80'
                               }`}
                             >
                               <div className="flex items-center space-x-3">
@@ -1546,16 +1545,9 @@ export function EvaluationHistoryList({
                               </div>
                             </div>
 
-                            {/* Scale Sub-Accordion Body */}
-                            <AnimatePresence initial={false}>
-                              {!isScaleCollapsed && (
-                                <motion.div
-                                  initial={{ opacity: 0, height: 0 }}
-                                  animate={{ opacity: 1, height: 'auto' }}
-                                  exit={{ opacity: 0, height: 0 }}
-                                  transition={{ duration: 0.2 }}
-                                  className="border-t border-slate-100 p-4 sm:p-5 bg-slate-50/40 space-y-4"
-                                >
+                            {/* Scale Sub-Accordion Body - sem height:auto animado para evitar clipping/glitches em tablets */}
+                            {!isScaleCollapsed && (
+                              <div className="border-t border-slate-100 p-4 sm:p-5 bg-slate-50/40 space-y-4">
                                   {(() => {
                                     const isMRCScale =
                                       (scale.title || '').toLowerCase().includes('força muscular') ||
@@ -1628,7 +1620,7 @@ export function EvaluationHistoryList({
                                             </span>
                                           </div>
 
-                                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                                             {scale.fields
                                               .filter((f: CustomField) => {
                                                 const labelLower = (f.label || '').toLowerCase();
@@ -1665,7 +1657,7 @@ export function EvaluationHistoryList({
                                                 return (
                                                   <div
                                                     key={fieldKey}
-                                                    className={isFullWidth ? 'col-span-1 md:col-span-2' : 'col-span-1'}
+                                                    className={isFullWidth ? 'col-span-1 lg:col-span-2' : 'col-span-1'}
                                                   >
                                                     <FieldRenderer
                                                       field={f}
@@ -1927,9 +1919,8 @@ export function EvaluationHistoryList({
                                       </div>
                                     );
                                   })()}
-                                </motion.div>
-                              )}
-                            </AnimatePresence>
+                              </div>
+                            )}
                           </div>
                         );
                       })}
@@ -1999,9 +1990,8 @@ export function EvaluationHistoryList({
                   )}
                     </>
                   )}
-                </motion.div>
-              )}
-            </AnimatePresence>
+              </div>
+            )}
           </div>
         );
       })}

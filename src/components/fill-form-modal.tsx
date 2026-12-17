@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { api } from '@/lib/api';
 import { useToast } from '@/components/toast-context';
 import { useAuth } from '@/context/auth-context';
@@ -207,7 +208,52 @@ export function FillFormModal({ isOpen, onClose, patient, onSuccess }: FillFormM
     setViewMode('fill');
   };
 
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isOpen]);
+
+  const safeParseOptions = (rawOptions: any): string[] => {
+    if (Array.isArray(rawOptions)) return rawOptions;
+    if (typeof rawOptions === 'string' && rawOptions.trim().length > 0) {
+      try {
+        const parsed = JSON.parse(rawOptions);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return rawOptions
+          .split('\n')
+          .map((s) => s.trim())
+          .filter(Boolean);
+      }
+    }
+    return [];
+  };
+
+  const safeParseImages = (rawImages: any, fallbackPhoto?: any): string[] => {
+    if (Array.isArray(rawImages) && rawImages.length > 0) return rawImages;
+    if (typeof rawImages === 'string' && rawImages.trim().length > 0) {
+      try {
+        const parsed = JSON.parse(rawImages);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      } catch {
+        return [rawImages];
+      }
+    }
+    return fallbackPhoto ? [fallbackPhoto] : [];
+  };
+
   const startEditEvaluation = (record: any, targetScale?: ScaleGroup) => {
+    if (!record) return;
     setEditingRecord(record);
     const recAnswers = parseAnswers(record.answers);
     const parsedMrc = parseMRCTestsFromAnswers(recAnswers);
@@ -216,13 +262,7 @@ export function FillFormModal({ isOpen, onClose, patient, onSuccess }: FillFormM
     }
     setAnswers(recAnswers);
     setNotes(record.notes || '');
-    setImages(
-      Array.isArray(record.images) && record.images.length > 0
-        ? record.images
-        : record.answers?.photoData
-        ? [record.answers.photoData]
-        : []
-    );
+    setImages(safeParseImages(record.images, recAnswers?.photoData));
 
     if (record.template) {
       setSelectedTemplate(record.template);
@@ -234,10 +274,10 @@ export function FillFormModal({ isOpen, onClose, patient, onSuccess }: FillFormM
       let allFields: CustomField[] = [];
       if (Array.isArray(record.template.modules) && record.template.modules.length > 0) {
         record.template.modules.forEach((mod: any) => {
-          (mod.fields || []).forEach((f: any) => {
+          (mod?.fields || []).forEach((f: any) => {
             allFields.push({
               ...f,
-              options: typeof f.options === 'string' ? JSON.parse(f.options) : f.options || [],
+              options: safeParseOptions(f.options),
               group: f.group || mod.name || detectScaleForField(f).scaleTitle,
             });
           });
@@ -245,7 +285,7 @@ export function FillFormModal({ isOpen, onClose, patient, onSuccess }: FillFormM
       } else if (Array.isArray(record.template.fields)) {
         allFields = (record.template.fields || []).map((f: any) => ({
           ...f,
-          options: typeof f.options === 'string' ? JSON.parse(f.options) : f.options || [],
+          options: safeParseOptions(f.options),
           group: f.group || detectScaleForField(f).scaleTitle,
         }));
       }
@@ -526,7 +566,7 @@ export function FillFormModal({ isOpen, onClose, patient, onSuccess }: FillFormM
     }
   };
 
-  if (!isOpen) return null;
+  if (!isOpen || !mounted) return null;
 
   const availablePresets = CLINICAL_PRESETS[moduleCategory] || [];
 
@@ -542,29 +582,29 @@ export function FillFormModal({ isOpen, onClose, patient, onSuccess }: FillFormM
     found.fields.push(f);
   });
 
-  return (
+  const modalContent = (
     <AnimatePresence>
       {isOpen && patient && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4 lg:p-6 overflow-hidden">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-3 md:p-4 lg:p-6 overflow-hidden">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute inset-0 bg-slate-950/75 backdrop-blur-sm transition-all"
+            className="absolute inset-0 bg-slate-950/75 sm:backdrop-blur-xs transition-opacity"
             onClick={onClose}
           />
 
-        {/* Modal Window */}
+        {/* Modal Window - sem transform permanente para evitar tela branca no compositor GPU de tablets */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.97, y: 15 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.97, y: 15 }}
-          transition={{ duration: 0.25, ease: 'easeOut' }}
-          className="relative bg-white dark:bg-slate-900 rounded-none sm:rounded-3xl shadow-2xl w-full max-w-5xl max-h-screen sm:max-h-[94vh] h-full sm:h-[92vh] flex flex-col overflow-hidden border-0 sm:border border-slate-200/90 dark:border-slate-800 z-10"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18, ease: 'easeOut' }}
+          className="relative bg-white dark:bg-slate-900 rounded-none sm:rounded-3xl shadow-2xl w-full max-w-5xl h-[100dvh] max-h-[100dvh] sm:h-[92dvh] sm:max-h-[94dvh] flex flex-col overflow-hidden border-0 sm:border border-slate-200/90 dark:border-slate-800 z-10"
         >
-          {/* Header Bar - Sticky & Mobile First com Botão Fechar Sempre Visível */}
-          <div className="px-3.5 sm:px-6 py-3 sm:py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2.5 sm:gap-4 bg-white dark:bg-slate-900 shrink-0 shadow-xs sticky top-0 z-20">
+          {/* Header Bar - Fixo no topo do flex container (sem sticky, evitando glitch de repaint em iPad/tablet) */}
+          <div className="px-3.5 sm:px-6 py-3 sm:py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2.5 sm:gap-4 bg-white dark:bg-slate-900 shrink-0 shadow-xs z-20">
             <div className="flex items-center space-x-2.5 sm:space-x-3.5 min-w-0 flex-1">
               <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center font-black text-sm sm:text-lg shadow-md shadow-blue-500/20 shrink-0">
                 {(patient?.fullName || patient?.name || 'P').charAt(0).toUpperCase()}
@@ -632,7 +672,7 @@ export function FillFormModal({ isOpen, onClose, patient, onSuccess }: FillFormM
 
           {/* VIEW MODE 1: HISTÓRICO DE AVALIAÇÕES */}
           {viewMode === 'history' && (
-            <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 bg-slate-50/60 dark:bg-slate-950 space-y-5">
+            <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6 lg:p-8 bg-slate-50/60 dark:bg-slate-950 space-y-5">
               {loading ? (
                 <div className="py-24 flex flex-col items-center justify-center text-slate-400 space-y-3">
                   <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
@@ -697,7 +737,7 @@ export function FillFormModal({ isOpen, onClose, patient, onSuccess }: FillFormM
 
           {/* VIEW MODE 2: PREENCHIMENTO DE NOVA AVALIAÇÃO / REAVALIAÇÃO */}
           {viewMode === 'fill' && (
-            <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 bg-slate-100/60 dark:bg-slate-950 space-y-6">
+            <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3.5 sm:p-5 lg:p-8 bg-slate-100/60 dark:bg-slate-950 space-y-6">
               {loading ? (
                 <div className="py-24 flex flex-col items-center justify-center text-slate-500 space-y-3">
                   <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
@@ -930,13 +970,13 @@ export function FillFormModal({ isOpen, onClose, patient, onSuccess }: FillFormM
                           key={scaleGroup.groupName || scaleIdx}
                           className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden"
                         >
-                          <div className="bg-slate-900 dark:bg-slate-950 text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800">
-                            <div className="flex items-center space-x-3.5">
-                              <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white font-black text-xs shadow-sm">
+                          <div className="bg-slate-900 dark:bg-slate-950 text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800">
+                            <div className="flex items-center space-x-3.5 min-w-0">
+                              <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white font-black text-xs shadow-sm shrink-0">
                                 {scaleIdx + 1}
                               </div>
-                              <div>
-                                <h4 className="font-bold text-sm sm:text-base text-white tracking-tight">
+                              <div className="min-w-0">
+                                <h4 className="font-bold text-sm sm:text-base text-white tracking-tight break-words">
                                   {scaleGroup.groupName}
                                 </h4>
                                 <span className="text-[11px] text-slate-400 font-mono uppercase tracking-wider">
@@ -945,7 +985,7 @@ export function FillFormModal({ isOpen, onClose, patient, onSuccess }: FillFormM
                               </div>
                             </div>
 
-                            <div className="flex items-center space-x-3">
+                            <div className="flex items-center flex-wrap gap-2 sm:gap-3 shrink-0">
                               {isBarthel && (
                                 <div className="flex items-center space-x-2.5 bg-slate-800/90 dark:bg-slate-900 px-3.5 py-1.5 rounded-xl border border-slate-700">
                                   <div className="text-right">
@@ -993,9 +1033,9 @@ export function FillFormModal({ isOpen, onClose, patient, onSuccess }: FillFormM
                             </div>
                           </div>
 
-                          <div className="p-6 sm:p-7 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                          <div className="p-4 sm:p-5 lg:p-7 grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
                             {isPREP2 && prep2Calc && (
-                              <div className="col-span-1 md:col-span-2 rounded-2xl bg-gradient-to-r from-blue-950/40 via-slate-900/60 to-indigo-950/40 border border-blue-500/30 p-4 sm:p-5 shadow-inner">
+                              <div className="col-span-1 lg:col-span-2 rounded-2xl bg-gradient-to-r from-blue-950/40 via-slate-900/60 to-indigo-950/40 border border-blue-500/30 p-4 sm:p-5 shadow-inner">
                                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-blue-500/20">
                                   <div>
                                     <div className="flex items-center space-x-2">
@@ -1074,7 +1114,7 @@ export function FillFormModal({ isOpen, onClose, patient, onSuccess }: FillFormM
                                 return (
                                   <div
                                     key={answerKey}
-                                    className={isFullWidth ? 'col-span-1 md:col-span-2' : 'col-span-1'}
+                                    className={isFullWidth ? 'col-span-1 lg:col-span-2' : 'col-span-1'}
                                   >
                                     <FieldRenderer
                                       field={f}
@@ -1190,4 +1230,6 @@ export function FillFormModal({ isOpen, onClose, patient, onSuccess }: FillFormM
       )}
     </AnimatePresence>
   );
+
+  return createPortal(modalContent, document.body);
 }
