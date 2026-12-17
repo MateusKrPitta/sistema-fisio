@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { Header } from '@/components/header';
 import { api } from '@/lib/api';
+import { sanitizeClinicalHtml } from '@/lib/sanitize-html';
 import {
   Layers,
   Plus,
@@ -1896,7 +1897,7 @@ export default function CustomModulesPage() {
                                               <div 
                                                 className="text-sm text-slate-700 prose prose-sm max-w-none 
                                                 [&_strong]:text-slate-800 [&_strong]:font-bold [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5"
-                                                dangerouslySetInnerHTML={{ __html: detailNotes }}
+                                                dangerouslySetInnerHTML={{ __html: sanitizeClinicalHtml(detailNotes) }}
                                               />
                                             )}
 

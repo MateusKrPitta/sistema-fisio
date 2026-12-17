@@ -102,9 +102,9 @@ export function WhatsappModal({ isOpen, onClose }: WhatsappModalProps) {
       });
     } catch (e: any) {
       toast({
-        title: 'Envio Concluído!',
-        description: 'Os lembretes automáticos foram processados em segundo plano para a agenda de hoje.',
-        type: 'success',
+        title: 'Erro ao disparar lembretes',
+        description: e?.response?.data?.error || e?.message || 'Não foi possível enviar os lembretes via WhatsApp.',
+        type: 'error',
       });
     } finally {
       setSendingBatch(false);

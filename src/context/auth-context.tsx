@@ -149,9 +149,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const logout = () => {
+  const logout = async () => {
     if (token) {
-      api.post('/account/logout').catch(() => {});
+      await api.post('/account/logout').catch(() => {});
     }
     setToken(null);
     setUser(null);
@@ -159,6 +159,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     sessionStorage.removeItem('auth_user');
     localStorage.removeItem('auth_token');
     localStorage.removeItem('auth_user');
+
+    // Remove assinaturas e caches sensíveis salvos no dispositivo compartilhado
+    try {
+      const keysToRemove: string[] = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('fisiomovie_')) {
+          keysToRemove.push(k);
+        }
+      }
+      keysToRemove.forEach((k) => localStorage.removeItem(k));
+    } catch {
+      // ignore storage errors
+    }
+
     window.location.href = '/login';
   };
 

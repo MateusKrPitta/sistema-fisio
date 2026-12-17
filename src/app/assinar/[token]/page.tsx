@@ -62,10 +62,11 @@ export default function SignEvaluationPublicPage() {
   // Signer inputs
   const [signerName, setSignerName] = useState('');
   const [signerCpf, setSignerCpf] = useState('');
-  const [termsAccepted, setTermsAccepted] = useState(true);
+  const [termsAccepted, setTermsAccepted] = useState(false);
 
   // Canvas state
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const lastCanvasWidthRef = useRef<number>(0);
   const [isDrawing, setIsDrawing] = useState(false);
   const [hasDrawn, setHasDrawn] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -101,15 +102,21 @@ export default function SignEvaluationPublicPage() {
       .finally(() => setLoading(false));
   }, [token]);
 
-  // Initialize Canvas resolution
-  const setupCanvas = () => {
+  // Initialize Canvas resolution (preserves drawn signature on mobile scroll/address-bar resize)
+  const setupCanvas = (force = false) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
     const rect = canvas.getBoundingClientRect();
+    if (!force && lastCanvasWidthRef.current > 0 && Math.abs(rect.width - lastCanvasWidthRef.current) < 2) {
+      return;
+    }
+
+    const previousDataUrl = hasDrawn && canvas.width > 0 && canvas.height > 0 ? canvas.toDataURL('image/png') : null;
     const dpr = window.devicePixelRatio || 1;
+    lastCanvasWidthRef.current = rect.width;
 
     canvas.width = rect.width * dpr;
     canvas.height = rect.height * dpr;
@@ -119,18 +126,27 @@ export default function SignEvaluationPublicPage() {
     ctx.lineWidth = 2.5;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
+
+    if (previousDataUrl) {
+      const img = new Image();
+      img.onload = () => {
+        ctx.drawImage(img, 0, 0, rect.width, rect.height);
+      };
+      img.src = previousDataUrl;
+    }
   };
 
   useEffect(() => {
     if (!loading && !signedSuccess && evaluation) {
       // Delay slightly for DOM render
       const t = setTimeout(() => {
-        setupCanvas();
+        setupCanvas(true);
       }, 100);
-      window.addEventListener('resize', setupCanvas);
+      const handleResize = () => setupCanvas(false);
+      window.addEventListener('resize', handleResize);
       return () => {
         clearTimeout(t);
-        window.removeEventListener('resize', setupCanvas);
+        window.removeEventListener('resize', handleResize);
       };
     }
   }, [loading, signedSuccess, evaluation]);
@@ -576,7 +592,15 @@ export default function SignEvaluationPublicPage() {
                   <input
                     type="text"
                     value={signerCpf}
-                    onChange={(e) => setSignerCpf(e.target.value)}
+                    onChange={(e) => {
+                      const digits = e.target.value.replace(/\D/g, '').slice(0, 11);
+                      const formatted = digits
+                        .replace(/(\d{3})(\d)/, '$1.$2')
+                        .replace(/(\d{3})(\d)/, '$1.$2')
+                        .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+                      setSignerCpf(formatted);
+                    }}
+                    maxLength={14}
                     placeholder="000.000.000-00"
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 font-mono font-semibold focus:bg-white focus:border-blue-500 focus:outline-none"
                   />

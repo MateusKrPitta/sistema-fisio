@@ -110,16 +110,24 @@ export function EvolutionReportModal({
   const [isDrawing, setIsDrawing] = useState(false);
   const [hasDrawn, setHasDrawn] = useState(false);
 
-  // Load saved signature from localStorage on mount or when professional changes
+  // Load saved signature from localStorage strictly scoped to the current professional
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const cleanName = professionalName.trim().toLowerCase().replace(/\s+/g, '_');
-    const key = cleanName ? `fisiomovie_signature_${cleanName}` : 'fisiomovie_default_signature';
-    const saved = localStorage.getItem(key) || localStorage.getItem('fisiomovie_default_signature');
+    if (!cleanName) {
+      setSignatureImage(null);
+      setSignatureDate(null);
+      return;
+    }
+    const key = `fisiomovie_signature_${cleanName}`;
+    const saved = localStorage.getItem(key);
     if (saved) {
       setSignatureImage(saved);
-      const savedDate = localStorage.getItem(`${key}_date`) || localStorage.getItem('fisiomovie_default_signature_date');
+      const savedDate = localStorage.getItem(`${key}_date`);
       setSignatureDate(savedDate || new Date().toLocaleString('pt-BR'));
+    } else {
+      setSignatureImage(null);
+      setSignatureDate(null);
     }
   }, [professionalName]);
 
@@ -247,11 +255,11 @@ export function EvolutionReportModal({
     if (rememberSignature) {
       try {
         const cleanName = professionalName.trim().toLowerCase().replace(/\s+/g, '_');
-        const key = cleanName ? `fisiomovie_signature_${cleanName}` : 'fisiomovie_default_signature';
-        localStorage.setItem(key, dataUrl);
-        localStorage.setItem(`${key}_date`, nowStr);
-        localStorage.setItem('fisiomovie_default_signature', dataUrl);
-        localStorage.setItem('fisiomovie_default_signature_date', nowStr);
+        if (cleanName) {
+          const key = `fisiomovie_signature_${cleanName}`;
+          localStorage.setItem(key, dataUrl);
+          localStorage.setItem(`${key}_date`, nowStr);
+        }
       } catch (err) {
         console.warn('Não foi possível salvar assinatura no localStorage:', err);
       }

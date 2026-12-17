@@ -1,10 +1,10 @@
 // Service Worker para FisMovie PWA (Lightweight & Safe)
-const CACHE_NAME = 'fismovie-pwa-v2';
+const CACHE_NAME = 'fismovie-pwa-v3';
 const OFFLINE_URL = '/offline';
 
 const PRECACHE_ASSETS = [
   '/offline',
-  '/manifest.json',
+  '/manifest.webmanifest',
   '/favicon.ico',
   '/icons/icon-192x192.png',
   '/icons/icon-512x512.png',

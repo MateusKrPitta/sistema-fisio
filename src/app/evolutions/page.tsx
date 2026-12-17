@@ -3,6 +3,7 @@
 import React, { useEffect, useState, useRef, Suspense } from 'react';
 import { Header } from '@/components/header';
 import { api } from '@/lib/api';
+import { sanitizeClinicalHtml } from '@/lib/sanitize-html';
 import {
   Search,
   Loader2,
@@ -907,7 +908,7 @@ function EvolutionsContent() {
                                       <div
                                         className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 prose prose-sm max-w-none 
                                         [&_strong]:text-slate-900 dark:[&_strong]:text-slate-100 [&_strong]:font-bold [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 leading-relaxed"
-                                        dangerouslySetInnerHTML={{ __html: detailNotes }}
+                                        dangerouslySetInnerHTML={{ __html: sanitizeClinicalHtml(detailNotes) }}
                                       />
                                     )}
 

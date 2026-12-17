@@ -3,6 +3,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Header } from '@/components/header';
 import { api } from '@/lib/api';
+import { sanitizeClinicalHtml, htmlToPlainTextSafe } from '@/lib/sanitize-html';
 import Link from 'next/link';
 import { CustomSelect, SelectOption } from '@/components/custom-select';
 import {
@@ -646,14 +647,10 @@ export default function AppointmentsPage() {
   const handleCopyEvolutionNotes = async () => {
     let textToCopy = evolutionEditorRef.current?.innerText?.trim() || '';
     if (!textToCopy && evolutionNotes) {
-      const tempDiv = document.createElement('div');
-      tempDiv.innerHTML = evolutionNotes;
-      textToCopy = (tempDiv.innerText || tempDiv.textContent || '').trim();
+      textToCopy = htmlToPlainTextSafe(evolutionNotes);
     }
     if (!textToCopy && selectedApp?.notes) {
-      const tempDiv = document.createElement('div');
-      tempDiv.innerHTML = selectedApp.notes;
-      textToCopy = (tempDiv.innerText || tempDiv.textContent || '').trim();
+      textToCopy = htmlToPlainTextSafe(selectedApp.notes);
     }
 
     if (!textToCopy) {
@@ -755,7 +752,8 @@ export default function AppointmentsPage() {
     }
 
     setIsSavingEvolution(true);
-    const contentToSave = evolutionEditorRef.current?.innerHTML || evolutionNotes;
+    const rawContent = evolutionEditorRef.current?.innerHTML || evolutionNotes;
+    const contentToSave = sanitizeClinicalHtml(rawContent);
 
     try {
       await api.put(`/appointments/${selectedApp.id}`, {
@@ -799,47 +797,60 @@ export default function AppointmentsPage() {
     setShowModal(true);
   };
 
-  const handleUpdateStatus = (newStatus: string) => {
+  const handleUpdateStatus = async (newStatus: string) => {
     if (!selectedApp) return;
+    const previousApp = selectedApp;
     const updated = { ...selectedApp, status: newStatus };
     if (newStatus === 'Atendido' || newStatus === 'Presença confirmada') {
       updated.financialRecord = { ...(updated.financialRecord || {}), status: 'baixado' };
     }
-    
+
     setAppointments((prev) => prev.map((a) => (a.id === selectedApp.id ? updated : a)));
     setSelectedApp(updated);
 
     let statusApiValue = 'pendente';
     if (newStatus === 'Agendado') statusApiValue = 'pendente';
     else if (newStatus === 'Presença confirmada') statusApiValue = 'confirmado';
-    else if (newStatus === 'Atendido') statusApiValue = 'finalizado';
+    else if (newStatus === 'Atendido' || newStatus === 'Finalizado') statusApiValue = 'finalizado';
     else if (newStatus === 'Faltou') statusApiValue = 'ausente';
     else if (newStatus === 'Faltou (com aviso prévio)') statusApiValue = 'desmarcado';
     else if (newStatus === 'Faltou (sem aviso prévio)') statusApiValue = 'ausente';
     else if (newStatus === 'Não atendido (Sem cobrança)') statusApiValue = 'cancelado';
 
-    api.put(`/appointments/${selectedApp.id}`, { status: statusApiValue }).catch(() => {});
-
-    toast({
-      title: 'Status e Financeiro Atualizados!',
-      description: `Atendimento de ${selectedApp.patientName} alterado para "${newStatus}".`,
-      type: 'info',
-    });
+    try {
+      await api.put(`/appointments/${selectedApp.id}`, { status: statusApiValue });
+      toast({
+        title: 'Status e Financeiro Atualizados!',
+        description: `Atendimento de ${selectedApp.patientName} alterado para "${newStatus}".`,
+        type: 'info',
+      });
+    } catch (err: any) {
+      setAppointments((prev) => prev.map((a) => (a.id === previousApp.id ? previousApp : a)));
+      setSelectedApp(previousApp);
+      toast({
+        title: 'Erro ao atualizar status',
+        description: err?.response?.data?.error || err?.message || 'Não foi possível atualizar o atendimento.',
+        type: 'error',
+      });
+    }
   };
 
-  const handleGiveBaixa = (app: Appointment) => {
-    api.post(`/appointments/${app.id}/baixa`, { paymentMethod: 'pix' })
-      .then(() => {
-        handleUpdateStatus('Atendido');
-        toast({
-          title: 'Baixa Financeira Efetuada!',
-          description: `Atendimento de ${app.patientName} foi baixado e concluído no Financeiro.`,
-          type: 'success',
-        });
-      })
-      .catch(() => {
-        handleUpdateStatus('Finalizado');
+  const handleGiveBaixa = async (app: Appointment) => {
+    try {
+      await api.post(`/appointments/${app.id}/baixa`, { paymentMethod: 'pix' });
+      await handleUpdateStatus('Atendido');
+      toast({
+        title: 'Baixa Financeira Efetuada!',
+        description: `Atendimento de ${app.patientName} foi baixado e concluído no Financeiro.`,
+        type: 'success',
       });
+    } catch (err: any) {
+      toast({
+        title: 'Erro na Baixa Financeira',
+        description: err?.response?.data?.error || err?.message || 'Não foi possível concluir a baixa financeira.',
+        type: 'error',
+      });
+    }
   };
 
   const handleDeleteAppointment = (id: number | string) => {

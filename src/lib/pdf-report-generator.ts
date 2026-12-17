@@ -172,7 +172,7 @@ export function generateClinicalReportPdf({
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10);
   doc.setTextColor(15, 23, 42);
-  doc.text(`PACIENTE: ${patient.name.toUpperCase()}`, margin + 4, currentY + 7);
+  doc.text(`PACIENTE: ${sanitizeForPdf(patient.name.toUpperCase())}`, margin + 4, currentY + 7);
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8.5);
@@ -191,13 +191,15 @@ export function generateClinicalReportPdf({
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(12);
     doc.setTextColor(darkTextColor[0], darkTextColor[1], darkTextColor[2]);
-    doc.text(`${selectedSession.sessionTitle.toUpperCase()} • ${selectedSession.formattedDate}`, margin + 6, currentY + 5);
+    doc.text(`${sanitizeForPdf(selectedSession.sessionTitle.toUpperCase())} - ${sanitizeForPdf(selectedSession.formattedDate)}`, margin + 6, currentY + 5);
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8.5);
     doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
     doc.text(
-      `Fisioterapeuta Avaliador: ${selectedSession.evaluatorName}${selectedSession.evaluatorCrefito ? ` (CREFITO: ${selectedSession.evaluatorCrefito})` : ''} | Status: ${selectedSession.isSigned ? 'Assinado pelo Paciente' : 'Assinatura Pendente'}`,
+      sanitizeForPdf(
+        `Fisioterapeuta Avaliador: ${selectedSession.evaluatorName}${selectedSession.evaluatorCrefito ? ` (CREFITO: ${selectedSession.evaluatorCrefito})` : ''} | Status: ${selectedSession.isSigned ? 'Assinado pelo Paciente' : 'Assinatura Pendente'}`
+      ),
       margin + 6,
       currentY + 10
     );
@@ -216,13 +218,13 @@ export function generateClinicalReportPdf({
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(9);
       doc.setTextColor(30, 58, 138);
-      doc.text(`${scIdx + 1}. ${scale.scaleTitle} (${scale.category})`, margin + 3, currentY + 5.5);
+      doc.text(sanitizeForPdf(`${scIdx + 1}. ${scale.scaleTitle} (${scale.category})`), margin + 3, currentY + 5.5);
 
       if (scale.scoreSummary) {
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(8.5);
         doc.setTextColor(15, 23, 42);
-        doc.text(`Resultado: ${scale.scoreSummary}`, pageWidth - margin - 4, currentY + 5.5, { align: 'right' });
+        doc.text(sanitizeForPdf(`Resultado: ${scale.scoreSummary}`), pageWidth - margin - 4, currentY + 5.5, { align: 'right' });
       }
 
       currentY += 10;
@@ -231,13 +233,13 @@ export function generateClinicalReportPdf({
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(8);
         doc.setTextColor(71, 85, 105);
-        doc.text(`Classificação Clínica: ${scale.clinicalInterpretation}`, margin + 3, currentY);
+        doc.text(sanitizeForPdf(`Classificação Clínica: ${scale.clinicalInterpretation}`), margin + 3, currentY);
         currentY += 5;
       }
 
       // Items table for this scale
       const tableHead = [['Parâmetro / Teste Avaliado', 'Resultado Obtido']];
-      const tableBody = scale.items.map((it) => [it.label, `${it.value} ${it.unit || ''}`.trim()]);
+      const tableBody = scale.items.map((it) => [sanitizeForPdf(it.label), sanitizeForPdf(`${it.value} ${it.unit || ''}`.trim())]);
 
       autoTable(doc, {
         startY: currentY,
@@ -642,7 +644,7 @@ export function generateEvolutionReportPdf({
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10.5);
   doc.setTextColor(15, 23, 42);
-  doc.text(`PACIENTE: ${patient.name.toUpperCase()}`, margin + 4, currentY + 7);
+  doc.text(`PACIENTE: ${sanitizeForPdf(patient.name.toUpperCase())}`, margin + 4, currentY + 7);
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8);

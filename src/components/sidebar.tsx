@@ -40,7 +40,7 @@ export function Sidebar() {
   const { user } = useAuth();
   const { isMobileMenuOpen, closeMobileMenu } = useLayout();
 
-  const userRole = user?.role || 'clinic_admin';
+  const userRole = user?.role || 'physiotherapist';
 
   // Build navigation groups based on role
   const getNavGroups = (): NavGroup[] => {

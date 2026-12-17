@@ -36,10 +36,11 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
 
   const isSigningPage = pathname?.startsWith('/assinar');
   const isEvaluationPage = pathname?.startsWith('/avaliacao');
+  const isOfflinePage = pathname === '/offline';
   const isAuthPage = pathname === '/login' || pathname === '/register';
-  const isPublicPage = isAuthPage || isSigningPage || isEvaluationPage;
+  const isPublicPage = isAuthPage || isSigningPage || isEvaluationPage || isOfflinePage;
 
-  // Route protection
+  // Route & RBAC protection
   useEffect(() => {
     if (!isLoading) {
       if (!token && !isPublicPage) {
@@ -52,6 +53,30 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
         }
       } else if (token && user?.role === 'superadmin' && pathname === '/') {
         router.replace('/admin');
+      } else if (token && user?.role) {
+        const isSuperadminOnly = pathname?.startsWith('/admin');
+        const isAdminOnly =
+          pathname?.startsWith('/financial') ||
+          pathname?.startsWith('/financeiro') ||
+          pathname?.startsWith('/team') ||
+          pathname?.startsWith('/equipe') ||
+          pathname?.startsWith('/subscription') ||
+          pathname?.startsWith('/assinatura');
+        const isClinicalOnly =
+          pathname?.startsWith('/evolutions') ||
+          pathname?.startsWith('/evolucoes') ||
+          pathname?.startsWith('/custom-forms') ||
+          pathname?.startsWith('/avaliacoes') ||
+          pathname?.startsWith('/reports') ||
+          pathname?.startsWith('/relatorios');
+
+        if (isSuperadminOnly && user.role !== 'superadmin') {
+          router.replace('/');
+        } else if (isAdminOnly && user.role !== 'superadmin' && user.role !== 'clinic_admin') {
+          router.replace('/');
+        } else if (isClinicalOnly && user.role === 'secretary') {
+          router.replace('/');
+        }
       }
     }
   }, [isLoading, token, isPublicPage, isAuthPage, user, pathname, router]);
@@ -59,8 +84,8 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
   const toggleMobileMenu = () => setIsMobileMenuOpen((prev) => !prev);
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
-  // Public standalone pages for patient (no sidebar, full scrollable view)
-  if (isSigningPage || isEvaluationPage) {
+  // Public standalone pages for patient or offline fallback (no sidebar, full scrollable view)
+  if (isSigningPage || isEvaluationPage || isOfflinePage) {
     return <main className="min-h-screen w-full bg-slate-50 overflow-y-auto">{children}</main>;
   }
 
