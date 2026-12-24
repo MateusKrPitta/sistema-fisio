@@ -1184,12 +1184,12 @@ export function EvaluationHistoryList({
         return (
           <div
             key={record.id}
-            className="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden transition-all hover:border-slate-300"
+            className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden transition-all hover:border-slate-300 dark:hover:border-slate-700"
           >
             {/* Header Accordion */}
             <div
               onClick={() => handleToggleAccordion(record)}
-              className="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer hover:bg-slate-50/70 transition-colors select-none"
+              className="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition-colors select-none"
             >
               <div className="flex items-center space-x-3.5">
                 <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center font-black text-sm shadow-xs shrink-0">
@@ -1198,7 +1198,7 @@ export function EvaluationHistoryList({
 
                 <div className="space-y-1 min-w-0">
                   <div className="flex items-center flex-wrap gap-2">
-                    <h4 className="font-extrabold text-sm sm:text-base text-slate-900">
+                    <h4 className="font-extrabold text-sm sm:text-base text-slate-900 dark:text-slate-100">
                       {formRecords.length - index === 1
                         ? '1ª Avaliação Inicial'
                         : `${formRecords.length - index}ª Reavaliação`}
@@ -1209,15 +1209,15 @@ export function EvaluationHistoryList({
                     </span>
                   </div>
 
-                  <div className="flex items-center flex-wrap gap-2 text-xs text-slate-500">
+                  <div className="flex items-center flex-wrap gap-2 text-xs text-slate-500 dark:text-slate-400">
                     <span
                       className={`inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
                         isSigned
-                          ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
-                          : 'bg-amber-50 text-amber-800 border-amber-300'
+                          ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800'
+                          : 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-800'
                       }`}
                     >
-                      {isSigned ? <CheckCircle2 className="w-3 h-3 text-emerald-600" /> : <Clock className="w-3 h-3 text-amber-600" />}
+                      {isSigned ? <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" /> : <Clock className="w-3 h-3 text-amber-600 dark:text-amber-400" />}
                       <span>{isSigned ? 'Assinatura Registrada' : 'Assinatura Pendente'}</span>
                     </span>
 
@@ -1265,7 +1265,7 @@ export function EvaluationHistoryList({
                     <button
                       type="button"
                       onClick={(e) => handleCopySignLink(e, sigToken)}
-                      className="p-2 text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-colors cursor-pointer border border-slate-200 bg-white shadow-2xs"
+                      className="p-2 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-2xs"
                       title="Copiar link para o paciente assinar"
                     >
                       <Link2 className="w-4 h-4" />
@@ -1275,7 +1275,7 @@ export function EvaluationHistoryList({
                       onClick={(e) =>
                         handleSendWhatsApp(e, sigToken, patient?.fullName || patient?.name, patient?.phone)
                       }
-                      className="p-2 text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 rounded-xl transition-colors cursor-pointer border border-emerald-200 bg-emerald-50/50 shadow-2xs"
+                      className="p-2 text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 rounded-xl transition-colors cursor-pointer border border-emerald-200 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/40 shadow-2xs"
                       title="Enviar link de assinatura via WhatsApp"
                     >
                       <MessageSquare className="w-4 h-4" />
@@ -1345,11 +1345,11 @@ export function EvaluationHistoryList({
 
             {/* Accordion Body */}
             {isExpanded && (
-              <div className="px-4 pb-5 sm:px-6 sm:pb-6 space-y-5 border-t border-slate-100 pt-5 bg-slate-50/40">
+              <div className="px-4 pb-5 sm:px-6 sm:pb-6 space-y-5 border-t border-slate-100 dark:border-slate-800 pt-5 bg-slate-50/40 dark:bg-slate-950/40">
                   {isLoadingThisRecord && !effectiveRecord.answers ? (
-                    <div className="p-10 flex flex-col items-center justify-center space-y-3 text-slate-500 bg-white rounded-2xl border border-slate-200">
+                    <div className="p-10 flex flex-col items-center justify-center space-y-3 text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
                       <Loader2 className="w-8 h-8 text-blue-600 animate-spin" />
-                      <span className="text-xs font-bold text-slate-700">Carregando detalhes clínicos e escalas da avaliação...</span>
+                      <span className="text-xs font-bold text-slate-700 dark:text-slate-200">Carregando detalhes clínicos e escalas da avaliação...</span>
                       <span className="text-[11px] text-slate-400">Buscando dados sob demanda para máxima performance</span>
                     </div>
                   ) : (
@@ -1358,8 +1358,8 @@ export function EvaluationHistoryList({
                   <div
                     className={`p-4 rounded-2xl border flex items-center justify-between gap-3 ${
                       isSigned
-                        ? 'bg-emerald-50/60 border-emerald-200/80 text-emerald-900'
-                        : 'bg-amber-50/60 border-amber-200/80 text-amber-900'
+                        ? 'bg-emerald-50/60 dark:bg-emerald-950/40 border-emerald-200/80 dark:border-emerald-800/60 text-emerald-900 dark:text-emerald-200'
+                        : 'bg-amber-50/60 dark:bg-amber-950/40 border-amber-200/80 dark:border-amber-800/60 text-amber-900 dark:text-amber-200'
                     }`}
                   >
                     <div className="flex items-center space-x-3">
@@ -1389,11 +1389,11 @@ export function EvaluationHistoryList({
 
                   {/* If signed, signature image */}
                   {isSigned && (record.signatureImage || record.signature_image) && (
-                    <div className="bg-white p-4 rounded-2xl border border-slate-200 space-y-2">
+                    <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
                       <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
                         Assinatura Digital Gravada:
                       </span>
-                      <div className="bg-slate-50 p-3 rounded-xl border border-slate-200/80 flex items-center justify-start">
+                      <div className="bg-white p-3 rounded-xl border border-slate-200/80 flex items-center justify-start">
                         <img
                           src={record.signatureImage || record.signature_image}
                           alt="Assinatura do Paciente"
@@ -1405,12 +1405,12 @@ export function EvaluationHistoryList({
 
                   {/* Attached Photos / Evidences */}
                   {recordImages.length > 0 && (
-                    <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-3">
-                      <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                    <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs space-y-3">
+                      <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
                         <div className="flex items-center space-x-2">
                           <div className="w-2.5 h-2.5 rounded-full bg-blue-600"></div>
-                          <h5 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                            <Camera className="w-3.5 h-3.5 text-blue-600" />
+                          <h5 className="text-xs font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wider flex items-center gap-1.5">
+                            <Camera className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
                             Fotos e Evidências ({recordImages.length})
                           </h5>
                         </div>
@@ -1427,7 +1427,7 @@ export function EvaluationHistoryList({
                               setLightboxImages(recordImages);
                               setLightboxIndex(imgIdx);
                             }}
-                            className="group relative aspect-4/3 rounded-xl overflow-hidden bg-slate-950/5 border border-slate-200 cursor-pointer hover:shadow-md hover:border-blue-400 transition-all"
+                            className="group relative aspect-4/3 rounded-xl overflow-hidden bg-slate-950/5 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer hover:shadow-md hover:border-blue-400 transition-all"
                           >
                             <img
                               src={imgUrl}
@@ -1436,8 +1436,8 @@ export function EvaluationHistoryList({
                               loading="lazy"
                             />
                             <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/30 flex items-center justify-center transition-colors">
-                              <span className="opacity-0 group-hover:opacity-100 bg-white/90 backdrop-blur-xs text-slate-900 px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 shadow-sm transition-opacity">
-                                <Eye className="w-3 h-3 text-blue-600" />
+                              <span className="opacity-0 group-hover:opacity-100 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xs text-slate-900 dark:text-slate-100 px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 shadow-sm transition-opacity">
+                                <Eye className="w-3 h-3 text-blue-600 dark:text-blue-400" />
                                 Ampliar
                               </span>
                             </div>
@@ -1451,9 +1451,9 @@ export function EvaluationHistoryList({
                   )}
 
                   {record.notes && (
-                    <div className="bg-blue-50/60 border border-blue-200 rounded-2xl p-4 text-xs">
-                      <span className="font-bold text-blue-950 block mb-1">Observações do Fisioterapeuta:</span>
-                      <p className="text-slate-700 whitespace-pre-wrap">{stripHtml(record.notes)}</p>
+                    <div className="bg-blue-50/60 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/60 rounded-2xl p-4 text-xs">
+                      <span className="font-bold text-blue-950 dark:text-blue-300 block mb-1">Observações do Fisioterapeuta:</span>
+                      <p className="text-slate-700 dark:text-slate-200 whitespace-pre-wrap">{stripHtml(record.notes)}</p>
                     </div>
                   )}
 
@@ -1470,17 +1470,17 @@ export function EvaluationHistoryList({
                         return (
                           <div
                             key={scaleKey}
-                            className={`bg-white rounded-2xl border transition-all ${
+                            className={`bg-white dark:bg-slate-900 rounded-2xl border transition-all ${
                               isEditingThisScale
                                 ? 'border-blue-500 shadow-md ring-2 ring-blue-500/20 overflow-visible'
-                                : 'border-slate-200/90 shadow-2xs hover:border-slate-300 overflow-hidden'
+                                : 'border-slate-200/90 dark:border-slate-800 shadow-2xs hover:border-slate-300 dark:hover:border-slate-700 overflow-hidden'
                             }`}
                           >
                             {/* Scale Sub-Accordion Header */}
                             <div
                               onClick={(e) => toggleScaleCollapse(scaleKey, e)}
                               className={`p-4 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 cursor-pointer transition-colors select-none ${
-                                isEditingThisScale ? 'bg-blue-50/40 rounded-t-2xl' : 'hover:bg-slate-50/80'
+                                isEditingThisScale ? 'bg-blue-50/40 dark:bg-blue-950/30 rounded-t-2xl' : 'hover:bg-slate-50/80 dark:hover:bg-slate-800/50'
                               }`}
                             >
                               <div className="flex items-center space-x-3">
@@ -1491,7 +1491,7 @@ export function EvaluationHistoryList({
                                 ></div>
                                 <div>
                                   <div className="flex items-center gap-2">
-                                    <h5 className="text-xs sm:text-sm font-extrabold text-slate-800 uppercase tracking-wide">
+                                    <h5 className="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-100 uppercase tracking-wide">
                                       {scale.title}
                                     </h5>
                                     {isEditingThisScale && (
@@ -1528,18 +1528,18 @@ export function EvaluationHistoryList({
                                   <button
                                     type="button"
                                     onClick={(e) => handleStartEditScale(record, scale, e)}
-                                    className="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer border border-transparent hover:border-blue-200"
+                                    className="p-1.5 text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer border border-transparent hover:border-blue-200 dark:hover:border-slate-700"
                                     title={`Editar ${scale.title}`}
                                   >
                                     <Edit3 className="w-4 h-4" />
                                   </button>
                                 ) : null}
 
-                                <div className="p-1 text-slate-400 hover:text-slate-600 rounded-lg">
+                                <div className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg">
                                   {isScaleCollapsed ? (
-                                    <ChevronDown className="w-4 h-4 text-slate-500" />
+                                    <ChevronDown className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                                   ) : (
-                                    <ChevronUp className="w-4 h-4 text-blue-600" />
+                                    <ChevronUp className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                                   )}
                                 </div>
                               </div>
@@ -1547,7 +1547,7 @@ export function EvaluationHistoryList({
 
                             {/* Scale Sub-Accordion Body - sem height:auto animado para evitar clipping/glitches em tablets */}
                             {!isScaleCollapsed && (
-                              <div className="border-t border-slate-100 p-4 sm:p-5 bg-slate-50/40 space-y-4">
+                              <div className="border-t border-slate-100 dark:border-slate-800 p-4 sm:p-5 bg-slate-50/40 dark:bg-slate-950/40 space-y-4">
                                   {(() => {
                                     const isMRCScale =
                                       (scale.title || '').toLowerCase().includes('força muscular') ||
@@ -1558,12 +1558,12 @@ export function EvaluationHistoryList({
                                       if (isMRCScale) {
                                         return (
                                           <div className="space-y-4">
-                                            <div className="bg-blue-50/80 border border-blue-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-blue-950">
+                                            <div className="bg-blue-50/80 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-blue-950 dark:text-blue-200">
                                               <span className="font-bold flex items-center gap-1.5">
-                                                <Edit3 className="w-3.5 h-3.5 text-blue-600" />
+                                                <Edit3 className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
                                                 Editando respostas de: {scale.title}
                                               </span>
-                                              <span className="text-[11px] text-blue-700">
+                                              <span className="text-[11px] text-blue-700 dark:text-blue-300">
                                                 Altere os valores e clique em Salvar abaixo.
                                               </span>
                                             </div>
@@ -1576,12 +1576,12 @@ export function EvaluationHistoryList({
                                             />
 
                                             {/* Bottom Toolbar inside this scale */}
-                                            <div className="flex items-center justify-end space-x-2 pt-3 border-t border-slate-200">
+                                            <div className="flex items-center justify-end space-x-2 pt-3 border-t border-slate-200 dark:border-slate-700">
                                               <button
                                                 type="button"
                                                 onClick={handleCancelEditScale}
                                                 disabled={savingScale}
-                                                className="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer disabled:opacity-50"
+                                                className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer disabled:opacity-50"
                                               >
                                                 Cancelar
                                               </button>
@@ -1610,12 +1610,12 @@ export function EvaluationHistoryList({
 
                                       return (
                                         <div className="space-y-4">
-                                          <div className="bg-blue-50/80 border border-blue-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-blue-950">
+                                          <div className="bg-blue-50/80 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-blue-950 dark:text-blue-200">
                                             <span className="font-bold flex items-center gap-1.5">
-                                              <Edit3 className="w-3.5 h-3.5 text-blue-600" />
+                                              <Edit3 className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
                                               Editando respostas de: {scale.title}
                                             </span>
-                                            <span className="text-[11px] text-blue-700">
+                                            <span className="text-[11px] text-blue-700 dark:text-blue-300">
                                               Altere os valores e clique em Salvar abaixo.
                                             </span>
                                           </div>
@@ -1682,12 +1682,12 @@ export function EvaluationHistoryList({
                                           </div>
 
                                           {/* Bottom Toolbar inside this scale */}
-                                          <div className="flex items-center justify-end space-x-2 pt-3 border-t border-slate-200">
+                                          <div className="flex items-center justify-end space-x-2 pt-3 border-t border-slate-200 dark:border-slate-700">
                                             <button
                                               type="button"
                                               onClick={handleCancelEditScale}
                                               disabled={savingScale}
-                                              className="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer disabled:opacity-50"
+                                              className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer disabled:opacity-50"
                                             >
                                               Cancelar
                                             </button>
@@ -1724,7 +1724,7 @@ export function EvaluationHistoryList({
                                       return (
                                         <div className="space-y-4">
                                           {mrcTests.length === 0 ? (
-                                            <div className="p-4 bg-slate-50 border border-dashed border-slate-200 rounded-xl text-center text-xs text-slate-400">
+                                            <div className="p-4 bg-slate-50 dark:bg-slate-800/50 border border-dashed border-slate-200 dark:border-slate-700 rounded-xl text-center text-xs text-slate-400">
                                               Nenhum movimento avaliado registrado nesta escala.
                                             </div>
                                           ) : (
@@ -1738,10 +1738,10 @@ export function EvaluationHistoryList({
                                                     : t.movement || `Movimento #${tIdx + 1}`;
 
                                                 const cardBorder = isRightSide
-                                                  ? 'bg-blue-50/25 border-blue-200 shadow-2xs'
+                                                  ? 'bg-blue-50/25 dark:bg-blue-950/30 border-blue-200 dark:border-blue-800/60 shadow-2xs'
                                                   : isLeftSide
-                                                  ? 'bg-purple-50/25 border-purple-200 shadow-2xs'
-                                                  : 'bg-white border-slate-200 shadow-2xs';
+                                                  ? 'bg-purple-50/25 dark:bg-purple-950/30 border-purple-200 dark:border-purple-800/60 shadow-2xs'
+                                                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 shadow-2xs';
 
                                                 return (
                                                   <div
@@ -1753,19 +1753,19 @@ export function EvaluationHistoryList({
                                                         <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">
                                                           Movimento #{tIdx + 1}
                                                         </span>
-                                                        <h6 className="font-extrabold text-slate-800 text-xs sm:text-sm">
+                                                        <h6 className="font-extrabold text-slate-800 dark:text-slate-100 text-xs sm:text-sm">
                                                           {movName}
                                                         </h6>
                                                       </div>
 
                                                       <div className="flex items-center space-x-1.5 shrink-0">
                                                         {isRightSide && (
-                                                          <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-blue-100 text-blue-800 border border-blue-200">
+                                                          <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
                                                             Direito (D)
                                                           </span>
                                                         )}
                                                         {isLeftSide && (
-                                                          <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-purple-100 text-purple-800 border border-purple-200">
+                                                          <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-purple-100 dark:bg-purple-950 text-purple-800 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
                                                             Esquerdo (E)
                                                           </span>
                                                         )}
@@ -1773,16 +1773,16 @@ export function EvaluationHistoryList({
                                                     </div>
 
                                                     {/* Score & Observation */}
-                                                    <div className="space-y-2 pt-2 border-t border-slate-100">
+                                                    <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
                                                       <div className="flex items-center justify-between">
-                                                        <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wide">
+                                                        <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wide">
                                                           Grau de Força:
                                                         </span>
                                                         <span
                                                           className={`font-black text-xs px-2.5 py-0.5 rounded-lg ${
                                                             isLeftSide
-                                                              ? 'bg-purple-100 text-purple-900 border border-purple-200'
-                                                              : 'bg-blue-100 text-blue-900 border border-blue-200'
+                                                              ? 'bg-purple-100 dark:bg-purple-950/60 text-purple-900 dark:text-purple-200 border border-purple-200 dark:border-purple-800'
+                                                              : 'bg-blue-100 dark:bg-blue-950/60 text-blue-900 dark:text-blue-200 border border-blue-200 dark:border-blue-800'
                                                           }`}
                                                         >
                                                           {t.score ? t.score : 'Não pontuado'}
@@ -1790,14 +1790,14 @@ export function EvaluationHistoryList({
                                                       </div>
 
                                                       <div className="flex items-center justify-between">
-                                                        <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wide">
+                                                        <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wide">
                                                           Observação:
                                                         </span>
                                                         <span
                                                           className={`text-[10px] font-extrabold px-2 py-0.5 rounded-md ${
                                                             t.observation === 'Sim'
-                                                              ? 'bg-amber-100 text-amber-900 border border-amber-200'
-                                                              : 'bg-slate-100 text-slate-700 border border-slate-200'
+                                                              ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800'
+                                                              : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
                                                           }`}
                                                         >
                                                           {t.observation === 'Sim' ? 'Sim' : 'Não'}
@@ -1805,7 +1805,7 @@ export function EvaluationHistoryList({
                                                       </div>
 
                                                       {t.observation === 'Sim' && t.observationText && (
-                                                        <div className="p-2 bg-amber-50/70 border border-amber-200/80 rounded-lg text-[11px] text-amber-950 font-medium">
+                                                        <div className="p-2 bg-amber-50/70 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60 rounded-lg text-[11px] text-amber-950 dark:text-amber-200 font-medium">
                                                           <strong>Obs:</strong> {t.observationText}
                                                         </div>
                                                       )}
@@ -1817,11 +1817,11 @@ export function EvaluationHistoryList({
                                           )}
 
                                           {generalNotes && (
-                                            <div className="p-3.5 bg-white border border-slate-200 rounded-xl text-xs space-y-1">
-                                              <span className="font-bold text-slate-700 block">
+                                            <div className="p-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs space-y-1">
+                                              <span className="font-bold text-slate-700 dark:text-slate-200 block">
                                                 Observações Gerais de Força Muscular:
                                               </span>
-                                              <p className="text-slate-600 whitespace-pre-wrap">{generalNotes}</p>
+                                              <p className="text-slate-600 dark:text-slate-300 whitespace-pre-wrap">{generalNotes}</p>
                                             </div>
                                           )}
                                         </div>
@@ -1857,11 +1857,11 @@ export function EvaluationHistoryList({
 
                                           const cardBg = hasAns
                                             ? isRightSide
-                                              ? 'bg-blue-50/25 border-blue-200/90 shadow-2xs'
+                                              ? 'bg-blue-50/25 dark:bg-blue-950/30 border-blue-200/90 dark:border-blue-800/60 shadow-2xs'
                                               : isLeftSide
-                                              ? 'bg-purple-50/25 border-purple-200/90 shadow-2xs'
-                                              : 'bg-white border-slate-200 shadow-2xs'
-                                            : 'bg-slate-50/50 border-dashed border-slate-200 opacity-60';
+                                              ? 'bg-purple-50/25 dark:bg-purple-950/30 border-purple-200/90 dark:border-purple-800/60 shadow-2xs'
+                                              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 shadow-2xs'
+                                            : 'bg-slate-50/50 dark:bg-slate-800/30 border-dashed border-slate-200 dark:border-slate-700 opacity-60';
 
                                           return (
                                             <div
@@ -1871,21 +1871,21 @@ export function EvaluationHistoryList({
                                               } p-4 rounded-xl border text-xs flex flex-col justify-between space-y-2 ${cardBg}`}
                                             >
                                               <div className="flex items-start justify-between gap-2">
-                                                <span className="text-[11px] font-bold text-slate-700 leading-snug">
+                                                <span className="text-[11px] font-bold text-slate-700 dark:text-slate-200 leading-snug">
                                                   {f.label}
                                                 </span>
                                                 {isRightSide && (
-                                                  <span className="shrink-0 px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-blue-100 text-blue-800 border border-blue-200">
+                                                  <span className="shrink-0 px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
                                                     Direito (D)
                                                   </span>
                                                 )}
                                                 {isLeftSide && (
-                                                  <span className="shrink-0 px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-purple-100 text-purple-800 border border-purple-200">
+                                                  <span className="shrink-0 px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-purple-100 dark:bg-purple-950 text-purple-800 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
                                                     Esquerdo (E)
                                                   </span>
                                                 )}
                                               </div>
-                                              <div className="font-black text-slate-900 text-sm">
+                                              <div className="font-black text-slate-900 dark:text-slate-100 text-sm">
                                                 {hasAns ? (
                                                   Array.isArray(ansVal) ? (
                                                     <div className="flex flex-wrap gap-1.5">
@@ -1902,8 +1902,8 @@ export function EvaluationHistoryList({
                                                     <span
                                                       className={
                                                         isLeftSide
-                                                          ? 'text-purple-950 bg-purple-50 border border-purple-200 px-3 py-1 rounded-xl inline-block'
-                                                          : 'text-blue-950 bg-blue-50 border border-blue-200 px-3 py-1 rounded-xl inline-block'
+                                                          ? 'text-purple-950 dark:text-purple-200 bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800 px-3 py-1 rounded-xl inline-block'
+                                                          : 'text-blue-950 dark:text-blue-200 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 px-3 py-1 rounded-xl inline-block'
                                                       }
                                                     >
                                                       {`${ansVal} ${f.unit || ''}`}
@@ -1930,16 +1930,16 @@ export function EvaluationHistoryList({
                     <div className="space-y-4">
                       {/* 1. Pain Map Standard Record */}
                       {(recAnswers.evaluationType === 'pain_map' || Array.isArray(recAnswers.markers)) && (
-                        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
-                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs space-y-4">
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
                             <div className="flex items-center space-x-2">
                               <div className="w-2.5 h-2.5 rounded-full bg-red-600"></div>
-                              <h5 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
+                              <h5 className="text-xs font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wider">
                                 Mapeamento Anatômico e Pontos de Dor (Body Map)
                               </h5>
                             </div>
                             {recAnswers.painScale !== undefined && (
-                              <span className="text-xs font-black text-red-600 bg-red-50 border border-red-200 px-3 py-1 rounded-xl">
+                              <span className="text-xs font-black text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 px-3 py-1 rounded-xl">
                                 Intensidade EVA: {recAnswers.painScale}/10
                               </span>
                             )}
@@ -1952,9 +1952,9 @@ export function EvaluationHistoryList({
                           />
 
                           {recAnswers.painCharacteristics && (
-                            <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-xs">
-                              <span className="font-bold text-slate-700 block mb-1">Características e Irradiação:</span>
-                              <p className="text-slate-600">{recAnswers.painCharacteristics}</p>
+                            <div className="bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-700 text-xs">
+                              <span className="font-bold text-slate-700 dark:text-slate-200 block mb-1">Características e Irradiação:</span>
+                              <p className="text-slate-600 dark:text-slate-300">{recAnswers.painCharacteristics}</p>
                             </div>
                           )}
                         </div>
@@ -1962,26 +1962,26 @@ export function EvaluationHistoryList({
 
                       {/* 2. Anamnese Standard Record */}
                       {(recAnswers.qp || recAnswers.hda || recAnswers.hmp) && (
-                        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-3">
-                          <h5 className="text-xs font-bold text-slate-800 uppercase tracking-wider border-b border-slate-100 pb-2">
+                        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs space-y-3">
+                          <h5 className="text-xs font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wider border-b border-slate-100 dark:border-slate-800 pb-2">
                             Anamnese Clínica
                           </h5>
                           {recAnswers.qp && (
-                            <div className="text-xs bg-slate-50 p-3 rounded-xl border border-slate-200/70">
-                              <span className="font-bold text-slate-700 block mb-0.5">Queixa Principal (QP):</span>
-                              <p className="text-slate-600">{recAnswers.qp}</p>
+                            <div className="text-xs bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl border border-slate-200/70 dark:border-slate-700">
+                              <span className="font-bold text-slate-700 dark:text-slate-200 block mb-0.5">Queixa Principal (QP):</span>
+                              <p className="text-slate-600 dark:text-slate-300">{recAnswers.qp}</p>
                             </div>
                           )}
                           {recAnswers.hda && (
-                            <div className="text-xs bg-slate-50 p-3 rounded-xl border border-slate-200/70">
-                              <span className="font-bold text-slate-700 block mb-0.5">História da Doença Atual (HDA):</span>
-                              <p className="text-slate-600">{recAnswers.hda}</p>
+                            <div className="text-xs bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl border border-slate-200/70 dark:border-slate-700">
+                              <span className="font-bold text-slate-700 dark:text-slate-200 block mb-0.5">História da Doença Atual (HDA):</span>
+                              <p className="text-slate-600 dark:text-slate-300">{recAnswers.hda}</p>
                             </div>
                           )}
                           {recAnswers.hmp && (
-                            <div className="text-xs bg-slate-50 p-3 rounded-xl border border-slate-200/70">
-                              <span className="font-bold text-slate-700 block mb-0.5">História Médica Pregressa (HMP):</span>
-                              <p className="text-slate-600">{recAnswers.hmp}</p>
+                            <div className="text-xs bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl border border-slate-200/70 dark:border-slate-700">
+                              <span className="font-bold text-slate-700 dark:text-slate-200 block mb-0.5">História Médica Pregressa (HMP):</span>
+                              <p className="text-slate-600 dark:text-slate-300">{recAnswers.hmp}</p>
                             </div>
                           )}
                         </div>

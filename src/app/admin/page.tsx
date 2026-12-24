@@ -779,25 +779,25 @@ export default function AdminCompaniesPage() {
     switch (role) {
       case 'clinic_admin':
         return (
-          <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+          <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
             👑 Administrador da Clínica
           </span>
         );
       case 'physiotherapist':
         return (
-          <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+          <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
             🩺 Fisioterapeuta
           </span>
         );
       case 'secretary':
         return (
-          <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
             📋 Secretária(o)
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
+          <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
             {role}
           </span>
         );
@@ -1298,75 +1298,75 @@ export default function AdminCompaniesPage() {
                     <div className="space-y-4">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div className="sm:col-span-2">
-                          <label className="block text-xs font-bold text-slate-700 mb-1">Nome da Empresa / Clínica *</label>
+                          <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Nome da Empresa / Clínica *</label>
                           <input
                             type="text"
                             required
                             placeholder="Ex: Clínica Fisioterapia e Saúde"
                             value={companyName}
                             onChange={(e) => setCompanyName(e.target.value)}
-                            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
+                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-xs font-bold text-slate-700 mb-1">CNPJ</label>
+                          <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">CNPJ</label>
                           <input
                             type="text"
                             placeholder="00.000.000/0001-00"
                             value={cnpj}
                             onChange={(e) => setCnpj(maskCnpj(e.target.value))}
-                            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
+                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-xs font-bold text-slate-700 mb-1">Nº CREFITO (Clínica / Resp.)</label>
+                          <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Nº CREFITO (Clínica / Resp.)</label>
                           <input
                             type="text"
                             placeholder="Ex: 123456-F"
                             value={crefito}
                             onChange={(e) => setCrefito(maskCrefito(e.target.value))}
-                            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
+                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-xs font-bold text-slate-700 mb-1">E-mail Comercial</label>
+                          <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">E-mail Comercial</label>
                           <input
                             type="email"
                             placeholder="contato@clinica.com.br"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
+                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-xs font-bold text-slate-700 mb-1">Telefone / WhatsApp</label>
+                          <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Telefone / WhatsApp</label>
                           <input
                             type="text"
                             placeholder="(11) 99999-9999"
                             value={phone}
                             onChange={(e) => setPhone(maskPhone(e.target.value))}
-                            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
+                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
                           />
                         </div>
 
                         <div className="sm:col-span-2">
-                          <label className="block text-xs font-bold text-slate-700 mb-1">Endereço Completo</label>
+                          <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Endereço Completo</label>
                           <input
                             type="text"
                             placeholder="Av. Paulista, 1000, Sala 101 - Bela Vista, São Paulo - SP"
                             value={address}
                             onChange={(e) => setAddress(e.target.value)}
-                            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
+                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
                           />
                         </div>
 
                         {/* Seleção do Plano da Clínica */}
                         <div className="sm:col-span-2 pt-2">
-                          <label className="block text-xs font-bold text-slate-700 mb-2 flex items-center justify-between">
+                          <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-2 flex items-center justify-between">
                             <span className="flex items-center space-x-1.5">
                               <Sparkles className="w-4 h-4 text-amber-500" />
                               <span>Plano de Assinatura e Limites de Acesso *</span>
@@ -1382,21 +1382,21 @@ export default function AdminCompaniesPage() {
                               }}
                               className={`relative p-3.5 rounded-2xl border-2 cursor-pointer transition-all ${
                                 plan === 'bronze'
-                                  ? 'border-orange-500 bg-orange-50/60 shadow-xs ring-2 ring-orange-500/20'
-                                  : 'border-slate-200 bg-white hover:border-slate-300'
+                                  ? 'border-orange-500 bg-orange-50/60 dark:bg-orange-950/40 shadow-xs ring-2 ring-orange-500/20'
+                                  : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 hover:border-slate-300 dark:hover:border-slate-600'
                               }`}
                             >
                               <div className="flex items-center justify-between mb-1.5">
-                                <span className="text-sm font-extrabold text-orange-900 flex items-center space-x-1.5">
+                                <span className="text-sm font-extrabold text-orange-900 dark:text-orange-300 flex items-center space-x-1.5">
                                   <span>🥉</span>
                                   <span>Bronze</span>
                                 </span>
                                 {plan === 'bronze' && (
-                                  <CheckCircle2 className="w-4 h-4 text-orange-600" />
+                                  <CheckCircle2 className="w-4 h-4 text-orange-600 dark:text-orange-400" />
                                 )}
                               </div>
-                              <p className="text-[11px] font-bold text-slate-800">1 Fisioterapeuta</p>
-                              <p className="text-[10px] text-slate-500 mt-0.5">Clínica individual / Solo. Não inclui secretária.</p>
+                              <p className="text-[11px] font-bold text-slate-800 dark:text-slate-100">1 Fisioterapeuta</p>
+                              <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Clínica individual / Solo. Não inclui secretária.</p>
                             </div>
 
                             {/* Prata */}
@@ -1408,21 +1408,21 @@ export default function AdminCompaniesPage() {
                               }}
                               className={`relative p-3.5 rounded-2xl border-2 cursor-pointer transition-all ${
                                 plan === 'silver'
-                                  ? 'border-slate-600 bg-slate-100 shadow-xs ring-2 ring-slate-500/20'
-                                  : 'border-slate-200 bg-white hover:border-slate-300'
+                                  ? 'border-slate-600 dark:border-slate-400 bg-slate-100 dark:bg-slate-800 shadow-xs ring-2 ring-slate-500/20'
+                                  : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 hover:border-slate-300 dark:hover:border-slate-600'
                               }`}
                             >
                               <div className="flex items-center justify-between mb-1.5">
-                                <span className="text-sm font-extrabold text-slate-900 flex items-center space-x-1.5">
+                                <span className="text-sm font-extrabold text-slate-900 dark:text-slate-100 flex items-center space-x-1.5">
                                   <span>🥈</span>
                                   <span>Prata</span>
                                 </span>
                                 {plan === 'silver' && (
-                                  <CheckCircle2 className="w-4 h-4 text-slate-700" />
+                                  <CheckCircle2 className="w-4 h-4 text-slate-700 dark:text-slate-200" />
                                 )}
                               </div>
-                              <p className="text-[11px] font-bold text-slate-800">Até 3 Fisioterapeutas</p>
-                              <p className="text-[10px] text-slate-500 mt-0.5">+ 1 Secretária(o) inclusa.</p>
+                              <p className="text-[11px] font-bold text-slate-800 dark:text-slate-100">Até 3 Fisioterapeutas</p>
+                              <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">+ 1 Secretária(o) inclusa.</p>
                             </div>
 
                             {/* Ouro */}
@@ -1434,35 +1434,35 @@ export default function AdminCompaniesPage() {
                               }}
                               className={`relative p-3.5 rounded-2xl border-2 cursor-pointer transition-all ${
                                 plan === 'gold'
-                                  ? 'border-amber-500 bg-amber-50/70 shadow-xs ring-2 ring-amber-500/20'
-                                  : 'border-slate-200 bg-white hover:border-slate-300'
+                                  ? 'border-amber-500 bg-amber-50/70 dark:bg-amber-950/40 shadow-xs ring-2 ring-amber-500/20'
+                                  : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 hover:border-slate-300 dark:hover:border-slate-600'
                               }`}
                             >
                               <div className="flex items-center justify-between mb-1.5">
-                                <span className="text-sm font-extrabold text-amber-900 flex items-center space-x-1.5">
+                                <span className="text-sm font-extrabold text-amber-900 dark:text-amber-300 flex items-center space-x-1.5">
                                   <span>🥇</span>
                                   <span>Ouro</span>
                                 </span>
                                 {plan === 'gold' && (
-                                  <CheckCircle2 className="w-4 h-4 text-amber-600" />
+                                  <CheckCircle2 className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                                 )}
                               </div>
-                              <p className="text-[11px] font-bold text-amber-950">Acessos Ilimitados</p>
-                              <p className="text-[10px] text-slate-500 mt-0.5">Fisioterapeutas e secretárias ilimitados.</p>
+                              <p className="text-[11px] font-bold text-amber-950 dark:text-amber-200">Acessos Ilimitados</p>
+                              <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Fisioterapeutas e secretárias ilimitados.</p>
                             </div>
                           </div>
                         </div>
 
                         <div>
-                          <label className="block text-xs font-bold text-slate-700 mb-1.5">Status da Empresa</label>
-                          <div className="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+                          <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">Status da Empresa</label>
+                          <div className="grid grid-cols-3 gap-1.5 bg-slate-100 dark:bg-slate-950 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
                             <button
                               type="button"
                               onClick={() => setStatus('active')}
                               className={`py-2 px-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center space-x-1.5 cursor-pointer ${
                                 status === 'active'
-                                  ? 'bg-white text-emerald-700 shadow-xs border border-slate-200/60'
-                                  : 'text-slate-500 hover:text-slate-800'
+                                  ? 'bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 shadow-xs border border-slate-200/60 dark:border-slate-700'
+                                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                               }`}
                             >
                               <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
@@ -1473,8 +1473,8 @@ export default function AdminCompaniesPage() {
                               onClick={() => setStatus('inactive')}
                               className={`py-2 px-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center space-x-1.5 cursor-pointer ${
                                 status === 'inactive'
-                                  ? 'bg-white text-slate-700 shadow-xs border border-slate-200/60'
-                                  : 'text-slate-500 hover:text-slate-800'
+                                  ? 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 shadow-xs border border-slate-200/60 dark:border-slate-700'
+                                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                               }`}
                             >
                               <span className="w-2 h-2 rounded-full bg-slate-400"></span>
@@ -1485,8 +1485,8 @@ export default function AdminCompaniesPage() {
                               onClick={() => setStatus('suspended')}
                               className={`py-2 px-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center space-x-1.5 cursor-pointer ${
                                 status === 'suspended'
-                                  ? 'bg-white text-rose-700 shadow-xs border border-slate-200/60'
-                                  : 'text-slate-500 hover:text-slate-800'
+                                  ? 'bg-white dark:bg-slate-800 text-rose-700 dark:text-rose-400 shadow-xs border border-slate-200/60 dark:border-slate-700'
+                                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                               }`}
                             >
                               <span className="w-2 h-2 rounded-full bg-rose-500"></span>
@@ -1496,16 +1496,16 @@ export default function AdminCompaniesPage() {
                         </div>
 
                         <div>
-                          <label className="block text-xs font-bold text-slate-700 mb-1">Logo da Empresa</label>
+                          <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Logo da Empresa</label>
                           <div className="flex items-center space-x-3">
-                            <div className="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 overflow-hidden">
+                            <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0 overflow-hidden">
                               {logoUrl ? (
                                 <img src={logoUrl} alt="Logo" className="w-full h-full object-cover" />
                               ) : (
                                 <Building2 className="w-5 h-5 text-slate-400" />
                               )}
                             </div>
-                            <label className="flex-1 cursor-pointer bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 flex items-center justify-center space-x-2 transition-colors">
+                            <label className="flex-1 cursor-pointer bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-center space-x-2 transition-colors">
                               <Upload className="w-4 h-4" />
                               <span>Selecionar Imagem</span>
                               <input type="file" accept="image/*" onChange={handleLogoUpload} className="hidden" />
@@ -1514,7 +1514,7 @@ export default function AdminCompaniesPage() {
                               <button
                                 type="button"
                                 onClick={() => setLogoUrl('')}
-                                className="p-2 text-red-500 hover:bg-red-50 rounded-xl"
+                                className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/50 rounded-xl"
                                 title="Remover logo"
                               >
                                 <Trash2 className="w-4 h-4" />
@@ -1527,39 +1527,39 @@ export default function AdminCompaniesPage() {
 
                     {/* Conta do Administrador da Empresa (Apenas na Criação) */}
                     {!editingCompany && (
-                      <div className="space-y-4 pt-4 border-t border-slate-100">
-                        <h4 className="text-xs font-extrabold uppercase tracking-wider text-blue-600 flex items-center space-x-2">
+                      <div className="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+                        <h4 className="text-xs font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400 flex items-center space-x-2">
                           <ShieldCheck className="w-4 h-4" />
                           <span>2. Credenciais do Administrador Inicial</span>
                         </h4>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div>
-                            <label className="block text-xs font-bold text-slate-700 mb-1">Nome do Administrador *</label>
+                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Nome do Administrador *</label>
                             <input
                               type="text"
                               required
                               placeholder="Dr. João Silva"
                               value={adminName}
                               onChange={(e) => setAdminName(e.target.value)}
-                              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
+                              className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
                             />
                           </div>
 
                           <div>
-                            <label className="block text-xs font-bold text-slate-700 mb-1">E-mail de Acesso *</label>
+                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">E-mail de Acesso *</label>
                             <input
                               type="email"
                               required
                               placeholder="admin@clinica.com.br"
                               value={adminEmail}
                               onChange={(e) => setAdminEmail(e.target.value)}
-                              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
+                              className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
                             />
                           </div>
 
                           <div>
-                            <label className="block text-xs font-bold text-slate-700 mb-1">Senha de Acesso *</label>
+                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Senha de Acesso *</label>
                             <div className="relative">
                               <input
                                 type={showAdminPassword ? 'text' : 'password'}
@@ -1567,12 +1567,12 @@ export default function AdminCompaniesPage() {
                                 placeholder="••••••••"
                                 value={adminPassword}
                                 onChange={(e) => setAdminPassword(e.target.value)}
-                                className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-3.5 pr-10 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
+                                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl pl-3.5 pr-10 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
                               />
                               <button
                                 type="button"
                                 onClick={() => setShowAdminPassword(!showAdminPassword)}
-                                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-hidden p-1 transition-colors cursor-pointer"
+                                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 focus:outline-hidden p-1 transition-colors cursor-pointer"
                                 tabIndex={-1}
                                 title={showAdminPassword ? "Ocultar senha" : "Ver senha"}
                               >
@@ -1582,35 +1582,35 @@ export default function AdminCompaniesPage() {
                           </div>
 
                           <div>
-                            <label className="block text-xs font-bold text-slate-700 mb-1">Nº CREFITO Individual</label>
+                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Nº CREFITO Individual</label>
                             <input
                               type="text"
                               placeholder="Ex: 987654-F"
                               value={adminCrefito}
                               onChange={(e) => setAdminCrefito(maskCrefito(e.target.value))}
-                              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
+                              className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
                             />
                           </div>
 
                           <div>
-                            <label className="block text-xs font-bold text-slate-700 mb-1">CPF / CNPJ</label>
+                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">CPF / CNPJ</label>
                             <input
                               type="text"
                               placeholder="000.000.000-00"
                               value={adminCpfCnpj}
                               onChange={(e) => setAdminCpfCnpj(maskCpfCnpj(e.target.value))}
-                              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
+                              className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
                             />
                           </div>
 
                           <div>
-                            <label className="block text-xs font-bold text-slate-700 mb-1">Telefone / WhatsApp</label>
+                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Telefone / WhatsApp</label>
                             <input
                               type="text"
                               placeholder="(11) 98888-8888"
                               value={adminPhone}
                               onChange={(e) => setAdminPhone(maskPhone(e.target.value))}
-                              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
+                              className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
                             />
                           </div>
                         </div>
@@ -1619,16 +1619,16 @@ export default function AdminCompaniesPage() {
 
                     {/* Fisioterapeutas Iniciais (Opcional na Criação) */}
                     {!editingCompany && (
-                      <div className="space-y-4 pt-4 border-t border-slate-100">
+                      <div className="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800">
                         <div className="flex items-center justify-between">
-                          <h4 className="text-xs font-extrabold uppercase tracking-wider text-blue-600 flex items-center space-x-2">
+                          <h4 className="text-xs font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400 flex items-center space-x-2">
                             <Users className="w-4 h-4" />
                             <span>3. Profissionais Iniciais da Clínica (Opcional)</span>
                           </h4>
                           <button
                             type="button"
                             onClick={handleAddPhysioRow}
-                            className="text-xs font-bold text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-xl flex items-center space-x-1 transition-colors cursor-pointer"
+                            className="text-xs font-bold text-blue-600 dark:text-blue-300 hover:text-blue-700 dark:hover:text-blue-200 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 px-3 py-1.5 rounded-xl flex items-center space-x-1 transition-colors cursor-pointer"
                           >
                             <PlusCircle className="w-3.5 h-3.5" />
                             <span>+ Adicionar Profissional</span>
@@ -1636,15 +1636,15 @@ export default function AdminCompaniesPage() {
                         </div>
 
                         {physios.length === 0 ? (
-                          <p className="text-xs text-slate-400 italic bg-slate-50 p-3 rounded-xl border border-dashed border-slate-200">
+                          <p className="text-xs text-slate-400 italic bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-dashed border-slate-200 dark:border-slate-700">
                             Nenhum profissional adicional inserido. Você poderá adicionar administradores, fisioterapeutas e secretárias diretamente na aba de Profissionais após salvar.
                           </p>
                         ) : (
                           <div className="space-y-3">
                             {physios.map((p, idx) => (
-                              <div key={idx} className="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-3">
+                              <div key={idx} className="bg-slate-50 dark:bg-slate-800/50 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-3">
                                 <div className="flex items-center justify-between">
-                                  <span className="text-xs font-bold text-slate-700">Profissional #{idx + 1}</span>
+                                  <span className="text-xs font-bold text-slate-700 dark:text-slate-200">Profissional #{idx + 1}</span>
                                   <button
                                     type="button"
                                     onClick={() => handleRemovePhysioRow(idx)}
@@ -1660,7 +1660,7 @@ export default function AdminCompaniesPage() {
                                       placeholder="Nome Completo *"
                                       value={p.fullName}
                                       onChange={(e) => handleUpdatePhysioRow(idx, 'fullName', e.target.value)}
-                                      className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800"
+                                      className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
                                     />
                                   </div>
                                   <div>
@@ -1669,7 +1669,7 @@ export default function AdminCompaniesPage() {
                                       placeholder="E-mail de login *"
                                       value={p.email}
                                       onChange={(e) => handleUpdatePhysioRow(idx, 'email', e.target.value)}
-                                      className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800"
+                                      className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
                                     />
                                   </div>
                                   <div className="relative">
@@ -1678,12 +1678,12 @@ export default function AdminCompaniesPage() {
                                       placeholder="Senha de acesso *"
                                       value={p.password}
                                       onChange={(e) => handleUpdatePhysioRow(idx, 'password', e.target.value)}
-                                      className="w-full bg-white border border-slate-200 rounded-lg pl-2.5 pr-8 py-1.5 text-xs text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
+                                      className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg pl-2.5 pr-8 py-1.5 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
                                     />
                                     <button
                                       type="button"
                                       onClick={() => setShowPhysioPasswords(prev => ({ ...prev, [idx]: !prev[idx] }))}
-                                      className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-hidden p-0.5 transition-colors cursor-pointer"
+                                      className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 focus:outline-hidden p-0.5 transition-colors cursor-pointer"
                                       tabIndex={-1}
                                       title={showPhysioPasswords[idx] ? "Ocultar senha" : "Ver senha"}
                                     >
@@ -1696,7 +1696,7 @@ export default function AdminCompaniesPage() {
                                       placeholder="Nº CREFITO"
                                       value={p.crefito}
                                       onChange={(e) => handleUpdatePhysioRow(idx, 'crefito', e.target.value)}
-                                      className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800"
+                                      className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
                                     />
                                   </div>
                                   <div>
@@ -1705,7 +1705,7 @@ export default function AdminCompaniesPage() {
                                       placeholder="CPF / CNPJ"
                                       value={p.cpfCnpj}
                                       onChange={(e) => handleUpdatePhysioRow(idx, 'cpfCnpj', e.target.value)}
-                                      className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800"
+                                      className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
                                     />
                                   </div>
                                   <div>
@@ -1714,7 +1714,7 @@ export default function AdminCompaniesPage() {
                                       placeholder="Telefone"
                                       value={p.phone}
                                       onChange={(e) => handleUpdatePhysioRow(idx, 'phone', e.target.value)}
-                                      className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800"
+                                      className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
                                     />
                                   </div>
                                 </div>
@@ -1726,11 +1726,11 @@ export default function AdminCompaniesPage() {
                     )}
 
                     {/* Footer Submit Buttons */}
-                    <div className="pt-4 border-t border-slate-100 flex items-center justify-end space-x-3">
+                    <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end space-x-3">
                       <button
                         type="button"
                         onClick={() => setModalOpen(false)}
-                        className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
+                        className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
                       >
                         Cancelar
                       </button>
@@ -1779,7 +1779,7 @@ export default function AdminCompaniesPage() {
                     </div>
 
                     {/* Top Action & Search for Clinic Professionals */}
-                    <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50/80 p-3.5 rounded-2xl border border-slate-200/80">
+                    <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50/80 dark:bg-slate-800/60 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-700">
                       <div className="relative w-full sm:w-72">
                         <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                         <input
@@ -1790,7 +1790,7 @@ export default function AdminCompaniesPage() {
                             setMemberSearch(e.target.value);
                             setMemberPage(1);
                           }}
-                          className="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                          className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl pl-9 pr-3 py-1.5 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
                         />
                       </div>
 
@@ -1808,12 +1808,12 @@ export default function AdminCompaniesPage() {
                     {loadingMembers ? (
                       <div className="p-12 flex flex-col items-center justify-center text-center">
                         <Loader2 className="w-7 h-7 animate-spin text-blue-600 mb-2" />
-                        <p className="text-xs text-slate-500">Carregando profissionais da clínica...</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">Carregando profissionais da clínica...</p>
                       </div>
                     ) : filteredMembers.length === 0 ? (
-                      <div className="p-10 text-center bg-slate-50/50 rounded-2xl border border-dashed border-slate-200">
-                        <Users className="w-10 h-10 text-slate-300 mx-auto mb-2" />
-                        <h4 className="text-sm font-bold text-slate-700">Nenhum profissional encontrado</h4>
+                      <div className="p-10 text-center bg-slate-50/50 dark:bg-slate-800/40 rounded-2xl border border-dashed border-slate-200 dark:border-slate-700">
+                        <Users className="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto mb-2" />
+                        <h4 className="text-sm font-bold text-slate-700 dark:text-slate-200">Nenhum profissional encontrado</h4>
                         <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
                           Adicione administradores, fisioterapeutas e secretárias diretamente nesta clínica.
                         </p>
@@ -1827,11 +1827,11 @@ export default function AdminCompaniesPage() {
                         </button>
                       </div>
                     ) : (
-                      <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs">
+                      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xs">
                         <div className="overflow-x-auto">
                           <table className="w-full text-left border-collapse text-xs">
                             <thead>
-                              <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                              <tr className="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                                 <th className="py-3 px-4">Profissional</th>
                                 <th className="py-3 px-3">Cargo</th>
                                 <th className="py-3 px-3">CREFITO / CPF</th>
@@ -1839,17 +1839,17 @@ export default function AdminCompaniesPage() {
                                 <th className="py-3 px-4 text-right">Ações</th>
                               </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-100 text-slate-700">
+                            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
                               {paginatedMembers.map((m) => {
                                 const memberName = m.fullName || (m as any).full_name || (m as any).name || m.email || 'Profissional';
                                 const initial = (memberName || 'P').charAt(0).toUpperCase();
 
                                 return (
-                                  <tr key={m.id} className="hover:bg-slate-50/70 transition-colors">
+                                  <tr key={m.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition-colors">
                                     {/* Avatar & Name */}
                                     <td className="py-3 px-4">
                                       <div className="flex items-center space-x-3">
-                                        <div className="w-9 h-9 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 overflow-hidden shadow-2xs">
+                                        <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0 overflow-hidden shadow-2xs">
                                           {m.avatarUrl || (m as any).avatar_url ? (
                                             <img
                                               src={m.avatarUrl || (m as any).avatar_url}
@@ -1863,12 +1863,12 @@ export default function AdminCompaniesPage() {
                                           )}
                                         </div>
                                         <div className="min-w-0">
-                                          <p className="font-bold text-slate-800 truncate">{memberName}</p>
+                                          <p className="font-bold text-slate-800 dark:text-slate-100 truncate">{memberName}</p>
                                           <span
                                             className={`inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-bold ${
                                               m.active !== false
-                                                ? 'bg-emerald-50 text-emerald-700'
-                                                : 'bg-slate-100 text-slate-500'
+                                                ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
+                                                : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
                                             }`}
                                           >
                                             {m.active !== false ? '● Ativo' : '● Bloqueado'}
@@ -1885,7 +1885,7 @@ export default function AdminCompaniesPage() {
                                     {/* CREFITO / CPF */}
                                     <td className="py-3 px-3">
                                       <div className="space-y-0.5 font-mono text-[11px]">
-                                        {m.crefito && <p className="text-slate-800 font-semibold">{m.crefito}</p>}
+                                        {m.crefito && <p className="text-slate-800 dark:text-slate-200 font-semibold">{m.crefito}</p>}
                                         {(m.cpfCnpj || (m as any).cpf_cnpj) && (
                                           <p className="text-slate-400 text-[10px]">{maskCpfCnpj(m.cpfCnpj || (m as any).cpf_cnpj)}</p>
                                         )}
@@ -1898,7 +1898,7 @@ export default function AdminCompaniesPage() {
                                     {/* Email & Phone */}
                                     <td className="py-3 px-3">
                                       <div className="space-y-0.5">
-                                        <p className="text-slate-700 truncate max-w-[180px]">{m.email}</p>
+                                        <p className="text-slate-700 dark:text-slate-300 truncate max-w-[180px]">{m.email}</p>
                                         {m.phone && <p className="text-[10px] font-mono text-slate-400">{maskPhone(m.phone)}</p>}
                                       </div>
                                     </td>
@@ -1912,8 +1912,8 @@ export default function AdminCompaniesPage() {
                                           title={m.active !== false ? 'Bloquear Acesso' : 'Ativar Acesso'}
                                           className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                                             m.active !== false
-                                              ? 'text-emerald-600 hover:bg-emerald-50'
-                                              : 'text-slate-400 hover:bg-slate-100'
+                                              ? 'text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/50'
+                                              : 'text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                                           }`}
                                         >
                                           {m.active !== false ? <UserCheck className="w-4 h-4" /> : <UserX className="w-4 h-4" />}
@@ -1923,7 +1923,7 @@ export default function AdminCompaniesPage() {
                                           type="button"
                                           onClick={() => handleOpenEditMemberModal(m)}
                                           title="Editar Profissional"
-                                          className="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer"
+                                          className="p-1.5 text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
                                         >
                                           <Edit3 className="w-4 h-4" />
                                         </button>
@@ -1932,7 +1932,7 @@ export default function AdminCompaniesPage() {
                                           type="button"
                                           onClick={() => handleDeleteMember(m.id, memberName)}
                                           title="Remover Profissional da Clínica"
-                                          className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                                          className="p-1.5 text-slate-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
                                         >
                                           <Trash2 className="w-4 h-4" />
                                         </button>
@@ -1946,7 +1946,7 @@ export default function AdminCompaniesPage() {
                         </div>
 
                         {/* Modal Member Pagination Controls */}
-                        <div className="px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+                        <div className="px-4 py-3 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
                           <div>
                             Mostrando{' '}
                             <b>
@@ -1964,7 +1964,7 @@ export default function AdminCompaniesPage() {
                                 type="button"
                                 onClick={() => setMemberPage((prev) => Math.max(1, prev - 1))}
                                 disabled={safeMemberPage === 1}
-                                className="px-2 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-semibold text-slate-700 transition-colors cursor-pointer flex items-center space-x-0.5"
+                                className="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer flex items-center space-x-0.5"
                               >
                                 <ChevronLeft className="w-3.5 h-3.5" />
                                 <span>Anterior</span>
@@ -1978,7 +1978,7 @@ export default function AdminCompaniesPage() {
                                   className={`w-7 h-7 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                                     safeMemberPage === pageNum
                                       ? 'bg-blue-600 text-white shadow-2xs'
-                                      : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
+                                      : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
                                   }`}
                                 >
                                   {pageNum}
@@ -1989,7 +1989,7 @@ export default function AdminCompaniesPage() {
                                 type="button"
                                 onClick={() => setMemberPage((prev) => Math.min(totalMemberPages, prev + 1))}
                                 disabled={safeMemberPage === totalMemberPages}
-                                className="px-2 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-semibold text-slate-700 transition-colors cursor-pointer flex items-center space-x-0.5"
+                                className="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer flex items-center space-x-0.5"
                               >
                                 <span>Próximo</span>
                                 <ChevronRight className="w-3.5 h-3.5" />
@@ -2136,7 +2136,7 @@ export default function AdminCompaniesPage() {
                             value={monthlyPrice}
                             onChange={(e) => setMonthlyPrice(maskCurrency(e.target.value))}
                             placeholder="0,00"
-                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all"
+                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all"
                           />
                         </div>
                       </div>
@@ -2343,21 +2343,21 @@ export default function AdminCompaniesPage() {
       {/* Sub-Modal: Add / Edit Professional in Company */}
       <AnimatePresence>
         {memberModalOpen && (
-          <div className="fixed inset-0 z-60 flex items-center justify-center p-3 sm:p-5 bg-slate-900/70 backdrop-blur-xs overflow-y-auto">
+          <div className="fixed inset-0 z-60 flex items-center justify-center p-3 sm:p-5 bg-slate-950/70 backdrop-blur-xs overflow-y-auto">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-3xl sm:max-w-4xl w-full overflow-hidden my-4"
+              className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-3xl sm:max-w-4xl w-full overflow-hidden my-4"
             >
               {/* Header */}
-              <div className="px-6 py-4 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between">
+              <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 flex items-center justify-between">
                 <div className="flex items-center space-x-3">
                   <div className="w-10 h-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-xs">
                     <Users className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-slate-800">
+                    <h3 className="text-base font-bold text-slate-800 dark:text-slate-100">
                       {editingMember ? 'Editar Profissional da Clínica' : 'Adicionar Profissional à Clínica'}
                     </h3>
                     <p className="text-xs text-slate-400">
@@ -2368,7 +2368,7 @@ export default function AdminCompaniesPage() {
                 <button
                   type="button"
                   onClick={() => setMemberModalOpen(false)}
-                  className="p-2 text-slate-400 hover:text-slate-600 rounded-xl hover:bg-slate-100 transition-colors cursor-pointer"
+                  className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -2378,7 +2378,7 @@ export default function AdminCompaniesPage() {
               <form onSubmit={handleSaveMember} className="p-6 space-y-5">
                 {/* Role / Cargo Visual Cards */}
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-slate-700">Cargo / Função na Clínica *</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">Cargo / Função na Clínica *</label>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {/* Fisioterapeuta */}
                     <button
@@ -2386,19 +2386,19 @@ export default function AdminCompaniesPage() {
                       onClick={() => setMRole('physiotherapist')}
                       className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col justify-between cursor-pointer ${
                         mRole === 'physiotherapist'
-                          ? 'bg-blue-50/80 border-blue-500 ring-2 ring-blue-500/20 shadow-xs'
-                          : 'bg-slate-50/70 border-slate-200 hover:bg-slate-100/80'
+                          ? 'bg-blue-50/80 dark:bg-blue-950/50 border-blue-500 ring-2 ring-blue-500/20 shadow-xs'
+                          : 'bg-slate-50/70 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:bg-slate-100/80 dark:hover:bg-slate-800'
                       }`}
                     >
                       <div className="flex items-center justify-between w-full mb-2">
-                        <div className={`p-2 rounded-xl ${mRole === 'physiotherapist' ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-600'}`}>
+                        <div className={`p-2 rounded-xl ${mRole === 'physiotherapist' ? 'bg-blue-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}`}>
                           <Layers className="w-4 h-4" />
                         </div>
-                        {mRole === 'physiotherapist' && <CheckCircle2 className="w-4 h-4 text-blue-600" />}
+                        {mRole === 'physiotherapist' && <CheckCircle2 className="w-4 h-4 text-blue-600 dark:text-blue-400" />}
                       </div>
                       <div>
-                        <p className="text-xs font-bold text-slate-800">Fisioterapeuta</p>
-                        <p className="text-[10px] text-slate-500 leading-tight mt-0.5">Atendimentos e avaliações</p>
+                        <p className="text-xs font-bold text-slate-800 dark:text-slate-100">Fisioterapeuta</p>
+                        <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">Atendimentos e avaliações</p>
                       </div>
                     </button>
 
@@ -2411,19 +2411,19 @@ export default function AdminCompaniesPage() {
                       }}
                       className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col justify-between cursor-pointer ${
                         mRole === 'secretary'
-                          ? 'bg-emerald-50/80 border-emerald-500 ring-2 ring-emerald-500/20 shadow-xs'
-                          : 'bg-slate-50/70 border-slate-200 hover:bg-slate-100/80'
+                          ? 'bg-emerald-50/80 dark:bg-emerald-950/50 border-emerald-500 ring-2 ring-emerald-500/20 shadow-xs'
+                          : 'bg-slate-50/70 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:bg-slate-100/80 dark:hover:bg-slate-800'
                       }`}
                     >
                       <div className="flex items-center justify-between w-full mb-2">
-                        <div className={`p-2 rounded-xl ${mRole === 'secretary' ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'}`}>
+                        <div className={`p-2 rounded-xl ${mRole === 'secretary' ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}`}>
                           <Users className="w-4 h-4" />
                         </div>
-                        {mRole === 'secretary' && <CheckCircle2 className="w-4 h-4 text-emerald-600" />}
+                        {mRole === 'secretary' && <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />}
                       </div>
                       <div>
-                        <p className="text-xs font-bold text-slate-800">Secretária(o)</p>
-                        <p className="text-[10px] text-slate-500 leading-tight mt-0.5">Agenda e pacientes</p>
+                        <p className="text-xs font-bold text-slate-800 dark:text-slate-100">Secretária(o)</p>
+                        <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">Agenda e pacientes</p>
                       </div>
                     </button>
 
@@ -2433,19 +2433,19 @@ export default function AdminCompaniesPage() {
                       onClick={() => setMRole('clinic_admin')}
                       className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col justify-between cursor-pointer ${
                         mRole === 'clinic_admin'
-                          ? 'bg-indigo-50/80 border-indigo-500 ring-2 ring-indigo-500/20 shadow-xs'
-                          : 'bg-slate-50/70 border-slate-200 hover:bg-slate-100/80'
+                          ? 'bg-indigo-50/80 dark:bg-indigo-950/50 border-indigo-500 ring-2 ring-indigo-500/20 shadow-xs'
+                          : 'bg-slate-50/70 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:bg-slate-100/80 dark:hover:bg-slate-800'
                       }`}
                     >
                       <div className="flex items-center justify-between w-full mb-2">
-                        <div className={`p-2 rounded-xl ${mRole === 'clinic_admin' ? 'bg-indigo-600 text-white' : 'bg-slate-200 text-slate-600'}`}>
+                        <div className={`p-2 rounded-xl ${mRole === 'clinic_admin' ? 'bg-indigo-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}`}>
                           <ShieldCheck className="w-4 h-4" />
                         </div>
-                        {mRole === 'clinic_admin' && <CheckCircle2 className="w-4 h-4 text-indigo-600" />}
+                        {mRole === 'clinic_admin' && <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />}
                       </div>
                       <div>
-                        <p className="text-xs font-bold text-slate-800">Administrador</p>
-                        <p className="text-[10px] text-slate-500 leading-tight mt-0.5">Gestão total da clínica</p>
+                        <p className="text-xs font-bold text-slate-800 dark:text-slate-100">Administrador</p>
+                        <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">Gestão total da clínica</p>
                       </div>
                     </button>
                   </div>
@@ -2455,33 +2455,33 @@ export default function AdminCompaniesPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                   {/* Nome Completo */}
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-bold text-slate-700 mb-1">Nome Completo *</label>
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Nome Completo *</label>
                     <input
                       type="text"
                       required
                       placeholder="Ex: Dra. Larissa Souza"
                       value={mFullName}
                       onChange={(e) => setMFullName(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
                     />
                   </div>
 
                   {/* E-mail de Acesso */}
                   <div className="sm:col-span-1">
-                    <label className="block text-xs font-bold text-slate-700 mb-1">E-mail de Acesso *</label>
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">E-mail de Acesso *</label>
                     <input
                       type="email"
                       required
                       placeholder="larissa@clinica.com.br"
                       value={mEmail}
                       onChange={(e) => setMEmail(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
                     />
                   </div>
 
                   {/* Senha de Acesso */}
                   <div className={mRole === 'secretary' ? 'sm:col-span-1' : ''}>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                       Senha {editingMember ? '(opcional)' : '*'}
                     </label>
                     <div className="relative">
@@ -2491,12 +2491,12 @@ export default function AdminCompaniesPage() {
                         placeholder={editingMember ? '••••••••' : 'Defina a senha'}
                         value={mPassword}
                         onChange={(e) => setMPassword(e.target.value)}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-3.5 pr-10 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
+                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl pl-3.5 pr-10 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
                       />
                       <button
                         type="button"
                         onClick={() => setShowMemberPassword(!showMemberPassword)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-hidden p-1 transition-colors cursor-pointer"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 focus:outline-hidden p-1 transition-colors cursor-pointer"
                         tabIndex={-1}
                         title={showMemberPassword ? "Ocultar senha" : "Ver senha"}
                       >
@@ -2508,20 +2508,20 @@ export default function AdminCompaniesPage() {
                   {/* Nº CREFITO (Oculto para Secretária) */}
                   {mRole !== 'secretary' && (
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">Nº CREFITO</label>
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Nº CREFITO</label>
                       <input
                         type="text"
                         placeholder="Ex: 123456-F"
                         value={mCrefito}
                         onChange={(e) => setMCrefito(maskCrefito(e.target.value))}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
+                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
                       />
                     </div>
                   )}
 
                   {/* CPF para Secretária ou CPF / CNPJ para outros */}
                   <div className={mRole === 'secretary' ? 'sm:col-span-2' : ''}>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                       {mRole === 'secretary' ? 'CPF' : 'CPF / CNPJ'}
                     </label>
                     <input
@@ -2529,33 +2529,33 @@ export default function AdminCompaniesPage() {
                       placeholder="000.000.000-00"
                       value={mCpfCnpj}
                       onChange={(e) => setMCpfCnpj(maskCpfCnpj(e.target.value))}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
                     />
                   </div>
 
                   {/* Telefone / WhatsApp */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">Telefone / WhatsApp</label>
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Telefone / WhatsApp</label>
                     <input
                       type="text"
                       placeholder="(11) 99999-9999"
                       value={mPhone}
                       onChange={(e) => setMPhone(maskPhone(e.target.value))}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-hidden"
                     />
                   </div>
 
                   {/* Status de Acesso */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">Status de Acesso</label>
-                    <div className="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Status de Acesso</label>
+                    <div className="grid grid-cols-2 gap-1 bg-slate-100 dark:bg-slate-950 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
                       <button
                         type="button"
                         onClick={() => setMActive(true)}
                         className={`py-1.5 px-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center space-x-1 cursor-pointer ${
                           mActive
-                            ? 'bg-white text-emerald-700 shadow-xs border border-slate-200/60'
-                            : 'text-slate-500 hover:text-slate-800'
+                            ? 'bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 shadow-xs border border-slate-200/60 dark:border-slate-700'
+                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                         }`}
                       >
                         <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
@@ -2566,8 +2566,8 @@ export default function AdminCompaniesPage() {
                         onClick={() => setMActive(false)}
                         className={`py-1.5 px-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center space-x-1 cursor-pointer ${
                           !mActive
-                            ? 'bg-white text-rose-700 shadow-xs border border-slate-200/60'
-                            : 'text-slate-500 hover:text-slate-800'
+                            ? 'bg-white dark:bg-slate-800 text-rose-700 dark:text-rose-400 shadow-xs border border-slate-200/60 dark:border-slate-700'
+                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                         }`}
                       >
                         <span className="w-2 h-2 rounded-full bg-rose-500"></span>
@@ -2578,16 +2578,16 @@ export default function AdminCompaniesPage() {
 
                   {/* Foto / Avatar do Profissional */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">Foto de Perfil</label>
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Foto de Perfil</label>
                     <div className="flex items-center space-x-2">
-                      <div className="w-9 h-9 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 overflow-hidden shadow-2xs">
+                      <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0 overflow-hidden shadow-2xs">
                         {mAvatarUrl ? (
                           <img src={mAvatarUrl} alt="Avatar" className="w-full h-full object-cover" />
                         ) : (
                           <Users className="w-4 h-4 text-slate-400" />
                         )}
                       </div>
-                      <label className="flex-1 cursor-pointer bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700 flex items-center justify-center space-x-1.5 transition-colors">
+                      <label className="flex-1 cursor-pointer bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-center space-x-1.5 transition-colors">
                         <Upload className="w-3.5 h-3.5" />
                         <span>Foto</span>
                         <input type="file" accept="image/*" onChange={handleMemberAvatarUpload} className="hidden" />
@@ -2596,7 +2596,7 @@ export default function AdminCompaniesPage() {
                         <button
                           type="button"
                           onClick={() => setMAvatarUrl('')}
-                          className="p-1.5 text-red-500 hover:bg-red-50 rounded-lg"
+                          className="p-1.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/50 rounded-lg"
                           title="Remover foto"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -2607,11 +2607,11 @@ export default function AdminCompaniesPage() {
                 </div>
 
                 {/* Footer Buttons */}
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-end space-x-3">
+                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end space-x-3">
                   <button
                     type="button"
                     onClick={() => setMemberModalOpen(false)}
-                    className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
+                    className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
                   >
                     Cancelar
                   </button>

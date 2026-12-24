@@ -18,6 +18,7 @@ import {
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 import { motion } from 'framer-motion';
 import { useAuth } from '@/context/auth-context';
+import { useToast } from '@/components/toast-context';
 import { OnboardingProgressCard } from '@/components/onboarding-progress-card';
 
 interface Patient {
@@ -43,18 +44,28 @@ interface Appointment {
 
 export default function DashboardPage() {
   const { user } = useAuth();
+  const { toast } = useToast();
   const [metrics, setMetrics] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     api.get('/dashboard')
       .then((res) => {
-        setMetrics(res.data || res);
+        const data = res.data || res;
+        setMetrics(data);
+        if (data?.onboarding?.justCompleted) {
+          toast({
+            title: 'Primeiros passos concluídos! 🎉',
+            description: 'Você completou todas as 5 etapas iniciais. O guia foi ocultado automaticamente do painel.',
+            type: 'success',
+          });
+        }
       })
       .catch((err) => {
         console.log('Backend connection info:', err.message);
       })
       .finally(() => setLoading(false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const totalPatients = metrics?.totalPatients || 0;
@@ -85,15 +96,21 @@ export default function DashboardPage() {
       />
 
       <main className="flex-1 p-4 sm:p-6 md:p-8 pb-20 space-y-6 md:space-y-8 overflow-y-auto max-w-full">
-        {/* Onboarding & Progress Checklist Card */}
-        <div data-tour="dashboard-onboarding">
-          <OnboardingProgressCard
-            totalPatients={totalPatients}
-            totalAppointments={monthlyAppointmentsTotal || todayAppointments}
-            completedAppointments={completedAppointmentsMonth}
-            hasEvolutions={pendingEvolutions.length > 0 || completedAppointmentsMonth > 0}
-          />
-        </div>
+        {/* Onboarding & Progress Checklist Card (exibe apenas enquanto houver etapas pendentes e não estiver oculto) */}
+        {!loading && metrics?.onboarding?.shouldShow && (
+          <div data-tour="dashboard-onboarding">
+            <OnboardingProgressCard
+              onboarding={metrics.onboarding}
+              onDismissed={() =>
+                setMetrics((prev: any) =>
+                  prev
+                    ? { ...prev, onboarding: { ...prev.onboarding, dismissed: true, shouldShow: false } }
+                    : prev
+                )
+              }
+            />
+          </div>
+        )}
 
         {/* Metric KPI Cards */}
         <div data-tour="dashboard-metrics" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">

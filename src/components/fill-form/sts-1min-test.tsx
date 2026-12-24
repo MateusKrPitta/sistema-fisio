@@ -471,7 +471,7 @@ export function STS1MinTestSection({
           {/* Registro de Pausas durante o minuto */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div>
-              <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">
+              <label className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase block mb-1">
                 Pausas durante o teste
               </label>
               <input
@@ -487,7 +487,7 @@ export function STS1MinTestSection({
             </div>
 
             <div>
-              <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">
+              <label className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase block mb-1">
                 Altura da Cadeira / Apoio
               </label>
               <input
@@ -702,7 +702,7 @@ export function STS1MinTestSection({
 
             <div className="grid grid-cols-3 gap-2.5">
               <div>
-                <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">SpO2 Basal</label>
+                <label className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase block mb-1">SpO2 Basal</label>
                 <input
                   type="number"
                   value={answers['SpO2 Basal'] || answers['sts_spo2_basal'] || ''}
@@ -715,7 +715,7 @@ export function STS1MinTestSection({
                 />
               </div>
               <div>
-                <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">FC Basal</label>
+                <label className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase block mb-1">FC Basal</label>
                 <input
                   type="number"
                   value={answers['FC Basal'] || answers['sts_fc_basal'] || ''}
@@ -728,7 +728,7 @@ export function STS1MinTestSection({
                 />
               </div>
               <div>
-                <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">PA Basal</label>
+                <label className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase block mb-1">PA Basal</label>
                 <input
                   type="text"
                   value={answers['PA Basal'] || answers['sts_pa_basal'] || ''}
@@ -744,7 +744,7 @@ export function STS1MinTestSection({
 
             <div className="grid grid-cols-2 gap-2.5 pt-1">
               <div>
-                <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">Dispneia Basal (Borg)</label>
+                <label className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase block mb-1">Dispneia Basal (Borg)</label>
                 <CustomSelect
                   value={answers['Dispneia Basal (Borg)'] || answers['sts_borg_dispneia_basal'] || ''}
                   onChange={(val) => {
@@ -757,7 +757,7 @@ export function STS1MinTestSection({
                 />
               </div>
               <div>
-                <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">Fadiga Basal (Borg)</label>
+                <label className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase block mb-1">Fadiga Basal (Borg)</label>
                 <CustomSelect
                   value={answers['Fadiga Basal (Borg)'] || answers['sts_borg_fadiga_basal'] || ''}
                   onChange={(val) => {
@@ -780,7 +780,7 @@ export function STS1MinTestSection({
 
             <div className="grid grid-cols-3 gap-2.5">
               <div>
-                <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">SpO2 Final</label>
+                <label className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase block mb-1">SpO2 Final</label>
                 <input
                   type="number"
                   value={answers['SpO2 Final'] || answers['sts_spo2_final'] || ''}
@@ -793,7 +793,7 @@ export function STS1MinTestSection({
                 />
               </div>
               <div>
-                <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">FC Final</label>
+                <label className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase block mb-1">FC Final</label>
                 <input
                   type="number"
                   value={answers['FC Final'] || answers['sts_fc_final'] || ''}
@@ -806,7 +806,7 @@ export function STS1MinTestSection({
                 />
               </div>
               <div>
-                <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">PA Final</label>
+                <label className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase block mb-1">PA Final</label>
                 <input
                   type="text"
                   value={answers['PA Final'] || answers['sts_pa_final'] || ''}
@@ -822,7 +822,7 @@ export function STS1MinTestSection({
 
             <div className="grid grid-cols-2 gap-2.5 pt-1">
               <div>
-                <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">Dispneia Final (Borg)</label>
+                <label className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase block mb-1">Dispneia Final (Borg)</label>
                 <CustomSelect
                   value={answers['Dispneia Final (Borg)'] || answers['sts_borg_dispneia_final'] || ''}
                   onChange={(val) => {
@@ -835,7 +835,7 @@ export function STS1MinTestSection({
                 />
               </div>
               <div>
-                <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">Fadiga Final (Borg)</label>
+                <label className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase block mb-1">Fadiga Final (Borg)</label>
                 <CustomSelect
                   value={answers['Fadiga Final (Borg)'] || answers['sts_borg_fadiga_final'] || ''}
                   onChange={(val) => {

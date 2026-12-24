@@ -119,7 +119,7 @@ export default function PatientReportsPage() {
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 print:hidden">
           <button
             onClick={() => router.push(`/patients/${patientId}`)}
-            className="inline-flex items-center space-x-2 text-slate-600 hover:text-slate-900 bg-white border border-slate-200 px-4 py-2.5 rounded-xl text-xs font-semibold shadow-xs transition-colors"
+            className="inline-flex items-center space-x-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-2.5 rounded-xl text-xs font-semibold shadow-xs transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Voltar ao Perfil do Paciente</span>
@@ -136,7 +136,7 @@ export default function PatientReportsPage() {
 
             <button
               onClick={handlePrint}
-              className="inline-flex items-center space-x-2 bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl font-semibold text-xs shadow-xs transition-colors"
+              className="inline-flex items-center space-x-2 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white px-5 py-2.5 rounded-xl font-semibold text-xs shadow-xs transition-colors border border-transparent dark:border-slate-700"
             >
               <Printer className="w-4 h-4" />
               <span>Imprimir Relatório (PDF)</span>
@@ -145,40 +145,40 @@ export default function PatientReportsPage() {
         </div>
 
         {loading ? (
-          <div className="py-12 flex justify-center text-slate-500">
+          <div className="py-12 flex justify-center text-slate-500 dark:text-slate-400">
             <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
           </div>
         ) : (
           <div className="space-y-6 print:space-y-4">
             {/* Printable Report Header */}
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4 print:border-none print:p-0">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-slate-100 pb-4 gap-4">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 space-y-4 print:border-none print:p-0">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4 gap-4">
                 <div className="flex items-center space-x-4">
                   <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-600 to-cyan-500 text-white font-bold text-xl flex items-center justify-center shadow-md">
                     {(patient?.fullName || 'P').charAt(0).toUpperCase()}
                   </div>
                   <div>
-                    <h2 className="text-xl font-bold text-slate-900">{patient?.fullName || 'Paciente'}</h2>
-                    <p className="text-xs text-slate-500">
-                      Fisioterapeuta Responsável: <span className="font-semibold text-slate-700">{user?.fullName || 'Fisioterapeuta Responsável'}</span>
+                    <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">{patient?.fullName || 'Paciente'}</h2>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      Fisioterapeuta Responsável: <span className="font-semibold text-slate-700 dark:text-slate-200">{user?.fullName || 'Fisioterapeuta Responsável'}</span>
                     </p>
                   </div>
                 </div>
 
-                <div className="text-left sm:text-right bg-slate-50 p-3 rounded-xl border border-slate-200/80 text-xs">
-                  <p className="font-bold text-blue-900 uppercase tracking-wider text-[10px]">Portal FisMovie</p>
-                  <p className="text-slate-500 text-[11px]">Relatório de Evolução emitido em {new Date().toLocaleDateString('pt-BR')}</p>
+                <div className="text-left sm:text-right bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl border border-slate-200/80 dark:border-slate-700 text-xs">
+                  <p className="font-bold text-blue-900 dark:text-blue-300 uppercase tracking-wider text-[10px]">Portal FisMovie</p>
+                  <p className="text-slate-500 dark:text-slate-400 text-[11px]">Relatório de Evolução emitido em {new Date().toLocaleDateString('pt-BR')}</p>
                 </div>
               </div>
 
               {/* KPI Evolution Metric Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-                <div className="bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 flex items-center justify-between">
+                <div className="bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 rounded-xl p-4 flex items-center justify-between">
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Redução de Dor (EVA)</p>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Redução de Dor (EVA)</p>
                     <div className="flex items-baseline space-x-2 mt-1">
-                      <span className="text-2xl font-extrabold text-emerald-950">{currentPain} / 10</span>
-                      <span className="text-xs text-emerald-700 line-through">(era {initialPain})</span>
+                      <span className="text-2xl font-extrabold text-emerald-950 dark:text-emerald-200">{currentPain} / 10</span>
+                      <span className="text-xs text-emerald-700 dark:text-emerald-400 line-through">(era {initialPain})</span>
                     </div>
                   </div>
                   <div className="p-3 bg-emerald-600 text-white rounded-xl shadow-xs">
@@ -186,12 +186,12 @@ export default function PatientReportsPage() {
                   </div>
                 </div>
 
-                <div className="bg-blue-50/80 border border-blue-200 rounded-xl p-4 flex items-center justify-between">
+                <div className="bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/60 rounded-xl p-4 flex items-center justify-between">
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-blue-700">Ganho de Movimento (ADM)</p>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">Ganho de Movimento (ADM)</p>
                     <div className="flex items-baseline space-x-2 mt-1">
-                      <span className="text-2xl font-extrabold text-blue-950">+{romGain}º</span>
-                      <span className="text-xs text-blue-700">({currentRom}º atual)</span>
+                      <span className="text-2xl font-extrabold text-blue-950 dark:text-blue-200">+{romGain}º</span>
+                      <span className="text-xs text-blue-700 dark:text-blue-400">({currentRom}º atual)</span>
                     </div>
                   </div>
                   <div className="p-3 bg-blue-600 text-white rounded-xl shadow-xs">
@@ -199,10 +199,10 @@ export default function PatientReportsPage() {
                   </div>
                 </div>
 
-                <div className="bg-purple-50/80 border border-purple-200 rounded-xl p-4 flex items-center justify-between">
+                <div className="bg-purple-50/80 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800/60 rounded-xl p-4 flex items-center justify-between">
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-purple-700">Atendimentos Registrados</p>
-                    <p className="text-2xl font-extrabold text-purple-950 mt-1">{records.length} Avaliações</p>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400">Atendimentos Registrados</p>
+                    <p className="text-2xl font-extrabold text-purple-950 dark:text-purple-200 mt-1">{records.length} Avaliações</p>
                   </div>
                   <div className="p-3 bg-purple-600 text-white rounded-xl shadow-xs">
                     <FileSpreadsheet className="w-6 h-6" />
@@ -212,13 +212,13 @@ export default function PatientReportsPage() {
             </div>
 
             {/* Visual Evolution Chart Section */}
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 space-y-4">
+              <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div className="flex items-center space-x-2">
-                  <Activity className="w-5 h-5 text-blue-600" />
-                  <h3 className="font-bold text-slate-800 text-base">Curva de Evolução Temporal da Dor (EVA)</h3>
+                  <Activity className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                  <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base">Curva de Evolução Temporal da Dor (EVA)</h3>
                 </div>
-                <span className="text-xs font-semibold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">
+                <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/60 px-3 py-1 rounded-full">
                   Melhoria de {painReductionPercent}%
                 </span>
               </div>
@@ -232,13 +232,13 @@ export default function PatientReportsPage() {
                   return (
                     <div key={r.id} className="space-y-1.5">
                       <div className="flex justify-between text-xs">
-                        <span className="font-bold text-slate-700">
+                        <span className="font-bold text-slate-700 dark:text-slate-200">
                           Sessão {records.length - idx} ({r.record_date || r.recordDate ? String(r.record_date || r.recordDate).split('T')[0].split('-').reverse().join('/') : ''}) - {r.template?.title || 'Avaliação'}
                         </span>
-                        <span className="font-bold text-slate-800">Dor: {painVal} / 10</span>
+                        <span className="font-bold text-slate-800 dark:text-slate-100">Dor: {painVal} / 10</span>
                       </div>
 
-                      <div className="w-full bg-slate-100 rounded-full h-3.5 p-0.5 border border-slate-200">
+                      <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-3.5 p-0.5 border border-slate-200 dark:border-slate-700">
                         <motion.div
                           initial={{ width: 0 }}
                           animate={{ width: `${barWidthPercent}%` }}
@@ -255,14 +255,14 @@ export default function PatientReportsPage() {
             </div>
 
             {/* Side-by-Side Comparative Evolution Table */}
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
-              <h3 className="font-bold text-slate-800 text-base border-b border-slate-100 pb-3">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 space-y-4">
+              <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base border-b border-slate-100 dark:border-slate-800 pb-3">
                 Comparativo de Evolução Lado a Lado (Consulta Inicial vs Atual)
               </h3>
 
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 text-slate-600 font-bold uppercase tracking-wider border-b border-slate-200">
+                  <thead className="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-700">
                     <tr>
                       <th className="p-3">Indicador Clínico</th>
                       <th className="p-3">Avaliação Inicial (1ª Consulta)</th>
@@ -270,39 +270,39 @@ export default function PatientReportsPage() {
                       <th className="p-3">Status de Evolução</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     <tr>
-                      <td className="p-3 font-bold text-slate-800">Nível de Dor no Movimento</td>
-                      <td className="p-3 text-slate-600">{initialPain} / 10 (Forte)</td>
-                      <td className="p-3 font-bold text-emerald-600">{currentPain} / 10 (Leve)</td>
+                      <td className="p-3 font-bold text-slate-800 dark:text-slate-100">Nível de Dor no Movimento</td>
+                      <td className="p-3 text-slate-600 dark:text-slate-300">{initialPain} / 10 (Forte)</td>
+                      <td className="p-3 font-bold text-emerald-600 dark:text-emerald-400">{currentPain} / 10 (Leve)</td>
                       <td className="p-3">
-                        <span className="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                        <span className="bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
                           🟢 Redução da Dor (-{painReductionPercent}%)
                         </span>
                       </td>
                     </tr>
 
                     <tr>
-                      <td className="p-3 font-bold text-slate-800">Flexão / Mobilidade Ativa</td>
-                      <td className="p-3 text-slate-600">{initialRom}º</td>
-                      <td className="p-3 font-bold text-blue-600">{currentRom}º</td>
+                      <td className="p-3 font-bold text-slate-800 dark:text-slate-100">Flexão / Mobilidade Ativa</td>
+                      <td className="p-3 text-slate-600 dark:text-slate-300">{initialRom}º</td>
+                      <td className="p-3 font-bold text-blue-600 dark:text-blue-400">{currentRom}º</td>
                       <td className="p-3">
-                        <span className="bg-blue-100 text-blue-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                        <span className="bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
                           🟢 Ganho de +{romGain}º
                         </span>
                       </td>
                     </tr>
 
                     <tr>
-                      <td className="p-3 font-bold text-slate-800">Relato / Queixa Principal</td>
-                      <td className="p-3 text-slate-500 italic max-w-xs truncate">
+                      <td className="p-3 font-bold text-slate-800 dark:text-slate-100">Relato / Queixa Principal</td>
+                      <td className="p-3 text-slate-500 dark:text-slate-400 italic max-w-xs truncate">
                         {records[records.length - 1]?.answers['Queixa Principal do Paciente'] || 'Dor lombar intensa'}
                       </td>
-                      <td className="p-3 font-semibold text-slate-800 max-w-xs truncate">
+                      <td className="p-3 font-semibold text-slate-800 dark:text-slate-100 max-w-xs truncate">
                         {records[0]?.answers['Queixa Principal do Paciente'] || 'Sem sintomas significativos'}
                       </td>
                       <td className="p-3">
-                        <span className="bg-purple-100 text-purple-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                        <span className="bg-purple-100 dark:bg-purple-950/60 text-purple-800 dark:text-purple-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
                           🟢 Ganho Funcional
                         </span>
                       </td>
@@ -313,8 +313,8 @@ export default function PatientReportsPage() {
             </div>
 
             {/* Detailed Evolution Logs Timeline */}
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
-              <h3 className="font-bold text-slate-800 text-base border-b border-slate-100 pb-3">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 space-y-4">
+              <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base border-b border-slate-100 dark:border-slate-800 pb-3">
                 Histórico Completo de Avaliações Preenchidas ({records.length})
               </h3>
 
@@ -331,15 +331,15 @@ export default function PatientReportsPage() {
                     : '';
 
                   return (
-                    <div key={r.id} className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
-                      <div className="flex items-center justify-between border-b border-slate-200/80 pb-2">
+                    <div key={r.id} className="p-4 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 space-y-3">
+                      <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-slate-700 pb-2">
                         <div className="flex items-center space-x-2">
-                          <Calendar className="w-4 h-4 text-blue-600" />
-                          <span className="font-bold text-slate-800 text-xs">
+                          <Calendar className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                          <span className="font-bold text-slate-800 dark:text-slate-100 text-xs">
                             Atendimento em {formattedDate}
                           </span>
                         </div>
-                        <span className="text-[11px] font-semibold text-slate-500">
+                        <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                           {r.template?.title || 'Avaliação'}
                         </span>
                       </div>
@@ -355,19 +355,19 @@ export default function PatientReportsPage() {
                               key !== 'images'
                           )
                           .map(([key, val]) => (
-                            <div key={key} className="bg-white p-2.5 rounded-lg border border-slate-200">
-                              <p className="text-slate-500 font-semibold text-[10px] uppercase truncate" title={fieldMap[key] || key}>
+                            <div key={key} className="bg-white dark:bg-slate-900 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700">
+                              <p className="text-slate-500 dark:text-slate-400 font-semibold text-[10px] uppercase truncate" title={fieldMap[key] || key}>
                                 {fieldMap[key] || key}
                               </p>
-                              <p className="font-bold text-slate-800 mt-0.5 truncate">{String(val)}</p>
+                              <p className="font-bold text-slate-800 dark:text-slate-100 mt-0.5 truncate">{String(val)}</p>
                             </div>
                           ))}
                       </div>
 
                       {/* Interactive Pain Body Map in Report */}
                       {Array.isArray(r.answers?.markers) && r.answers.markers.length > 0 && (
-                        <div className="space-y-2 pt-2 border-t border-slate-200/60">
-                          <p className="text-xs font-bold text-slate-700">Mapeamento dos Pontos de Dor:</p>
+                        <div className="space-y-2 pt-2 border-t border-slate-200/60 dark:border-slate-700">
+                          <p className="text-xs font-bold text-slate-700 dark:text-slate-200">Mapeamento dos Pontos de Dor:</p>
                           <InteractivePainBodyMap
                             markers={r.answers.markers}
                             readOnly={true}
@@ -378,9 +378,9 @@ export default function PatientReportsPage() {
 
                       {/* Attached Evaluation Photos Gallery */}
                       {recordImages.length > 0 && (
-                        <div className="space-y-2 pt-1 border-t border-slate-200/60">
-                          <div className="flex items-center space-x-1.5 text-xs font-bold text-slate-700">
-                            <ImageIcon className="w-3.5 h-3.5 text-blue-600" />
+                        <div className="space-y-2 pt-1 border-t border-slate-200/60 dark:border-slate-700">
+                          <div className="flex items-center space-x-1.5 text-xs font-bold text-slate-700 dark:text-slate-200">
+                            <ImageIcon className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
                             <span>Fotos e Evidências Anexadas ({recordImages.length}):</span>
                           </div>
                           <div className="flex flex-wrap gap-2.5">
@@ -394,7 +394,7 @@ export default function PatientReportsPage() {
                                     title: `Avaliação em ${formattedDate} - ${r.template?.title || 'Ficha Clínica'}`,
                                   })
                                 }
-                                className="group relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shadow-2xs hover:shadow-md transition-all cursor-pointer"
+                                className="group relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 shadow-2xs hover:shadow-md transition-all cursor-pointer"
                                 title="Clique para expandir"
                               >
                                 <img
@@ -412,8 +412,8 @@ export default function PatientReportsPage() {
                       )}
 
                       {r.notes && (
-                        <p className="text-xs text-slate-600 bg-white p-3 rounded-lg border border-slate-200">
-                          <span className="font-bold text-slate-800">Parecer do Fisioterapeuta: </span>
+                        <p className="text-xs text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-700">
+                          <span className="font-bold text-slate-800 dark:text-slate-100">Parecer do Fisioterapeuta: </span>
                           {r.notes}
                         </p>
                       )}

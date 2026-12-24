@@ -319,30 +319,30 @@ export default function NewPatientPage() {
       <main className="flex-1 p-4 sm:p-6 md:p-8 space-y-6 overflow-y-auto max-w-4xl max-w-full">
         <Link
           href="/pacientes"
-          className="inline-flex items-center space-x-2 text-sm font-semibold text-slate-500 hover:text-slate-800 transition-colors"
+          className="inline-flex items-center space-x-2 text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Voltar para Lista de Pacientes</span>
         </Link>
 
         {error && (
-          <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-4 flex items-center space-x-3 text-red-600 text-sm">
+          <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-4 flex items-center space-x-3 text-red-600 dark:text-red-400 text-sm">
             <AlertCircle className="w-5 h-5 shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 md:p-8 space-y-8">
+        <form onSubmit={handleSubmit} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 md:p-8 space-y-8">
           {/* Section 1: Dados Pessoais */}
           <div className="space-y-4">
-            <h3 className="font-bold text-slate-800 text-base sm:text-lg border-b border-slate-100 pb-3 flex items-center space-x-2">
-              <User className="w-5 h-5 text-blue-600" />
+            <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base sm:text-lg border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center space-x-2">
+              <User className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               <span>Dados Pessoais e Contato</span>
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
               <div className="md:col-span-2">
-                <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">
                   Nome Completo do Paciente *
                 </label>
                 <input
@@ -351,17 +351,17 @@ export default function NewPatientPage() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Ex: Maria das Dores Silva"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:bg-white focus:border-blue-500 focus:outline-none transition-all"
+                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none transition-all"
                 />
               </div>
 
               {/* Fisioterapeuta Responsável */}
               <div className="md:col-span-2">
-                <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">
                   Fisioterapeuta Responsável *
                 </label>
                 {therapists.length === 0 ? (
-                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500">
+                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400">
                     {loadingTherapists ? 'Carregando profissionais da clínica...' : 'Nenhum profissional disponível.'}
                   </div>
                 ) : (
@@ -374,13 +374,13 @@ export default function NewPatientPage() {
                     }))}
                   />
                 )}
-                <p className="text-[11px] text-slate-400 mt-1">
+                <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">
                   O paciente será vinculado ao profissional selecionado e também ficará visível para a administração da clínica.
                 </p>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">
                   CPF (com formatação) *
                 </label>
                 <input
@@ -390,12 +390,12 @@ export default function NewPatientPage() {
                   onChange={handleCpfChange}
                   maxLength={14}
                   placeholder="000.000.000-00"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:bg-white focus:border-blue-500 focus:outline-none transition-all font-mono"
+                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none transition-all font-mono"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">
                   Data de Nascimento *
                 </label>
                 <input
@@ -403,12 +403,12 @@ export default function NewPatientPage() {
                   required
                   value={birthDate}
                   onChange={(e) => setBirthDate(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:bg-white focus:border-blue-500 focus:outline-none transition-all"
+                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none transition-all"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">
                   Gênero *
                 </label>
                 <CustomSelect
@@ -423,7 +423,7 @@ export default function NewPatientPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">
                   Estado Civil
                 </label>
                 <CustomSelect
@@ -440,7 +440,7 @@ export default function NewPatientPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">
                   Telefone / WhatsApp *
                 </label>
                 <input
@@ -450,12 +450,12 @@ export default function NewPatientPage() {
                   onChange={handlePhoneChange}
                   maxLength={15}
                   placeholder="(11) 99999-9999"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:bg-white focus:border-blue-500 focus:outline-none transition-all font-mono"
+                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none transition-all font-mono"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">
                   Telefone de Emergência
                 </label>
                 <input
@@ -464,12 +464,12 @@ export default function NewPatientPage() {
                   onChange={(e) => setEmergencyContact(formatPhone(e.target.value))}
                   maxLength={15}
                   placeholder="(11) 98888-8888"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:bg-white focus:border-blue-500 focus:outline-none transition-all font-mono"
+                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none transition-all font-mono"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">
                   E-mail
                 </label>
                 <input
@@ -477,12 +477,12 @@ export default function NewPatientPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="paciente@email.com"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:bg-white focus:border-blue-500 focus:outline-none transition-all"
+                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none transition-all"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">
                   Valor por Sessão (R$) *
                 </label>
                 <CurrencyInput
@@ -495,17 +495,17 @@ export default function NewPatientPage() {
           </div>
 
           {/* Section 3: NEW! Plano de Atendimento & Lançamento Recorrente na Agenda */}
-          <div className="bg-gradient-to-br from-blue-50/80 via-slate-50 to-indigo-50/50 border border-blue-200/80 rounded-2xl p-5 sm:p-6 space-y-5 shadow-2xs">
+          <div className="bg-gradient-to-br from-blue-50/80 via-slate-50 to-indigo-50/50 dark:from-slate-800/70 dark:via-slate-900 dark:to-blue-950/30 border border-blue-200/80 dark:border-slate-700 rounded-2xl p-5 sm:p-6 space-y-5 shadow-2xs">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-3">
                 <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold shadow-md shadow-blue-500/20">
                   <Calendar className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-slate-800 text-base sm:text-lg">
+                  <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base sm:text-lg">
                     Plano de Atendimento & Lançamento na Agenda
                   </h3>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Defina a quantidade de sessões e horários semanais para criar os agendamentos automaticamente
                   </p>
                 </div>
@@ -519,7 +519,7 @@ export default function NewPatientPage() {
                   onChange={(e) => setEnableSchedulePlan(e.target.checked)}
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                <div className="w-11 h-6 bg-slate-300 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
               </label>
             </div>
 
@@ -529,14 +529,14 @@ export default function NewPatientPage() {
               const formattedEndDate = endDate ? endDate.split('-').reverse().join('/') : '--/--/----';
 
               return (
-                <div className="space-y-5 pt-3 border-t border-blue-200/60 text-xs">
+                <div className="space-y-5 pt-3 border-t border-blue-200/60 dark:border-slate-700 text-xs">
                   {/* 3-Column Plan Inputs Grid */}
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {/* 1. Quantidade por Semana (Select 1x a 7x) */}
                     <div>
-                      <label className="block font-bold text-slate-700 uppercase tracking-wider mb-2 text-blue-900 flex items-center justify-between">
+                      <label className="block font-bold text-blue-900 dark:text-blue-300 uppercase tracking-wider mb-2 flex items-center justify-between">
                         <span>Qtd. por Semana *</span>
-                        <span className="text-[10px] bg-blue-100 text-blue-800 px-1.5 py-0.2 rounded font-bold lowercase">até 7x/sem</span>
+                        <span className="text-[10px] bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 px-1.5 py-0.2 rounded font-bold lowercase">até 7x/sem</span>
                       </label>
                       <CustomSelect
                         value={plan.weeklyCount || 1}
@@ -547,12 +547,12 @@ export default function NewPatientPage() {
                           label: `${val}x / semana (~${val * 4} atendimentos/mês)`,
                         }))}
                       />
-                      <p className="text-[10px] text-slate-500 font-semibold mt-1">~{plan.monthlyCount} atendimentos / mês</p>
+                      <p className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold mt-1">~{plan.monthlyCount} atendimentos / mês</p>
                     </div>
 
                     {/* 2. Data de Início do Tratamento */}
                     <div>
-                      <label className="block font-bold text-slate-700 uppercase tracking-wider mb-2">
+                      <label className="block font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-2">
                         Data de Início *
                       </label>
                       <input
@@ -560,14 +560,14 @@ export default function NewPatientPage() {
                         required={enableSchedulePlan}
                         value={startDate}
                         onChange={(e) => setStartDate(e.target.value)}
-                        className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-blue-500 focus:outline-none"
+                        className="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-800 dark:text-slate-100 focus:border-blue-500 focus:outline-none"
                       />
-                      <p className="text-[10px] text-slate-500 font-semibold mt-1">Primeiro atendimento</p>
+                      <p className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold mt-1">Primeiro atendimento</p>
                     </div>
 
                     {/* 3. Data Final do Tratamento */}
                     <div>
-                      <label className="block font-bold text-slate-700 uppercase tracking-wider mb-2">
+                      <label className="block font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-2">
                         Data Final do Tratamento *
                       </label>
                       <input
@@ -575,56 +575,56 @@ export default function NewPatientPage() {
                         required={enableSchedulePlan}
                         value={endDate}
                         onChange={(e) => setEndDate(e.target.value)}
-                        className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:border-blue-500 focus:outline-none"
+                        className="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-900 dark:text-slate-100 focus:border-blue-500 focus:outline-none"
                       />
-                      <p className="text-[10px] text-slate-500 font-semibold mt-1">Período de agendamento</p>
+                      <p className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold mt-1">Período de agendamento</p>
                     </div>
                   </div>
 
                   {/* Summary Indicators Bar */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-white p-4 rounded-xl border border-blue-200 shadow-sm text-xs">
-                    <div className="flex flex-col space-y-1.5 p-3 bg-blue-50/50 rounded-xl border border-blue-100">
-                      <span className="text-slate-500 font-bold text-[10px] uppercase tracking-wider flex items-center space-x-1.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-white dark:bg-slate-900 p-4 rounded-xl border border-blue-200 dark:border-slate-700 shadow-sm text-xs">
+                    <div className="flex flex-col space-y-1.5 p-3 bg-blue-50/50 dark:bg-blue-950/40 rounded-xl border border-blue-100 dark:border-blue-900/60">
+                      <span className="text-slate-500 dark:text-slate-400 font-bold text-[10px] uppercase tracking-wider flex items-center space-x-1.5">
                         <div className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></div>
                         <span>Frequência Semanal</span>
                       </span>
-                      <span className="font-extrabold text-blue-900 text-sm">
-                        {plan.weeklyCount} <span className="text-xs font-semibold text-blue-700/80">sessões/sem</span>
+                      <span className="font-extrabold text-blue-900 dark:text-blue-300 text-sm">
+                        {plan.weeklyCount} <span className="text-xs font-semibold text-blue-700/80 dark:text-blue-400/80">sessões/sem</span>
                       </span>
                     </div>
 
-                    <div className="flex flex-col space-y-1.5 p-3 bg-emerald-50/50 rounded-xl border border-emerald-100">
-                      <span className="text-slate-500 font-bold text-[10px] uppercase tracking-wider flex items-center space-x-1.5">
+                    <div className="flex flex-col space-y-1.5 p-3 bg-emerald-50/50 dark:bg-emerald-950/40 rounded-xl border border-emerald-100 dark:border-emerald-900/60">
+                      <span className="text-slate-500 dark:text-slate-400 font-bold text-[10px] uppercase tracking-wider flex items-center space-x-1.5">
                         <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
                         <span>Total no Período</span>
                       </span>
-                      <span className="font-extrabold text-emerald-900 text-sm">
-                        {plan.totalSessions} <span className="text-xs font-semibold text-emerald-700/80">atendimentos</span>
+                      <span className="font-extrabold text-emerald-900 dark:text-emerald-300 text-sm">
+                        {plan.totalSessions} <span className="text-xs font-semibold text-emerald-700/80 dark:text-emerald-400/80">atendimentos</span>
                       </span>
                     </div>
 
-                    <div className="flex flex-col space-y-1.5 p-3 bg-slate-50/80 rounded-xl border border-slate-200">
-                      <span className="text-slate-500 font-bold text-[10px] uppercase tracking-wider flex items-center space-x-1.5">
+                    <div className="flex flex-col space-y-1.5 p-3 bg-slate-50/80 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700">
+                      <span className="text-slate-500 dark:text-slate-400 font-bold text-[10px] uppercase tracking-wider flex items-center space-x-1.5">
                         <div className="w-2 h-2 rounded-full bg-slate-400"></div>
                         <span>Duração Estimada</span>
                       </span>
-                      <span className="font-extrabold text-slate-800 text-sm">
-                        ~{plan.durationWeeks} <span className="text-xs font-semibold text-slate-500">semana(s)</span>
+                      <span className="font-extrabold text-slate-800 dark:text-slate-100 text-sm">
+                        ~{plan.durationWeeks} <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">semana(s)</span>
                       </span>
                     </div>
                   </div>
                   {/* Rule Banner */}
-                  <div className="bg-indigo-50/80 border border-indigo-200/80 p-2.5 rounded-xl flex flex-wrap items-center justify-between gap-2 text-xs text-indigo-900">
+                  <div className="bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/60 p-2.5 rounded-xl flex flex-wrap items-center justify-between gap-2 text-xs text-indigo-900 dark:text-indigo-200">
                     <span className="font-medium flex items-center space-x-1">
                       <span>📌</span>
                       <span><strong>1ª Sessão:</strong> Avaliação Inicial | <strong>1º Atendimento do Mês:</strong> Reavaliação Mensal</span>
                     </span>
-                    <span className="text-[10px] bg-indigo-100 text-indigo-800 font-bold px-2 py-0.5 rounded-full uppercase">Regra do Sistema</span>
+                    <span className="text-[10px] bg-indigo-100 dark:bg-indigo-900/70 text-indigo-800 dark:text-indigo-200 font-bold px-2 py-0.5 rounded-full uppercase">Regra do Sistema</span>
                   </div>
 
                   {/* Days of the Week & Time Selection */}
                   <div className="space-y-3">
-                    <label className="block font-bold text-slate-700 uppercase tracking-wider">
+                    <label className="block font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider">
                       Dias da Semana & Horários Disponíveis *
                     </label>
 
@@ -638,34 +638,34 @@ export default function NewPatientPage() {
                             key={day.id}
                             className={`p-3 rounded-xl border transition-all space-y-2 ${
                               isSelected
-                                ? 'bg-white border-blue-400 shadow-xs'
-                                : 'bg-white/60 border-slate-200 text-slate-500'
+                                ? 'bg-white dark:bg-slate-900 border-blue-400 dark:border-blue-500 shadow-xs'
+                                : 'bg-white/60 dark:bg-slate-900/50 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400'
                             }`}
                           >
                             <div
                               onClick={() => toggleDaySelection(day.id)}
                               className="flex items-center justify-between cursor-pointer select-none"
                             >
-                              <span className={`font-bold text-xs ${isSelected ? 'text-blue-900' : 'text-slate-600'}`}>
+                              <span className={`font-bold text-xs ${isSelected ? 'text-blue-900 dark:text-blue-300' : 'text-slate-600 dark:text-slate-400'}`}>
                                 {day.label}
                               </span>
                               <input
                                 type="checkbox"
                                 checked={isSelected}
                                 onChange={() => {}}
-                                className="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500 cursor-pointer"
+                                className="w-4 h-4 text-blue-600 rounded border-slate-300 dark:border-slate-600 focus:ring-blue-500 cursor-pointer"
                               />
                             </div>
 
                             {isSelected && (
-                              <div className="grid grid-cols-2 gap-2 pt-1 border-t border-slate-100">
+                              <div className="grid grid-cols-2 gap-2 pt-1 border-t border-slate-100 dark:border-slate-800">
                                 <div>
                                   <span className="text-[10px] text-slate-400 font-semibold uppercase">Início</span>
                                   <input
                                     type="time"
                                     value={dayConfig.startTime}
                                     onChange={(e) => updateDayTime(day.id, 'startTime', e.target.value)}
-                                    className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs font-mono font-bold text-slate-800"
+                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-xs font-mono font-bold text-slate-800 dark:text-slate-100"
                                   />
                                 </div>
                                 <div>
@@ -674,7 +674,7 @@ export default function NewPatientPage() {
                                     type="time"
                                     value={dayConfig.endTime}
                                     onChange={(e) => updateDayTime(day.id, 'endTime', e.target.value)}
-                                    className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs font-mono font-bold text-slate-800"
+                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-xs font-mono font-bold text-slate-800 dark:text-slate-100"
                                   />
                                 </div>
                               </div>
@@ -700,18 +700,18 @@ export default function NewPatientPage() {
           </div>
 
           {/* LGPD Compliance Notice */}
-          <div className="bg-slate-50 border border-slate-200/90 rounded-2xl p-4 flex items-start space-x-3 text-xs text-slate-600">
-            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+          <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200/90 dark:border-slate-700 rounded-2xl p-4 flex items-start space-x-3 text-xs text-slate-600 dark:text-slate-300">
+            <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
             <p className="leading-relaxed">
               <strong>Proteção de Dados (LGPD):</strong> Os dados cadastrais e clínicos registrados destinam-se exclusivamente à prestação de assistência fisioterapêutica e cumprimento de obrigação legal de guarda de prontuário (Resolução COFFITO nº 414/2012 e Lei nº 13.787/2018), com acesso restrito aos profissionais autorizados.
             </p>
           </div>
 
           {/* Form Actions */}
-          <div className="pt-4 border-t border-slate-100 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-3 sm:space-x-4">
+          <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-3 sm:space-x-4">
             <Link
               href="/pacientes"
-              className="px-6 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm hover:bg-slate-50 transition-colors text-center"
+              className="px-6 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-semibold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-center"
             >
               Cancelar
             </Link>

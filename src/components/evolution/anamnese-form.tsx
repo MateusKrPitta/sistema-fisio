@@ -46,31 +46,31 @@ const RichTextEditor = ({ value, onChange, label }: { value: string, onChange: (
 
   return (
     <div className="space-y-1.5">
-      <label className="block text-sm font-bold text-slate-800">{label}</label>
-      <div className="border border-slate-300 rounded-xl overflow-hidden focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20 transition-all bg-white shadow-xs">
+      <label className="block text-sm font-bold text-slate-800 dark:text-slate-100">{label}</label>
+      <div className="border border-slate-300 dark:border-slate-700 rounded-xl overflow-hidden focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20 transition-all bg-white dark:bg-slate-950 shadow-xs">
         
         {/* Toolbar */}
-        <div className="flex items-center gap-1 border-b border-slate-200 bg-slate-50 p-2 overflow-x-auto">
-          <button type="button" onClick={() => format('bold')} className="p-1.5 text-slate-600 hover:bg-slate-200 rounded transition-colors" title="Negrito"><Bold className="w-4 h-4"/></button>
-          <button type="button" onClick={() => format('italic')} className="p-1.5 text-slate-600 hover:bg-slate-200 rounded transition-colors" title="Itálico"><Italic className="w-4 h-4"/></button>
-          <button type="button" onClick={() => format('underline')} className="p-1.5 text-slate-600 hover:bg-slate-200 rounded transition-colors" title="Sublinhado"><Underline className="w-4 h-4"/></button>
-          <button type="button" onClick={() => format('strikeThrough')} className="p-1.5 text-slate-600 hover:bg-slate-200 rounded transition-colors" title="Tachado"><Strikethrough className="w-4 h-4"/></button>
-          <div className="w-px h-4 bg-slate-300 mx-1"></div>
-          <button type="button" onClick={() => format('insertOrderedList')} className="p-1.5 text-slate-600 hover:bg-slate-200 rounded transition-colors" title="Lista Numerada"><ListOrdered className="w-4 h-4"/></button>
-          <button type="button" onClick={() => format('insertUnorderedList')} className="p-1.5 text-slate-600 hover:bg-slate-200 rounded transition-colors" title="Lista de Pontos"><List className="w-4 h-4"/></button>
-          <div className="w-px h-4 bg-slate-300 mx-1"></div>
-          <button type="button" onClick={() => format('justifyLeft')} className="p-1.5 text-slate-600 hover:bg-slate-200 rounded transition-colors"><AlignLeft className="w-4 h-4"/></button>
-          <button type="button" onClick={() => format('justifyCenter')} className="p-1.5 text-slate-600 hover:bg-slate-200 rounded transition-colors"><AlignCenter className="w-4 h-4"/></button>
-          <button type="button" onClick={() => format('justifyRight')} className="p-1.5 text-slate-600 hover:bg-slate-200 rounded transition-colors"><AlignRight className="w-4 h-4"/></button>
-          <div className="w-px h-4 bg-slate-300 mx-1"></div>
-          <button type="button" onClick={() => format('removeFormat')} className="p-1.5 text-slate-600 hover:bg-slate-200 rounded transition-colors" title="Limpar Formatação"><Eraser className="w-4 h-4"/></button>
+        <div className="flex items-center gap-1 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-2 overflow-x-auto">
+          <button type="button" onClick={() => format('bold')} className="p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 rounded transition-colors" title="Negrito"><Bold className="w-4 h-4"/></button>
+          <button type="button" onClick={() => format('italic')} className="p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 rounded transition-colors" title="Itálico"><Italic className="w-4 h-4"/></button>
+          <button type="button" onClick={() => format('underline')} className="p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 rounded transition-colors" title="Sublinhado"><Underline className="w-4 h-4"/></button>
+          <button type="button" onClick={() => format('strikeThrough')} className="p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 rounded transition-colors" title="Tachado"><Strikethrough className="w-4 h-4"/></button>
+          <div className="w-px h-4 bg-slate-300 dark:bg-slate-700 mx-1"></div>
+          <button type="button" onClick={() => format('insertOrderedList')} className="p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 rounded transition-colors" title="Lista Numerada"><ListOrdered className="w-4 h-4"/></button>
+          <button type="button" onClick={() => format('insertUnorderedList')} className="p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 rounded transition-colors" title="Lista de Pontos"><List className="w-4 h-4"/></button>
+          <div className="w-px h-4 bg-slate-300 dark:bg-slate-700 mx-1"></div>
+          <button type="button" onClick={() => format('justifyLeft')} className="p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 rounded transition-colors"><AlignLeft className="w-4 h-4"/></button>
+          <button type="button" onClick={() => format('justifyCenter')} className="p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 rounded transition-colors"><AlignCenter className="w-4 h-4"/></button>
+          <button type="button" onClick={() => format('justifyRight')} className="p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 rounded transition-colors"><AlignRight className="w-4 h-4"/></button>
+          <div className="w-px h-4 bg-slate-300 dark:bg-slate-700 mx-1"></div>
+          <button type="button" onClick={() => format('removeFormat')} className="p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 rounded transition-colors" title="Limpar Formatação"><Eraser className="w-4 h-4"/></button>
         </div>
 
         {/* Editor Area */}
         <div
           ref={editorRef}
           contentEditable
-          className="p-4 min-h-[120px] text-sm text-slate-800 focus:outline-none outline-none [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5"
+          className="p-4 min-h-[120px] text-sm text-slate-800 dark:text-slate-100 focus:outline-none outline-none [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5"
           onInput={handleInput}
         />
       </div>
@@ -140,8 +140,8 @@ export function AnamneseForm({ patientId, appointmentId }: { patientId: string, 
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <div className="flex items-center justify-between border-b border-slate-200 pb-4">
-        <h2 className="text-xl font-bold text-slate-900">Anamnese</h2>
+      <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
+        <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">Anamnese</h2>
       </div>
 
       <div className="space-y-6">

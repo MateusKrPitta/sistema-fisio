@@ -179,14 +179,14 @@ export default function FormTemplateViewPage() {
             <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
           </div>
         ) : !previewTemplate ? (
-          <div className="p-8 text-center text-slate-500">Avaliação não encontrada.</div>
+          <div className="p-8 text-center text-slate-500 dark:text-slate-400">Avaliação não encontrada.</div>
         ) : (
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 w-full max-w-4xl mx-auto space-y-6">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 w-full max-w-4xl mx-auto space-y-6">
             {/* Form Viewer */}
                 {/* Banner alert */}
-                <div className="bg-blue-50/80 border border-blue-200/90 rounded-2xl p-4 flex items-center justify-between text-xs text-blue-900">
+                <div className="bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200/90 dark:border-blue-800/60 rounded-2xl p-4 flex items-center justify-between text-xs text-blue-900 dark:text-blue-200">
                   <div className="flex items-center space-x-2">
-                    <Sparkles className="w-4 h-4 text-blue-600 shrink-0" />
+                    <Sparkles className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
                     <p className="font-semibold">
                       Esta é a prévia interativa exata de como a Avaliação será preenchida para o paciente durante as consultas.
                     </p>
@@ -202,7 +202,7 @@ export default function FormTemplateViewPage() {
                     const glasgowScore = isGlasgowMod ? calculateGlasgowScore(mod) : 0;
 
                     return (
-                      <div key={mod.id} className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden space-y-4">
+                      <div key={mod.id} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden space-y-4">
                         {/* Module Header Banner */}
                         <div className="bg-slate-900 text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                           <div className="flex items-center space-x-3">
@@ -249,15 +249,15 @@ export default function FormTemplateViewPage() {
                             const currentVal = previewAnswers[answerKey];
 
                             return (
-                              <div key={answerKey} className="space-y-2 border-b border-slate-100 pb-5 last:border-0 last:pb-0">
+                              <div key={answerKey} className="space-y-2 border-b border-slate-100 dark:border-slate-800 pb-5 last:border-0 last:pb-0">
                                 <div className="flex items-center justify-between">
-                                  <label className="block text-xs font-bold text-slate-800">
+                                  <label className="block text-xs font-bold text-slate-800 dark:text-slate-100">
                                     {f.label}
                                     {f.isRequired && <span className="text-red-500 ml-1">*</span>}
                                   </label>
 
                                   {f.unit && (
-                                    <span className="bg-slate-100 text-slate-600 text-[10px] font-bold px-2 py-0.5 rounded-md border border-slate-200">
+                                    <span className="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-bold px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700">
                                       Unidade: {f.unit}
                                     </span>
                                   )}
@@ -269,9 +269,9 @@ export default function FormTemplateViewPage() {
 
                                 {/* EVA Pain Slider */}
                                 {f.fieldType === 'scale_0_10' && (
-                                  <div className="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                  <div className="space-y-3 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
                                     <div className="flex items-center justify-between">
-                                      <span className="text-xs font-semibold text-slate-600">Selecione de 0 a 10:</span>
+                                      <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">Selecione de 0 a 10:</span>
                                       <span className="px-3 py-1 bg-blue-600 text-white rounded-full text-xs font-bold shadow-xs">
                                         {currentVal !== undefined ? `${currentVal} / 10` : '0 / 10'}
                                       </span>
@@ -283,7 +283,7 @@ export default function FormTemplateViewPage() {
                                       step="1"
                                       value={currentVal ?? 0}
                                       onChange={(e) => setPreviewAnswers({ ...previewAnswers, [answerKey]: Number(e.target.value) })}
-                                      className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+                                      className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-600"
                                     />
                                   </div>
                                 )}
@@ -315,7 +315,7 @@ export default function FormTemplateViewPage() {
                                                   : isYellow
                                                   ? 'bg-amber-50 border-amber-500 ring-2 ring-amber-500/20 text-amber-950 font-semibold shadow-xs'
                                                   : 'bg-red-50 border-red-500 ring-2 ring-red-500/20 text-red-950 font-semibold shadow-xs'
-                                                : 'bg-slate-50/80 border-slate-200 hover:bg-slate-100 text-slate-700'
+                                                : 'bg-slate-50/80 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200'
                                             }`}
                                           >
                                             <div className="flex items-center justify-between">
@@ -327,7 +327,7 @@ export default function FormTemplateViewPage() {
                                                       : isYellow
                                                       ? 'bg-amber-600 text-white'
                                                       : 'bg-red-600 text-white'
-                                                    : 'bg-slate-200 text-slate-600'
+                                                    : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
                                                 }`}
                                               >
                                                 {pts}
@@ -366,7 +366,7 @@ export default function FormTemplateViewPage() {
                                                   : isYellow
                                                   ? 'bg-amber-50 border-amber-500 ring-2 ring-amber-500/20 text-amber-950 font-semibold shadow-xs'
                                                   : 'bg-red-50 border-red-500 ring-2 ring-red-500/20 text-red-950 font-semibold shadow-xs'
-                                                : 'bg-slate-50/80 border-slate-200 hover:bg-slate-100 text-slate-700'
+                                                : 'bg-slate-50/80 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200'
                                             }`}
                                           >
                                             <div className="flex items-center justify-between">
@@ -378,7 +378,7 @@ export default function FormTemplateViewPage() {
                                                       : isYellow
                                                       ? 'bg-amber-600 text-white'
                                                       : 'bg-red-600 text-white'
-                                                    : 'bg-slate-200 text-slate-600'
+                                                    : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
                                                 }`}
                                               >
                                                 {pts}
@@ -410,8 +410,8 @@ export default function FormTemplateViewPage() {
                                             onClick={() => setPreviewAnswers({ ...previewAnswers, [answerKey]: opt })}
                                             className={`p-3 rounded-xl border text-left transition-all flex items-center justify-between space-x-3 cursor-pointer ${
                                               isSelected
-                                                ? 'bg-blue-50 border-blue-500 ring-1 ring-blue-500 text-blue-950 font-semibold'
-                                                : 'bg-white border-slate-200 hover:border-blue-200 hover:bg-slate-50'
+                                                ? 'bg-blue-50 dark:bg-blue-950/50 border-blue-500 ring-1 ring-blue-500 text-blue-950 dark:text-blue-200 font-semibold'
+                                                : 'bg-white dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-blue-200 dark:hover:border-blue-700 hover:bg-slate-50 dark:hover:bg-slate-800'
                                             }`}
                                           >
                                             <span className="text-xs font-bold leading-snug">{optStr}</span>
@@ -450,7 +450,7 @@ export default function FormTemplateViewPage() {
                                                   : is12
                                                   ? 'bg-amber-50 border-amber-500 ring-2 ring-amber-500/20 text-amber-950 font-semibold shadow-xs'
                                                   : 'bg-emerald-50 border-emerald-500 ring-2 ring-emerald-500/20 text-emerald-950 font-semibold shadow-xs'
-                                                : 'bg-slate-50/80 border-slate-200 hover:bg-slate-100 text-slate-700'
+                                                : 'bg-slate-50/80 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200'
                                             }`}
                                           >
                                             <div className="flex items-center justify-between">
@@ -495,7 +495,7 @@ export default function FormTemplateViewPage() {
                                             className={`p-3 rounded-xl border text-left transition-all flex flex-col justify-between space-y-2 cursor-pointer ${
                                               isSelected
                                                 ? 'bg-blue-50 border-blue-500 ring-2 ring-blue-500/20 text-blue-950 font-semibold shadow-xs'
-                                                : 'bg-slate-50/80 border-slate-200 hover:bg-slate-100 text-slate-700'
+                                                : 'bg-slate-50/80 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200'
                                             }`}
                                           >
                                             <div className="flex items-center justify-between">
@@ -503,7 +503,7 @@ export default function FormTemplateViewPage() {
                                                 className={`font-black text-[10px] px-2 py-0.5 rounded-md shadow-2xs ${
                                                   isSelected
                                                     ? 'bg-blue-600 text-white'
-                                                    : 'bg-slate-200 text-slate-600'
+                                                    : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
                                                 }`}
                                               >
                                                 {ptsLabel}
@@ -542,7 +542,7 @@ export default function FormTemplateViewPage() {
                                                   : isHigh
                                                   ? 'bg-red-50 border-red-500 ring-2 ring-red-500/20 text-red-950 font-semibold shadow-xs'
                                                   : 'bg-amber-50 border-amber-500 ring-2 ring-amber-500/20 text-amber-950 font-semibold shadow-xs'
-                                                : 'bg-slate-50/80 border-slate-200 hover:bg-slate-100 text-slate-700'
+                                                : 'bg-slate-50/80 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200'
                                             }`}
                                           >
                                             <div className="flex items-center justify-between">
@@ -554,7 +554,7 @@ export default function FormTemplateViewPage() {
                                                       : isHigh
                                                       ? 'bg-red-600 text-white'
                                                       : 'bg-amber-600 text-white'
-                                                    : 'bg-slate-200 text-slate-600'
+                                                    : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
                                                 }`}
                                               >
                                                 Grau {pts}
@@ -580,7 +580,7 @@ export default function FormTemplateViewPage() {
                                             className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all ${
                                               isSelected
                                                 ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
-                                                : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                                                : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
                                             }`}
                                           >
                                             {opt}
@@ -597,10 +597,10 @@ export default function FormTemplateViewPage() {
                                     <input
                                       type="number"
                                       placeholder={`0 ${f.unit || ''}`}
-                                      className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-3.5 pr-12 py-2 text-sm font-mono text-slate-800"
+                                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl pl-3.5 pr-12 py-2 text-sm font-mono text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
                                     />
                                     {f.unit && (
-                                      <span className="absolute right-3 top-2 text-xs text-blue-600 font-extrabold font-mono pointer-events-none bg-blue-50 px-1.5 py-0.5 rounded border border-blue-100">
+                                      <span className="absolute right-3 top-2 text-xs text-blue-600 dark:text-blue-400 font-extrabold font-mono pointer-events-none bg-blue-50 dark:bg-blue-950/60 px-1.5 py-0.5 rounded border border-blue-100 dark:border-blue-800">
                                         {f.unit}
                                       </span>
                                     )}
@@ -612,7 +612,7 @@ export default function FormTemplateViewPage() {
                                   <input
                                     type="text"
                                     placeholder="Digite a resposta..."
-                                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-sm text-slate-800"
+                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
                                   />
                                 )}
 
@@ -621,7 +621,7 @@ export default function FormTemplateViewPage() {
                                   <textarea
                                     rows={3}
                                     placeholder="Descreva detalhadamente..."
-                                    className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-800"
+                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
                                   />
                                 )}
                               </div>

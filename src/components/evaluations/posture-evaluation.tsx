@@ -106,14 +106,14 @@ export function PostureEvaluation({ patientId, recordDate, onSuccess }: { patien
 
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-6">
-        <div className="flex items-center space-x-3 border-b border-slate-100 pb-4">
-          <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold shrink-0">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-6">
+        <div className="flex items-center space-x-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div className="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-400 flex items-center justify-center font-bold shrink-0">
             <UserCheck className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-base font-bold text-slate-800">Avaliação Postural e Fotometria</h3>
-            <p className="text-xs text-slate-500">Mapeamento biomecânico e registro de desvios e alinhamentos corporais</p>
+            <h3 className="text-base font-bold text-slate-800 dark:text-slate-100">Avaliação Postural e Fotometria</h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Mapeamento biomecânico e registro de desvios e alinhamentos corporais</p>
           </div>
         </div>
 
@@ -121,7 +121,7 @@ export function PostureEvaluation({ patientId, recordDate, onSuccess }: { patien
         <div className="space-y-6">
           {POSTURAL_SECTIONS.map((sec, sIdx) => (
             <div key={sIdx} className="space-y-3">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 bg-slate-50 p-2.5 rounded-lg border border-slate-200/80">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/70 p-2.5 rounded-lg border border-slate-200/80 dark:border-slate-700">
                 {sec.title}
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -134,12 +134,12 @@ export function PostureEvaluation({ patientId, recordDate, onSuccess }: { patien
                       onClick={() => handleToggle(item)}
                       className={`flex items-center space-x-3 p-3 rounded-xl border text-left text-xs font-medium transition-all ${
                         isChecked 
-                          ? 'bg-purple-50/80 border-purple-300 text-purple-900 shadow-xs' 
-                          : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                          ? 'bg-purple-50/80 dark:bg-purple-950/50 border-purple-300 dark:border-purple-600 text-purple-900 dark:text-purple-200 shadow-xs' 
+                          : 'bg-white dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
                       }`}
                     >
                       <div className={`w-4 h-4 rounded flex items-center justify-center border transition-colors shrink-0 ${
-                        isChecked ? 'bg-purple-600 border-purple-600 text-white' : 'border-slate-300 bg-white'
+                        isChecked ? 'bg-purple-600 border-purple-600 text-white' : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900'
                       }`}>
                         {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
                       </div>
@@ -162,7 +162,7 @@ export function PostureEvaluation({ patientId, recordDate, onSuccess }: { patien
 
         {/* Notes */}
         <div className="space-y-1.5">
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+          <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
             Observações e Conduta Terapêutica Postural:
           </label>
           <textarea
@@ -170,11 +170,11 @@ export function PostureEvaluation({ patientId, recordDate, onSuccess }: { patien
             onChange={(e) => setPostureNotes(e.target.value)}
             placeholder="Ex: Trabalho de fortalecimento de cadeia posterior e alinhamento escapular..."
             rows={3}
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-sm text-slate-800 focus:bg-white focus:border-blue-500 focus:outline-none"
+            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none"
           />
         </div>
 
-        <div className="flex justify-end pt-4 border-t border-slate-100">
+        <div className="flex justify-end pt-4 border-t border-slate-100 dark:border-slate-800">
           <button
             type="button"
             onClick={handleSave}

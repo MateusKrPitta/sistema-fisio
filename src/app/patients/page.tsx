@@ -1372,7 +1372,7 @@ export default function PatientsListPage() {
                         </div>
 
                         <div>
-                          <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+                          <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">
                             Fisioterapeuta Responsável
                           </label>
                           <CustomSelect
@@ -1398,7 +1398,7 @@ export default function PatientsListPage() {
                         </div>
 
                         <div>
-                          <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+                          <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">
                             Valor por Sessão (R$)
                           </label>
                           <CurrencyInput
@@ -1424,8 +1424,8 @@ export default function PatientsListPage() {
                   {detailsTab === 'financial' && (
                     <div className="space-y-4 pt-1">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div className="bg-emerald-50/80 p-5 rounded-xl border border-emerald-200 space-y-3">
-                          <label className="block text-xs font-bold uppercase tracking-wider text-emerald-900">
+                        <div className="bg-emerald-50/80 dark:bg-emerald-950/30 p-5 rounded-xl border border-emerald-200 dark:border-emerald-800/60 space-y-3">
+                          <label className="block text-xs font-bold uppercase tracking-wider text-emerald-900 dark:text-emerald-300">
                             Valor Acordado por Sessão (R$)
                           </label>
                           <CurrencyInput
@@ -1439,19 +1439,19 @@ export default function PatientsListPage() {
                             }
                             placeholder="R$ 150,00"
                           />
-                          <p className="text-[11px] text-emerald-700">
+                          <p className="text-[11px] text-emerald-700 dark:text-emerald-400">
                             Altere o valor acima para atualizar a base de baixa no financeiro.
                           </p>
                         </div>
 
-                        <div className="bg-blue-50/80 p-5 rounded-xl border border-blue-200 space-y-2">
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-blue-800">Resumo de Sessões e Faturamento</p>
-                          <div className="space-y-1.5 text-slate-800 text-xs">
-                            <p><strong className="text-slate-900">Total de Agendamentos:</strong> {detailedPatient.appointments?.length || 0} sessões</p>
-                            <p><strong className="text-slate-900">Concluídas / Baixadas:</strong> {detailedPatient.appointments?.filter((a: any) => a.status === 'finalizado').length || 0} sessões</p>
+                        <div className="bg-blue-50/80 dark:bg-blue-950/30 p-5 rounded-xl border border-blue-200 dark:border-blue-800/60 space-y-2">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-blue-800 dark:text-blue-300">Resumo de Sessões e Faturamento</p>
+                          <div className="space-y-1.5 text-slate-800 dark:text-slate-200 text-xs">
+                            <p><strong className="text-slate-900 dark:text-white">Total de Agendamentos:</strong> {detailedPatient.appointments?.length || 0} sessões</p>
+                            <p><strong className="text-slate-900 dark:text-white">Concluídas / Baixadas:</strong> {detailedPatient.appointments?.filter((a: any) => a.status === 'finalizado').length || 0} sessões</p>
                             <p>
-                              <strong className="text-slate-900">Estimativa Total Tratamento:</strong>{' '}
-                              <span className="font-extrabold text-blue-900 text-sm">
+                              <strong className="text-slate-900 dark:text-white">Estimativa Total Tratamento:</strong>{' '}
+                              <span className="font-extrabold text-blue-900 dark:text-blue-300 text-sm">
                                 {formatCurrency((Number(detailedPatient.sessionRate || detailedPatient.session_rate || 0)) * (detailedPatient.appointments?.length || 0))}
                               </span>
                             </p>
@@ -1515,7 +1515,7 @@ export default function PatientsListPage() {
                               onClick={() => setModalEnablePlan(!modalEnablePlan)}
                               className={`px-3.5 py-1.5 rounded-xl font-bold text-xs transition-all flex items-center space-x-1.5 cursor-pointer ${
                                 modalEnablePlan
-                                  ? 'bg-slate-200 text-slate-700 hover:bg-slate-300'
+                                  ? 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-700'
                                   : 'bg-blue-600 text-white hover:bg-blue-700 shadow-xs'
                               }`}
                             >
@@ -1527,20 +1527,20 @@ export default function PatientsListPage() {
 
                         {/* Interactive Schedule Plan Generator Card */}
                         {modalEnablePlan && (
-                          <div className="bg-blue-50/80 p-4 rounded-xl border border-blue-200 space-y-4">
-                            <div className="flex items-center justify-between border-b border-blue-200/80 pb-2">
-                              <span className="font-bold text-blue-900 text-xs uppercase tracking-wider">
+                          <div className="bg-blue-50/80 dark:bg-slate-800/70 p-4 rounded-xl border border-blue-200 dark:border-slate-700 space-y-4">
+                            <div className="flex items-center justify-between border-b border-blue-200/80 dark:border-slate-700 pb-2">
+                              <span className="font-bold text-blue-900 dark:text-blue-300 text-xs uppercase tracking-wider">
                                 Gerar / Reestruturar Agendamentos Recorrentes
                               </span>
-                              <span className="text-[11px] text-blue-700 font-medium">Defina o período, dias e horários</span>
+                              <span className="text-[11px] text-blue-700 dark:text-blue-400 font-medium">Defina o período, dias e horários</span>
                             </div>
 
                             {/* Safe Transition Banner */}
-                            <div className="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 p-3 rounded-xl flex items-start space-x-2.5 text-xs text-amber-950">
+                            <div className="bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/40 dark:to-orange-950/30 border border-amber-200 dark:border-amber-800/60 p-3 rounded-xl flex items-start space-x-2.5 text-xs text-amber-950 dark:text-amber-200">
                               <span className="text-base shrink-0">🛡️</span>
                               <div className="space-y-0.5">
-                                <p className="font-bold text-[11px] uppercase tracking-wide text-amber-900">Transição Segura de Plano:</p>
-                                <p className="text-[11px] leading-relaxed text-amber-900/90">
+                                <p className="font-bold text-[11px] uppercase tracking-wide text-amber-900 dark:text-amber-300">Transição Segura de Plano:</p>
+                                <p className="text-[11px] leading-relaxed text-amber-900/90 dark:text-amber-200/90">
                                   Atendimentos já <strong>realizados/atendidos</strong> são <strong>100% preservados</strong> no prontuário e financeiro.
                                   Ao definir uma nova data de início (ex: mês que vem), apenas as sessões pendentes futuras a partir dessa data serão readequadas para os novos dias selecionados.
                                 </p>
@@ -1550,7 +1550,7 @@ export default function PatientsListPage() {
                             {/* 4 Columns Grid */}
                             <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                               <div>
-                                <label className="block font-bold text-slate-700 uppercase tracking-wider mb-1 text-[11px]">
+                                <label className="block font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1 text-[11px]">
                                   Qtd. por Semana *
                                 </label>
                                 <CustomSelect
@@ -1565,37 +1565,37 @@ export default function PatientsListPage() {
                               </div>
 
                               <div>
-                                <label className="block font-bold text-slate-700 uppercase tracking-wider mb-1 text-[11px]">
+                                <label className="block font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1 text-[11px]">
                                   Data de Início *
                                 </label>
                                 <input
                                   type="date"
                                   value={modalStartDate}
                                   onChange={(e) => setModalStartDate(e.target.value)}
-                                  className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 focus:border-blue-500 focus:outline-none"
+                                  className="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 dark:text-slate-100 focus:border-blue-500 focus:outline-none"
                                 />
                               </div>
 
                               <div>
-                                <label className="block font-bold text-slate-700 uppercase tracking-wider mb-1 text-[11px]">
+                                <label className="block font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1 text-[11px]">
                                   Data Final do Tratamento *
                                 </label>
                                 <input
                                   type="date"
                                   value={modalEndDate}
                                   onChange={(e) => setModalEndDate(e.target.value)}
-                                  className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 focus:border-blue-500 focus:outline-none"
+                                  className="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 dark:text-slate-100 focus:border-blue-500 focus:outline-none"
                                 />
                               </div>
 
                               <div>
-                                <label className="block font-bold text-slate-700 uppercase tracking-wider mb-1 text-[11px]">
+                                <label className="block font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1 text-[11px]">
                                   Profissional Responsável *
                                 </label>
                                 <select
                                   value={modalPlanUserId}
                                   onChange={(e) => setModalPlanUserId(e.target.value)}
-                                  className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:border-blue-500 focus:outline-none"
+                                  className="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 focus:border-blue-500 focus:outline-none"
                                 >
                                   {therapists.map((t: any) => (
                                     <option key={t.id} value={t.id}>
@@ -1607,24 +1607,24 @@ export default function PatientsListPage() {
                             </div>
 
                             {/* Indicators */}
-                            <div className="bg-white p-3 rounded-lg border border-blue-200 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                              <span>Frequência: <strong className="text-blue-900">{plan.weeklyCount}x/semana</strong></span>
-                              <span>Projeção Mensal: <strong className="text-emerald-900">~{plan.monthlyCount} atendimentos/mês</strong></span>
-                              <span>Total de Atendimentos: <strong className="text-slate-900">{plan.totalSessions} sessões geradas</strong></span>
+                            <div className="bg-white dark:bg-slate-900 p-3 rounded-lg border border-blue-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-300">
+                              <span>Frequência: <strong className="text-blue-900 dark:text-blue-300">{plan.weeklyCount}x/semana</strong></span>
+                              <span>Projeção Mensal: <strong className="text-emerald-900 dark:text-emerald-300">~{plan.monthlyCount} atendimentos/mês</strong></span>
+                              <span>Total de Atendimentos: <strong className="text-slate-900 dark:text-white">{plan.totalSessions} sessões geradas</strong></span>
                             </div>
 
                             {/* Rule Banner */}
-                            <div className="bg-indigo-50/80 border border-indigo-200/80 p-2.5 rounded-xl flex flex-wrap items-center justify-between gap-2 text-xs text-indigo-900">
+                            <div className="bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/60 p-2.5 rounded-xl flex flex-wrap items-center justify-between gap-2 text-xs text-indigo-900 dark:text-indigo-200">
                               <span className="font-medium flex items-center space-x-1">
                                 <span>📌</span>
                                 <span><strong>1ª Sessão:</strong> Avaliação Inicial | <strong>1º Atendimento do Mês:</strong> Reavaliação Mensal</span>
                               </span>
-                              <span className="text-[10px] bg-indigo-100 text-indigo-800 font-bold px-2 py-0.5 rounded-full uppercase">Regra do Sistema</span>
+                              <span className="text-[10px] bg-indigo-100 dark:bg-indigo-900/70 text-indigo-800 dark:text-indigo-200 font-bold px-2 py-0.5 rounded-full uppercase">Regra do Sistema</span>
                             </div>
 
                             {/* Weekdays Checkboxes */}
                             <div className="space-y-2">
-                              <label className="block font-bold text-slate-700 uppercase tracking-wider text-[11px]">
+                              <label className="block font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider text-[11px]">
                                 Dias da Semana & Horários Disponíveis *
                               </label>
                               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -1636,37 +1636,37 @@ export default function PatientsListPage() {
                                     <div
                                       key={day.id}
                                       className={`p-2 rounded-lg border text-xs transition-all space-y-1 ${
-                                        isSelected ? 'bg-white border-blue-400' : 'bg-slate-100/70 border-slate-200 text-slate-400'
+                                        isSelected ? 'bg-white dark:bg-slate-900 border-blue-400 dark:border-blue-500' : 'bg-slate-100/70 dark:bg-slate-900/40 border-slate-200 dark:border-slate-700 text-slate-400'
                                       }`}
                                     >
                                       <div
                                         onClick={() => toggleModalDaySelection(day.id)}
                                         className="flex items-center justify-between cursor-pointer select-none"
                                       >
-                                        <span className={`font-bold text-[11px] ${isSelected ? 'text-blue-900' : 'text-slate-500'}`}>
+                                        <span className={`font-bold text-[11px] ${isSelected ? 'text-blue-900 dark:text-blue-300' : 'text-slate-500 dark:text-slate-400'}`}>
                                           {day.label}
                                         </span>
                                         <input
                                           type="checkbox"
                                           checked={isSelected}
                                           onChange={() => {}}
-                                          className="w-3.5 h-3.5 text-blue-600 rounded border-slate-300 cursor-pointer"
+                                          className="w-3.5 h-3.5 text-blue-600 rounded border-slate-300 dark:border-slate-600 cursor-pointer"
                                         />
                                       </div>
 
                                       {isSelected && (
-                                        <div className="grid grid-cols-2 gap-1 pt-1 border-t border-slate-100">
+                                        <div className="grid grid-cols-2 gap-1 pt-1 border-t border-slate-100 dark:border-slate-800">
                                           <input
                                             type="time"
                                             value={dayConfig.startTime}
                                             onChange={(e) => updateModalDayTime(day.id, 'startTime', e.target.value)}
-                                            className="w-full bg-slate-50 border border-slate-200 rounded px-1 py-0.5 text-[10px] font-mono font-bold text-slate-800"
+                                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded px-1 py-0.5 text-[10px] font-mono font-bold text-slate-800 dark:text-slate-100"
                                           />
                                           <input
                                             type="time"
                                             value={dayConfig.endTime}
                                             onChange={(e) => updateModalDayTime(day.id, 'endTime', e.target.value)}
-                                            className="w-full bg-slate-50 border border-slate-200 rounded px-1 py-0.5 text-[10px] font-mono font-bold text-slate-800"
+                                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded px-1 py-0.5 text-[10px] font-mono font-bold text-slate-800 dark:text-slate-100"
                                           />
                                         </div>
                                       )}
@@ -1726,41 +1726,41 @@ export default function PatientsListPage() {
                                   className={`p-3 rounded-xl border transition-all space-y-2 ${statusStyle.cardClass} ${statusStyle.barClass}`}
                                 >
                                   {isEditingThis ? (
-                                    <div className="space-y-2.5 bg-white p-3 rounded-lg border border-blue-300">
+                                    <div className="space-y-2.5 bg-white dark:bg-slate-900 p-3 rounded-lg border border-blue-300 dark:border-blue-700">
                                       <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
                                         <div>
-                                          <label className="block text-[10px] font-bold text-slate-600 uppercase mb-1">Data</label>
+                                          <label className="block text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase mb-1">Data</label>
                                           <input
                                             type="date"
                                             value={editingAppForm.date}
                                             onChange={(e) => setEditingAppForm({ ...editingAppForm, date: e.target.value })}
-                                            className="w-full bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 font-bold text-slate-800 text-xs"
+                                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1 font-bold text-slate-800 dark:text-slate-100 text-xs"
                                           />
                                         </div>
                                         <div>
-                                          <label className="block text-[10px] font-bold text-slate-600 uppercase mb-1">Início</label>
+                                          <label className="block text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase mb-1">Início</label>
                                           <input
                                             type="time"
                                             value={editingAppForm.startTime}
                                             onChange={(e) => setEditingAppForm({ ...editingAppForm, startTime: e.target.value })}
-                                            className="w-full bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 font-mono font-bold text-slate-800 text-xs"
+                                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1 font-mono font-bold text-slate-800 dark:text-slate-100 text-xs"
                                           />
                                         </div>
                                         <div>
-                                          <label className="block text-[10px] font-bold text-slate-600 uppercase mb-1">Término</label>
+                                          <label className="block text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase mb-1">Término</label>
                                           <input
                                             type="time"
                                             value={editingAppForm.endTime}
                                             onChange={(e) => setEditingAppForm({ ...editingAppForm, endTime: e.target.value })}
-                                            className="w-full bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 font-mono font-bold text-slate-800 text-xs"
+                                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1 font-mono font-bold text-slate-800 dark:text-slate-100 text-xs"
                                           />
                                         </div>
                                         <div>
-                                          <label className="block text-[10px] font-bold text-slate-600 uppercase mb-1">Profissional</label>
+                                          <label className="block text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase mb-1">Profissional</label>
                                           <select
                                             value={editingAppForm.userId}
                                             onChange={(e) => setEditingAppForm({ ...editingAppForm, userId: e.target.value })}
-                                            className="w-full bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 font-bold text-slate-800 text-xs"
+                                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1 font-bold text-slate-800 dark:text-slate-100 text-xs"
                                           >
                                             <option value="">Selecione...</option>
                                             {therapists.map((t: any) => (
@@ -1772,11 +1772,11 @@ export default function PatientsListPage() {
                                         </div>
                                       </div>
 
-                                      <div className="flex items-center justify-end space-x-2 pt-1 border-t border-slate-100">
+                                      <div className="flex items-center justify-end space-x-2 pt-1 border-t border-slate-100 dark:border-slate-800">
                                         <button
                                           type="button"
                                           onClick={() => setEditingAppId(null)}
-                                          className="px-3 py-1 rounded-lg border border-slate-200 text-slate-600 text-[11px] font-bold hover:bg-slate-50"
+                                          className="px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-[11px] font-bold hover:bg-slate-50 dark:hover:bg-slate-800"
                                         >
                                           Cancelar
                                         </button>
@@ -1891,7 +1891,7 @@ export default function PatientsListPage() {
                             })}
                           </div>
                         ) : (
-                          <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-slate-500 italic text-center text-xs">
+                          <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 italic text-center text-xs">
                             Nenhum atendimento agendado para este paciente.
                           </div>
                         )}
@@ -1900,7 +1900,7 @@ export default function PatientsListPage() {
                   })()}
 
                   {/* Actions Footer */}
-                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                  <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
                     <span className="text-[11px] text-slate-400 flex items-center space-x-1">
                       <Clock className="w-3.5 h-3.5" />
                       <span>Cadastrado em {formatDate(detailedPatient.createdAt)}</span>
@@ -1924,7 +1924,7 @@ export default function PatientsListPage() {
                       <button
                         type="button"
                         onClick={() => setDetailsModalOpen(false)}
-                        className="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-xs transition-colors cursor-pointer"
+                        className="bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold px-4 py-2.5 rounded-xl text-xs transition-colors cursor-pointer"
                       >
                         Fechar
                       </button>
@@ -1933,12 +1933,12 @@ export default function PatientsListPage() {
                 </div>
               ) : (
                 <div className="py-16 text-center space-y-3">
-                  <p className="text-sm font-bold text-slate-800">Não foi possível carregar os dados deste paciente.</p>
-                  <p className="text-xs text-slate-500">Tente fechar e abrir novamente ou recarregue a página.</p>
+                  <p className="text-sm font-bold text-slate-800 dark:text-slate-100">Não foi possível carregar os dados deste paciente.</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Tente fechar e abrir novamente ou recarregue a página.</p>
                   <button
                     type="button"
                     onClick={() => setDetailsModalOpen(false)}
-                    className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-colors cursor-pointer"
+                    className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold rounded-xl transition-colors cursor-pointer"
                   >
                     Fechar
                   </button>

@@ -715,7 +715,7 @@ export function TC6WalkTestSection({
 
               <div className="grid grid-cols-3 gap-2.5">
                 <div>
-                  <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">SpO2 Basal</label>
+                  <label className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase block mb-1">SpO2 Basal</label>
                   <input
                     type="number"
                     value={answers['SpO2 Basal'] || ''}
@@ -725,7 +725,7 @@ export function TC6WalkTestSection({
                   />
                 </div>
                 <div>
-                  <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">FC Basal</label>
+                  <label className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase block mb-1">FC Basal</label>
                   <input
                     type="number"
                     value={answers['FC Basal'] || ''}
@@ -735,7 +735,7 @@ export function TC6WalkTestSection({
                   />
                 </div>
                 <div>
-                  <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">PA Basal</label>
+                  <label className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase block mb-1">PA Basal</label>
                   <input
                     type="text"
                     value={answers['PA Basal'] || ''}
@@ -748,7 +748,7 @@ export function TC6WalkTestSection({
 
               <div className="grid grid-cols-2 gap-2.5 pt-1">
                 <div>
-                  <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">Dispneia Basal (Borg)</label>
+                  <label className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase block mb-1">Dispneia Basal (Borg)</label>
                   <CustomSelect
                     value={answers['Dispneia Basal (Borg)'] || ''}
                     onChange={(val) => updateAnswerField('Dispneia Basal (Borg)', String(val))}
@@ -758,7 +758,7 @@ export function TC6WalkTestSection({
                   />
                 </div>
                 <div>
-                  <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">Fadiga Basal (Borg)</label>
+                  <label className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase block mb-1">Fadiga Basal (Borg)</label>
                   <CustomSelect
                     value={answers['Fadiga Basal (Borg)'] || ''}
                     onChange={(val) => updateAnswerField('Fadiga Basal (Borg)', String(val))}
@@ -778,7 +778,7 @@ export function TC6WalkTestSection({
 
               <div className="grid grid-cols-3 gap-2.5">
                 <div>
-                  <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">SpO2 Final</label>
+                  <label className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase block mb-1">SpO2 Final</label>
                   <input
                     type="number"
                     value={answers['SpO2 Final'] || ''}
@@ -788,7 +788,7 @@ export function TC6WalkTestSection({
                   />
                 </div>
                 <div>
-                  <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">FC Final</label>
+                  <label className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase block mb-1">FC Final</label>
                   <input
                     type="number"
                     value={answers['FC Final'] || ''}
@@ -798,7 +798,7 @@ export function TC6WalkTestSection({
                   />
                 </div>
                 <div>
-                  <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">PA Final</label>
+                  <label className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase block mb-1">PA Final</label>
                   <input
                     type="text"
                     value={answers['PA Final'] || ''}
@@ -811,7 +811,7 @@ export function TC6WalkTestSection({
 
               <div className="grid grid-cols-2 gap-2.5 pt-1">
                 <div>
-                  <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">Dispneia Final (Borg)</label>
+                  <label className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase block mb-1">Dispneia Final (Borg)</label>
                   <CustomSelect
                     value={answers['Dispneia Final (Borg)'] || ''}
                     onChange={(val) => updateAnswerField('Dispneia Final (Borg)', String(val))}
@@ -821,7 +821,7 @@ export function TC6WalkTestSection({
                   />
                 </div>
                 <div>
-                  <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">Fadiga Final (Borg)</label>
+                  <label className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase block mb-1">Fadiga Final (Borg)</label>
                   <CustomSelect
                     value={answers['Fadiga Final (Borg)'] || ''}
                     onChange={(val) => updateAnswerField('Fadiga Final (Borg)', String(val))}

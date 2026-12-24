@@ -296,7 +296,7 @@ export default function NewPatientFormRecordPage() {
         <div className="flex items-center justify-between">
           <button
             onClick={() => router.back()}
-            className="inline-flex items-center space-x-2 text-slate-600 hover:text-slate-900 bg-white border border-slate-200 px-4 py-2 rounded-xl text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center space-x-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-2 rounded-xl text-xs font-semibold shadow-xs transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Voltar ao Perfil do Paciente</span>
@@ -304,16 +304,16 @@ export default function NewPatientFormRecordPage() {
         </div>
 
         {loading ? (
-          <div className="py-12 flex justify-center text-slate-500">
+          <div className="py-12 flex justify-center text-slate-500 dark:text-slate-400">
             <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
           </div>
         ) : (
           <div className="space-y-6 max-w-4xl mx-auto">
             {/* Evaluation Type Selector & Date Header Card */}
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">
                     1. Categoria Clínica
                   </label>
                   <CustomSelect
@@ -327,7 +327,7 @@ export default function NewPatientFormRecordPage() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">
                     2. Escala / Teste Avaliativo *
                   </label>
                   <CustomSelect
@@ -338,7 +338,7 @@ export default function NewPatientFormRecordPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">
                     Data da Avaliação *
                   </label>
                   <input
@@ -346,13 +346,13 @@ export default function NewPatientFormRecordPage() {
                     required
                     value={recordDate}
                     onChange={(e) => setRecordDate(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:bg-white focus:border-blue-500 focus:outline-none font-medium"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none font-medium"
                   />
                 </div>
               </div>
 
               {selectedTemplate?.description && (
-                <p className="text-xs text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
+                <p className="text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl border border-slate-200/80 dark:border-slate-700">
                   💡 {selectedTemplate.description}
                 </p>
               )}
@@ -396,7 +396,7 @@ export default function NewPatientFormRecordPage() {
                       key={mod.id}
                       initial={{ opacity: 0, y: 15 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden space-y-4"
+                      className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden space-y-4"
                     >
                       {/* Module Category & Title Banner */}
                       <div className="bg-slate-900 text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -464,15 +464,15 @@ export default function NewPatientFormRecordPage() {
                             labelLower.includes('oxigenio');
 
                           return (
-                            <div key={answerKey} className="space-y-2 border-b border-slate-100 pb-5 last:border-0 last:pb-0">
+                            <div key={answerKey} className="space-y-2 border-b border-slate-100 dark:border-slate-800 pb-5 last:border-0 last:pb-0">
                               <div className="flex items-center justify-between">
-                                <label className="block text-xs font-bold text-slate-800">
+                                <label className="block text-xs font-bold text-slate-800 dark:text-slate-100">
                                   {f.label}
                                   {f.isRequired && <span className="text-red-500 ml-1">*</span>}
                                 </label>
 
                                 {f.unit && (
-                                  <span className="bg-slate-100 text-slate-600 text-[10px] font-bold px-2 py-0.5 rounded-md border border-slate-200">
+                                  <span className="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-bold px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700">
                                     Unidade: {f.unit}
                                   </span>
                                 )}
@@ -484,9 +484,9 @@ export default function NewPatientFormRecordPage() {
 
                               {/* Scale 0 to 10 */}
                               {f.fieldType === 'scale_0_10' && (
-                                <div className="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                <div className="space-y-3 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
                                   <div className="flex items-center justify-between">
-                                    <span className="text-xs font-semibold text-slate-600">Selecione o valor de 0 a 10:</span>
+                                    <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">Selecione o valor de 0 a 10:</span>
                                     <span
                                       className={`px-3 py-1 rounded-full text-xs font-bold shadow-xs ${
                                         getPainScoreColor(Number(currentVal || 0))
@@ -503,7 +503,7 @@ export default function NewPatientFormRecordPage() {
                                     step="1"
                                     value={currentVal ?? 0}
                                     onChange={(e) => handleAnswerChange(answerKey, Number(e.target.value))}
-                                    className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+                                    className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-600"
                                   />
 
                                   <div className="flex justify-between text-[10px] text-slate-400 font-bold px-1">
@@ -522,10 +522,10 @@ export default function NewPatientFormRecordPage() {
                                     value={currentVal ?? ''}
                                     onChange={(e) => handleAnswerChange(answerKey, e.target.value)}
                                     placeholder={`0 ${f.unit || ''}`}
-                                    className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-3.5 pr-12 py-2 text-sm font-mono font-semibold text-slate-800 focus:bg-white focus:border-blue-500 focus:outline-none"
+                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl pl-3.5 pr-12 py-2 text-sm font-mono font-semibold text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none"
                                   />
                                   {f.unit && (
-                                    <span className="absolute right-3 top-2 text-xs text-blue-600 font-extrabold font-mono pointer-events-none bg-blue-50 px-1.5 py-0.5 rounded border border-blue-100">
+                                    <span className="absolute right-3 top-2 text-xs text-blue-600 dark:text-blue-400 font-extrabold font-mono pointer-events-none bg-blue-50 dark:bg-blue-950/60 px-1.5 py-0.5 rounded border border-blue-100 dark:border-blue-800">
                                       {f.unit}
                                     </span>
                                   )}
@@ -539,7 +539,7 @@ export default function NewPatientFormRecordPage() {
                                   value={currentVal ?? ''}
                                   onChange={(e) => handleAnswerChange(answerKey, e.target.value)}
                                   placeholder="Digite a resposta..."
-                                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-sm text-slate-800 focus:bg-white focus:border-blue-500 focus:outline-none"
+                                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none"
                                 />
                               )}
 
@@ -550,7 +550,7 @@ export default function NewPatientFormRecordPage() {
                                   value={currentVal ?? ''}
                                   onChange={(e) => handleAnswerChange(answerKey, e.target.value)}
                                   placeholder="Descreva detalhadamente..."
-                                  className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-800 focus:bg-white focus:border-blue-500 focus:outline-none"
+                                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none"
                                 />
                               )}
 
@@ -560,7 +560,7 @@ export default function NewPatientFormRecordPage() {
                                   type="date"
                                   value={currentVal ?? ''}
                                   onChange={(e) => handleAnswerChange(answerKey, e.target.value)}
-                                  className="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-sm text-slate-800"
+                                  className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100"
                                 />
                               )}
 
@@ -592,11 +592,11 @@ export default function NewPatientFormRecordPage() {
                                           className={`p-4 rounded-2xl border text-left transition-all flex flex-col justify-between space-y-2 cursor-pointer ${
                                             isSelected
                                               ? is0
-                                                ? 'bg-red-50 border-red-500 ring-2 ring-red-500/20 text-red-950 font-semibold shadow-xs'
+                                                ? 'bg-red-50 dark:bg-red-950/50 border-red-500 ring-2 ring-red-500/20 text-red-950 dark:text-red-200 font-semibold shadow-xs'
                                                 : is12
-                                                ? 'bg-amber-50 border-amber-500 ring-2 ring-amber-500/20 text-amber-950 font-semibold shadow-xs'
-                                                : 'bg-emerald-50 border-emerald-500 ring-2 ring-emerald-500/20 text-emerald-950 font-semibold shadow-xs'
-                                              : 'bg-slate-50/80 border-slate-200 hover:bg-slate-100 text-slate-700'
+                                                ? 'bg-amber-50 dark:bg-amber-950/50 border-amber-500 ring-2 ring-amber-500/20 text-amber-950 dark:text-amber-200 font-semibold shadow-xs'
+                                                : 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 ring-2 ring-emerald-500/20 text-emerald-950 dark:text-emerald-200 font-semibold shadow-xs'
+                                              : 'bg-slate-50/80 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200'
                                           }`}
                                         >
                                           <div className="flex items-center justify-between">
@@ -614,7 +614,7 @@ export default function NewPatientFormRecordPage() {
                                               {ptsLabel}
                                             </span>
                                             {isSelected && (
-                                              <CheckCircle2 className={`w-4 h-4 ${is0 ? 'text-red-600' : is12 ? 'text-amber-600' : 'text-emerald-600'}`} />
+                                              <CheckCircle2 className={`w-4 h-4 ${is0 ? 'text-red-600 dark:text-red-400' : is12 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`} />
                                             )}
                                           </div>
                                           <p className="text-xs font-bold leading-snug">{descLabel}</p>
@@ -634,7 +634,7 @@ export default function NewPatientFormRecordPage() {
                                           className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all ${
                                             isSelected
                                               ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
-                                              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                                              : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
                                           }`}
                                         >
                                           {opt}
@@ -655,7 +655,7 @@ export default function NewPatientFormRecordPage() {
                                       className={`px-4 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
                                         currentVal === true
                                           ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
-                                          : 'bg-slate-50 text-slate-700 border-slate-200'
+                                          : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
                                       }`}
                                     >
                                       Sim
@@ -672,7 +672,7 @@ export default function NewPatientFormRecordPage() {
                                       className={`px-4 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
                                         currentVal === false
                                           ? 'bg-red-600 text-white border-red-600 shadow-xs'
-                                          : 'bg-slate-50 text-slate-700 border-slate-200'
+                                          : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
                                       }`}
                                     >
                                       Não
@@ -681,8 +681,8 @@ export default function NewPatientFormRecordPage() {
 
                                   {/* Inline O2 amount field */}
                                   {isO2Field && currentVal === true && (
-                                    <div className="flex items-center space-x-2.5 bg-blue-50/90 border border-blue-200 px-3.5 py-1.5 rounded-xl shadow-2xs">
-                                      <label className="text-xs font-bold text-blue-900 whitespace-nowrap">
+                                    <div className="flex items-center space-x-2.5 bg-blue-50/90 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 px-3.5 py-1.5 rounded-xl shadow-2xs">
+                                      <label className="text-xs font-bold text-blue-900 dark:text-blue-200 whitespace-nowrap">
                                         Qual a quantidade de O2?
                                       </label>
                                       <div className="flex items-center space-x-1">
@@ -696,9 +696,9 @@ export default function NewPatientFormRecordPage() {
                                             handleAnswerChange(`${answerKey}_amount`, e.target.value);
                                           }}
                                           placeholder="Ex: 2"
-                                          className="w-20 bg-white border border-blue-300 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-900 focus:bg-white focus:border-blue-500 focus:outline-none"
+                                          className="w-20 bg-white dark:bg-slate-950 border border-blue-300 dark:border-blue-700 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none"
                                         />
-                                        <span className="text-xs font-extrabold text-blue-700">L/min</span>
+                                        <span className="text-xs font-extrabold text-blue-700 dark:text-blue-300">L/min</span>
                                       </div>
                                     </div>
                                   )}
@@ -713,8 +713,8 @@ export default function NewPatientFormRecordPage() {
                 })}
 
                 {/* Additional Notes */}
-                <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-2">
-                  <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider">
+                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-2">
+                  <label className="block text-xs font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wider">
                     Observações Adicionais do Fisioterapeuta
                   </label>
                   <textarea
@@ -722,7 +722,7 @@ export default function NewPatientFormRecordPage() {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Parecer clínico, condutas realizadas na sessão ou recomendações..."
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-800 focus:bg-white focus:border-blue-500 focus:outline-none"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none"
                   />
                 </div>
 

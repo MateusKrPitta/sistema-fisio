@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useRouter, usePathname } from 'next/navigation';
 import {
   Sparkles,
@@ -32,6 +32,7 @@ import {
   UserCheck
 } from 'lucide-react';
 import { APP_NAME } from '@/lib/version';
+import { getTutorialModuleId, setModuleTutorialDismissed } from '@/lib/tutorial-storage';
 
 export interface TourStep {
   id: string;
@@ -445,7 +446,10 @@ export function InteractiveTour() {
       const moduleId = e?.detail?.moduleId;
       const stepIndex = e?.detail?.stepIndex ?? 0;
 
-      if (moduleId && MODULE_SPECIFIC_STEPS[moduleId]) {
+      if (moduleId === 'custom-forms' && MODULE_SPECIFIC_STEPS.evaluations) {
+        setActiveSteps(MODULE_SPECIFIC_STEPS.evaluations);
+        setCurrentStepIndex(0);
+      } else if (moduleId && MODULE_SPECIFIC_STEPS[moduleId]) {
         setActiveSteps(MODULE_SPECIFIC_STEPS[moduleId]);
         setCurrentStepIndex(0);
       } else if (pathname?.startsWith('/evaluations') || pathname?.startsWith('/custom-forms') || pathname?.startsWith('/avaliacoes')) {
@@ -546,27 +550,16 @@ export function InteractiveTour() {
   const handleClose = () => {
     setIsOpen(false);
     if (typeof window !== 'undefined') {
-      localStorage.setItem('fismovie_tour_completed', 'true');
-
-      // Marca o módulo atual como dispensado para que o tutorial e tour não abram mais sozinhos
       try {
-        const stored = localStorage.getItem('fismovie_dismissed_module_tutorials');
-        const dismissed = stored ? JSON.parse(stored) : {};
-        
-        let currentModuleKey = 'dashboard';
-        if (pathname?.startsWith('/evaluations') || pathname?.startsWith('/custom-forms') || pathname?.startsWith('/avaliacoes')) currentModuleKey = 'evaluations';
-        else if (pathname?.startsWith('/evolutions') || pathname?.startsWith('/evolucoes')) currentModuleKey = 'evolutions';
-        else if (pathname?.startsWith('/patients') || pathname?.startsWith('/pacientes')) currentModuleKey = 'patients';
-        else if (pathname?.startsWith('/appointments') || pathname?.startsWith('/atendimentos')) currentModuleKey = 'appointments';
-        else if (pathname?.startsWith('/team') || pathname?.startsWith('/equipe')) currentModuleKey = 'team';
-        else if (pathname?.startsWith('/financial') || pathname?.startsWith('/financeiro')) currentModuleKey = 'financial';
-        else if (pathname?.startsWith('/birthdays') || pathname?.startsWith('/aniversariantes')) currentModuleKey = 'birthdays';
-        else if (pathname?.startsWith('/support') || pathname?.startsWith('/suporte')) currentModuleKey = 'support';
+        localStorage.setItem('fismovie_tour_completed', 'true');
+      } catch {
+        // ignore storage errors
+      }
 
-        dismissed[currentModuleKey] = true;
-        localStorage.setItem('fismovie_dismissed_module_tutorials', JSON.stringify(dismissed));
-      } catch (err) {
-        console.error('Error saving dismissed module tour:', err);
+      // Marca o módulo atual com a chave canônica exata para não reabrir sozinho
+      const currentModuleKey = getTutorialModuleId(pathname);
+      if (currentModuleKey) {
+        setModuleTutorialDismissed(currentModuleKey, true);
       }
     }
   };
@@ -658,12 +651,12 @@ export function InteractiveTour() {
     };
   };
 
-  const IconComponent = currentStep?.icon || Sparkles;
+  if (!isOpen || !currentStep) return null;
+
+  const IconComponent = currentStep.icon || Sparkles;
 
   return (
-    <AnimatePresence>
-      {isOpen && currentStep && (
-        <div className="fixed inset-0 z-50 select-none">
+    <div className="fixed inset-0 z-50 select-none">
           {/* Overlay Escuro com Recorte Spotlight */}
           <svg className="fixed inset-0 w-full h-full pointer-events-none z-10 transition-all duration-300">
             <defs>
@@ -834,7 +827,5 @@ export function InteractiveTour() {
             </div>
           </motion.div>
         </div>
-      )}
-    </AnimatePresence>
   );
 }

@@ -19,6 +19,22 @@ import {
   Sparkles
 } from 'lucide-react';
 import { useAuth } from '@/context/auth-context';
+import { api } from '@/lib/api';
+
+export interface OnboardingState {
+  hasPatient: boolean;
+  hasAppointment: boolean;
+  hasEvaluation: boolean;
+  hasEvolution: boolean;
+  hasTeamOrClinic: boolean;
+  completedCount: number;
+  totalSteps: number;
+  allCompleted: boolean;
+  dismissed: boolean;
+  completedAt?: string | null;
+  justCompleted?: boolean;
+  shouldShow: boolean;
+}
 
 interface OnboardingTask {
   id: string;
@@ -33,36 +49,31 @@ interface OnboardingTask {
 }
 
 interface OnboardingProgressCardProps {
-  totalPatients?: number;
-  totalAppointments?: number;
-  completedAppointments?: number;
-  hasEvolutions?: boolean;
+  onboarding?: OnboardingState | null;
+  onDismissed?: () => void;
 }
 
 export function OnboardingProgressCard({
-  totalPatients = 0,
-  totalAppointments = 0,
-  completedAppointments = 0,
-  hasEvolutions = false,
+  onboarding,
+  onDismissed,
 }: OnboardingProgressCardProps) {
   const { user } = useAuth();
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
 
-  // Carrega preferências do localStorage
+  // Clean up legacy browser-only localStorage key if present
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const dismissed = localStorage.getItem('fismovie_onboarding_dismissed');
-      if (dismissed === 'true') {
-        setIsDismissed(true);
-      }
+    if (onboarding?.dismissed || onboarding?.allCompleted || onboarding?.shouldShow === false) {
+      setIsDismissed(true);
     }
-  }, []);
+  }, [onboarding]);
 
   const tasks: OnboardingTask[] = useMemo(() => {
-    const hasPatients = Number(totalPatients) > 0;
-    const hasAppointments = Number(totalAppointments) > 0 || Number(completedAppointments) > 0;
-    const hasClinicConfig = Boolean(user?.company?.name || user?.company?.logoUrl);
+    const hasPatients = Boolean(onboarding?.hasPatient);
+    const hasAppointments = Boolean(onboarding?.hasAppointment);
+    const hasEvaluations = Boolean(onboarding?.hasEvaluation);
+    const hasEvolutions = Boolean(onboarding?.hasEvolution);
+    const hasClinicConfig = Boolean(onboarding?.hasTeamOrClinic ?? (user?.company?.name || user?.company?.logoUrl));
 
     return [
       {
@@ -95,7 +106,7 @@ export function OnboardingProgressCard({
         href: '/avaliacoes/modulos',
         actionText: 'Iniciar Avaliação',
         icon: Layers,
-        isCompleted: hasPatients && (hasAppointments || hasEvolutions),
+        isCompleted: hasEvaluations,
         points: 20,
       },
       {
@@ -106,7 +117,7 @@ export function OnboardingProgressCard({
         href: '/evolucoes',
         actionText: 'Lançar Evolução',
         icon: Activity,
-        isCompleted: hasEvolutions || Number(completedAppointments) > 0,
+        isCompleted: hasEvolutions,
         points: 20,
       },
       {
@@ -121,20 +132,23 @@ export function OnboardingProgressCard({
         points: 20,
       },
     ];
-  }, [totalPatients, totalAppointments, completedAppointments, hasEvolutions, user]);
+  }, [onboarding, user]);
 
   const completedCount = tasks.filter((t) => t.isCompleted).length;
   const progressPercent = Math.round((completedCount / tasks.length) * 100);
   const isAllCompleted = progressPercent === 100;
 
-  const handleDismiss = () => {
+  const handleDismiss = async () => {
     setIsDismissed(true);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('fismovie_onboarding_dismissed', 'true');
+    onDismissed?.();
+    try {
+      await api.post('/account/onboarding', { dismissed: true });
+    } catch (err) {
+      console.error('Erro ao salvar ocultação do onboarding:', err);
     }
   };
 
-  if (isDismissed) {
+  if (!onboarding || !onboarding.shouldShow || isDismissed || isAllCompleted) {
     return null;
   }
 
@@ -202,16 +216,15 @@ export function OnboardingProgressCard({
             {isCollapsed ? <ChevronDown className="w-4 h-4" /> : <ChevronUp className="w-4 h-4" />}
           </button>
 
-          {isAllCompleted && (
-            <button
-              type="button"
-              onClick={handleDismiss}
-              className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-white rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
-              title="Dispensar este aviso"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={handleDismiss}
+            className="flex items-center gap-1 px-2.5 py-1.5 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer text-xs font-semibold"
+            title="Ocultar primeiros passos permanentemente para sua conta"
+          >
+            <X className="w-4 h-4" />
+            <span>Ocultar</span>
+          </button>
         </div>
       </div>
 

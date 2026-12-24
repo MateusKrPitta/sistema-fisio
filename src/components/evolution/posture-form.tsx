@@ -60,14 +60,14 @@ export function PostureForm({ patientId }: { patientId: string }) {
   };
 
   return (
-    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 max-w-2xl mx-auto bg-white p-8 border border-slate-200 shadow-sm rounded-2xl">
-      <div className="flex items-center justify-between border-b border-slate-200 pb-4">
-        <h2 className="text-2xl font-normal text-slate-800">Avaliação postural</h2>
+    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 max-w-2xl mx-auto bg-white dark:bg-slate-900 p-8 border border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl">
+      <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
+        <h2 className="text-2xl font-normal text-slate-800 dark:text-slate-100">Avaliação postural</h2>
       </div>
 
       <div className="space-y-6">
         <div>
-          <h3 className="text-base font-bold text-slate-900 mb-4">Visão anterior (De frente)</h3>
+          <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 mb-4">Visão anterior (De frente)</h3>
           <div className="space-y-3">
             {POSTURAL_DEVIATIONS.map((item, idx) => (
               <label key={idx} className="flex items-center space-x-3 cursor-pointer group">
@@ -78,12 +78,12 @@ export function PostureForm({ patientId }: { patientId: string }) {
                     checked={checkedItems.includes(item)}
                     onChange={() => handleToggle(item)}
                   />
-                  <div className="w-5 h-5 border-2 border-slate-300 rounded peer-checked:bg-blue-600 peer-checked:border-blue-600 transition-colors"></div>
+                  <div className="w-5 h-5 border-2 border-slate-300 dark:border-slate-600 rounded peer-checked:bg-blue-600 peer-checked:border-blue-600 transition-colors"></div>
                   <svg className="absolute w-3.5 h-3.5 text-white pointer-events-none opacity-0 peer-checked:opacity-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
-                <span className="text-slate-700 text-[15px] group-hover:text-slate-900 transition-colors">{item}</span>
+                <span className="text-slate-700 dark:text-slate-200 text-[15px] group-hover:text-slate-900 dark:group-hover:text-white transition-colors">{item}</span>
               </label>
             ))}
           </div>
@@ -110,22 +110,22 @@ export function PostureForm({ patientId }: { patientId: string }) {
             <div className="flex flex-wrap gap-4">
               <button 
                 onClick={() => fileInputRef.current?.click()}
-                className="flex flex-col items-center justify-center w-28 h-28 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg transition-colors group text-slate-600"
+                className="flex flex-col items-center justify-center w-28 h-28 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-lg transition-colors group text-slate-600 dark:text-slate-300"
               >
-                <Upload className="w-7 h-7 mb-2 text-slate-500 group-hover:text-blue-600 transition-colors" />
+                <Upload className="w-7 h-7 mb-2 text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors" />
                 <span className="text-xs font-medium">Carregar foto</span>
               </button>
 
               <button 
                 onClick={() => cameraInputRef.current?.click()}
-                className="flex flex-col items-center justify-center w-28 h-28 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg transition-colors group text-slate-600"
+                className="flex flex-col items-center justify-center w-28 h-28 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-lg transition-colors group text-slate-600 dark:text-slate-300"
               >
-                <Camera className="w-7 h-7 mb-2 text-slate-500 group-hover:text-blue-600 transition-colors" />
+                <Camera className="w-7 h-7 mb-2 text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors" />
                 <span className="text-xs font-medium">Tirar foto</span>
               </button>
             </div>
           ) : (
-            <div className="relative inline-block border-4 border-white shadow-lg rounded-xl overflow-hidden group">
+            <div className="relative inline-block border-4 border-white dark:border-slate-700 shadow-lg rounded-xl overflow-hidden group">
               <img src={photoPreview} alt="Preview postural" className="max-h-64 object-contain" />
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                 <button 
@@ -141,7 +141,7 @@ export function PostureForm({ patientId }: { patientId: string }) {
         </div>
       </div>
       
-      <div className="flex justify-end pt-4 mt-6 border-t border-slate-100">
+      <div className="flex justify-end pt-4 mt-6 border-t border-slate-100 dark:border-slate-800">
         <button
           onClick={handleSave}
           disabled={saving}

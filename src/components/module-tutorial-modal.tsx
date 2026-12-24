@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { usePathname } from 'next/navigation';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   X,
   Sparkles,
@@ -27,6 +27,13 @@ import {
   Stethoscope,
   Compass
 } from 'lucide-react';
+import { useAuth } from '@/context/auth-context';
+import {
+  getTutorialModuleId,
+  isIgnoredTutorialRoute,
+  isModuleTutorialDismissed,
+  setModuleTutorialDismissed,
+} from '@/lib/tutorial-storage';
 
 interface ModuleFeature {
   icon: React.ElementType;
@@ -317,98 +324,68 @@ const MODULES_INFO: Record<string, ModuleInfo> = {
   }
 };
 
-const STORAGE_KEY = 'fismovie_dismissed_module_tutorials';
+const MODULES_BY_ID: Record<string, ModuleInfo> = Object.values(MODULES_INFO).reduce(
+  (acc, mod) => {
+    acc[mod.id] = mod;
+    return acc;
+  },
+  {} as Record<string, ModuleInfo>
+);
 
 export function ModuleTutorialModal() {
   const pathname = usePathname();
+  const { user, isLoading: authLoading } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const [activeModule, setActiveModule] = useState<ModuleInfo | null>(null);
   const [dontShowAgain, setDontShowAgain] = useState(false);
 
-  // Helper to find module info by path or id
+  // Helper to find module info by path using the shared canonical mapping
   const getModuleByPath = useCallback((path: string): ModuleInfo | null => {
-    if (!path) return null;
-    if (path === '/' || path === '/dashboard') return MODULES_INFO.dashboard;
-    if (path.startsWith('/patients') || path.startsWith('/pacientes')) return MODULES_INFO.patients;
-    if (path.startsWith('/appointments') || path.startsWith('/atendimentos')) return MODULES_INFO.appointments;
-    if (path.startsWith('/evaluations')) return MODULES_INFO.evaluations;
-    if (path.startsWith('/evolutions') || path.startsWith('/evolucoes')) return MODULES_INFO.evolutions;
-    if (path.startsWith('/reports') || path.startsWith('/relatorios')) return MODULES_INFO.reports;
-    if (path.startsWith('/team') || path.startsWith('/equipe')) return MODULES_INFO.team;
-    if (path.startsWith('/financial') || path.startsWith('/financeiro')) return MODULES_INFO.financial;
-    if (path.startsWith('/birthdays') || path.startsWith('/aniversariantes') || path.startsWith('/aniversarios')) return MODULES_INFO.birthdays;
-    if (path.startsWith('/custom-forms') || path.startsWith('/avaliacoes')) return MODULES_INFO.customForms;
-    if (path.startsWith('/support') || path.startsWith('/suporte')) return MODULES_INFO.support;
-    return null;
+    const modId = getTutorialModuleId(path);
+    if (!modId) return null;
+    return MODULES_BY_ID[modId] || null;
   }, []);
 
-  // Helper to read dismissed modules from localStorage
-  const getDismissedMap = (): Record<string, boolean> => {
-    if (typeof window === 'undefined') return {};
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      return stored ? JSON.parse(stored) : {};
-    } catch {
-      return {};
-    }
-  };
-
-  // Helper to save dismissed status
-  const saveDismissedStatus = (moduleId: string, isDismissed: boolean) => {
-    if (typeof window === 'undefined') return;
-    try {
-      const current = getDismissedMap();
-      if (isDismissed) {
-        current[moduleId] = true;
-      } else {
-        delete current[moduleId];
-      }
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
-    } catch (e) {
-      console.error('Error saving tutorial dismissal state:', e);
-    }
-  };
-
-  // Auto-open tutorial on route change if not dismissed
+  // Auto-open tutorial on route change if authenticated and not dismissed
   useEffect(() => {
-    if (!pathname) return;
+    if (authLoading || !user) {
+      setIsOpen(false);
+      return;
+    }
 
-    // Ignore public pages
-    if (
-      pathname.startsWith('/login') ||
-      pathname.startsWith('/register') ||
-      pathname.startsWith('/assinar') ||
-      pathname.startsWith('/avaliacao') ||
-      pathname.startsWith('/admin')
-    ) {
+    if (!pathname || isIgnoredTutorialRoute(pathname)) {
       setIsOpen(false);
       return;
     }
 
     const mod = getModuleByPath(pathname);
-    if (!mod) return;
-
-    const dismissed = getDismissedMap();
-    if (!dismissed[mod.id]) {
-      // Small delay so page transition completes
-      const timer = setTimeout(() => {
-        setActiveModule(mod);
-        setDontShowAgain(false);
-        setIsOpen(true);
-      }, 500);
-
-      return () => clearTimeout(timer);
+    if (!mod || isModuleTutorialDismissed(mod.id)) {
+      setIsOpen(false);
+      return;
     }
-  }, [pathname, getModuleByPath]);
 
-  // Listen to manual open events
+    // Small delay so page transition completes; re-verify dismissal state before opening
+    const timer = setTimeout(() => {
+      if (isModuleTutorialDismissed(mod.id)) {
+        setIsOpen(false);
+        return;
+      }
+      setActiveModule(mod);
+      setDontShowAgain(false);
+      setIsOpen(true);
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, [pathname, user, authLoading, getModuleByPath]);
+
+  // Listen to manual open events (e.g. clicking the "?" help icon in Header)
   useEffect(() => {
     const handleManualOpen = (e: CustomEvent<{ moduleId?: string }>) => {
       const targetId = e.detail?.moduleId;
       let targetModule: ModuleInfo | null = null;
 
-      if (targetId && MODULES_INFO[targetId]) {
-        targetModule = MODULES_INFO[targetId];
+      if (targetId && (MODULES_BY_ID[targetId] || MODULES_INFO[targetId])) {
+        targetModule = MODULES_BY_ID[targetId] || MODULES_INFO[targetId];
       } else if (pathname) {
         targetModule = getModuleByPath(pathname);
       }
@@ -418,7 +395,7 @@ export function ModuleTutorialModal() {
       }
 
       setActiveModule(targetModule);
-      setDontShowAgain(false);
+      setDontShowAgain(isModuleTutorialDismissed(targetModule.id));
       setIsOpen(true);
     };
 
@@ -428,36 +405,65 @@ export function ModuleTutorialModal() {
     };
   }, [pathname, getModuleByPath]);
 
-  const handleCloseOnly = () => {
-    if (activeModule && dontShowAgain) {
-      saveDismissedStatus(activeModule.id, true);
+  // Toggle checkbox and persist immediately to localStorage
+  const handleToggleDontShowAgain = () => {
+    const nextValue = !dontShowAgain;
+    setDontShowAgain(nextValue);
+    if (activeModule) {
+      setModuleTutorialDismissed(activeModule.id, nextValue);
     }
-    setIsOpen(false);
   };
 
-  // When clicking "Entendi, vamos começar!", trigger the interactive spotlight tour on the system!
-  const handleStartInteractiveTour = () => {
+  // Close modal (persisting preference if checked)
+  const handleCloseOnly = useCallback(() => {
     if (activeModule && dontShowAgain) {
-      saveDismissedStatus(activeModule.id, true);
+      setModuleTutorialDismissed(activeModule.id, true);
     }
     setIsOpen(false);
+  }, [activeModule, dontShowAgain]);
 
-    if (typeof window !== 'undefined' && activeModule) {
+  // Primary button: if "Não mostrar novamente" is checked, save and just close;
+  // otherwise close and launch the interactive tour for this module.
+  const handleConfirmAction = useCallback(() => {
+    if (activeModule && dontShowAgain) {
+      setModuleTutorialDismissed(activeModule.id, true);
+      setIsOpen(false);
+      return;
+    }
+
+    const currentMod = activeModule;
+    setIsOpen(false);
+
+    if (typeof window !== 'undefined' && currentMod) {
       window.dispatchEvent(
         new CustomEvent('open-system-tour', {
-          detail: { stepIndex: activeModule.tourStepIndex ?? 0 }
+          detail: {
+            moduleId: currentMod.id,
+            stepIndex: currentMod.tourStepIndex ?? 0,
+          },
         })
       );
     }
-  };
+  }, [activeModule, dontShowAgain]);
+
+  // Close on Escape key
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        handleCloseOnly();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, handleCloseOnly]);
 
   if (!isOpen || !activeModule) return null;
 
-  const IconComponent = activeModule.icon;
+  const IconComponent = activeModule.icon || LayoutDashboard;
 
   return (
-    <AnimatePresence>
-      <div className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-y-auto">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-y-auto">
         {/* Backdrop overlay */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -570,40 +576,35 @@ export function ModuleTutorialModal() {
 
           {/* Footer Controls with Checkbox & Action Button */}
           <div className="p-4 sm:p-5 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
-            {/* Checkbox "Não mostrar novamente neste módulo" */}
             <button
               type="button"
-              onClick={() => setDontShowAgain(!dontShowAgain)}
-              className="flex items-center space-x-2.5 text-xs text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer select-none self-start sm:self-center"
+              onClick={handleToggleDontShowAgain}
+              className="flex items-center space-x-2.5 text-xs text-left text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer select-none self-start sm:self-center"
             >
-              <div className="relative">
+              <div className="relative shrink-0">
                 {dontShowAgain ? (
                   <CheckSquare className="w-4 h-4 text-blue-600 dark:text-cyan-400" />
                 ) : (
-                  <Square className="w-4 h-4 text-slate-400 dark:text-slate-600" />
+                  <Square className="w-4 h-4 text-slate-400 dark:text-slate-500" />
                 )}
               </div>
-              <span className="font-semibold text-slate-700 dark:text-slate-300">
+              <span className="font-semibold text-slate-700 dark:text-slate-200">
                 Não mostrar este tutorial novamente neste módulo
               </span>
             </button>
 
-            {/* Action Buttons */}
-            <div className="flex items-center space-x-2 w-full sm:w-auto">
-              <button
-                type="button"
-                onClick={handleStartInteractiveTour}
-                className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-600/25 hover:shadow-blue-600/35 transition-all cursor-pointer active:scale-98"
-                title="Explorar na tela do sistema"
-              >
-                <Compass className="w-4 h-4 text-cyan-300" />
-                <span>Entendi, vamos começar!</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={handleConfirmAction}
+              className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center space-x-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-600/25 hover:shadow-blue-600/35 transition-all cursor-pointer active:scale-98"
+              title={dontShowAgain ? 'Fechar tutorial e não mostrar novamente' : 'Iniciar tour guiado na tela'}
+            >
+              {!dontShowAgain && <Compass className="w-4 h-4 text-cyan-300" />}
+              <span>Entendi, vamos começar!</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
           </div>
         </motion.div>
       </div>
-    </AnimatePresence>
   );
 }

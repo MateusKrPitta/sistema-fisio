@@ -77,21 +77,21 @@ export function PainMapEvaluation({
 
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-6">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-6">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center font-bold shrink-0 shadow-2xs">
+            <div className="w-10 h-10 rounded-xl bg-red-100 dark:bg-red-950/60 text-red-600 dark:text-red-400 flex items-center justify-center font-bold shrink-0 shadow-2xs">
               <Activity className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900">Pontos e Mapeamento de Dor (Body Map)</h3>
-              <p className="text-xs text-slate-500">Mapeamento anatômico visual da queixa álgica e escala de intensidade</p>
+              <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Pontos e Mapeamento de Dor (Body Map)</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Mapeamento anatômico visual da queixa álgica e escala de intensidade</p>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="text-xs font-bold text-slate-500">Intensidade Geral (EVA):</span>
+            <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Intensidade Geral (EVA):</span>
             <div
               className={`px-3.5 py-1.5 rounded-xl border font-black text-sm flex items-center gap-1.5 shadow-2xs ${getPainScaleColor(
                 painScale
@@ -103,12 +103,12 @@ export function PainMapEvaluation({
         </div>
 
         {/* EVA Scale 0-10 Selector */}
-        <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80 space-y-3">
+        <div className="bg-slate-50 dark:bg-slate-800/60 p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+            <span className="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider">
               Escala Visual Analógica da Dor (EVA)
             </span>
-            <span className="text-xs font-extrabold text-slate-800">
+            <span className="text-xs font-extrabold text-slate-800 dark:text-slate-100">
               {painScale === 0
                 ? 'Sem dor (0/10)'
                 : painScale <= 3
@@ -132,7 +132,7 @@ export function PainMapEvaluation({
                   className={`h-9 sm:h-10 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                     isSelected
                       ? 'bg-red-600 text-white shadow-md scale-105 ring-2 ring-red-600/30'
-                      : 'bg-white hover:bg-slate-200 text-slate-700 border border-slate-200'
+                      : 'bg-white dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'
                   }`}
                 >
                   {num}
@@ -158,7 +158,7 @@ export function PainMapEvaluation({
 
         {/* Characteristics text */}
         <div className="space-y-1.5">
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+          <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
             Características da dor, irradiação e fatores agravantes:
           </label>
           <textarea
@@ -166,7 +166,7 @@ export function PainMapEvaluation({
             onChange={(e) => setPainCharacteristics(e.target.value)}
             placeholder="Ex: Dor em queimação/pontada no ombro direito com irradiação para trapézio; piora ao elevar o braço e melhora em repouso..."
             rows={3}
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs sm:text-sm text-slate-800 focus:bg-white focus:border-red-500 focus:outline-none transition-all resize-none font-medium"
+            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:border-red-500 focus:outline-none transition-all resize-none font-medium"
           />
         </div>
 
@@ -179,7 +179,7 @@ export function PainMapEvaluation({
         />
 
         {/* Action Button */}
-        <div className="flex justify-end pt-4 border-t border-slate-100">
+        <div className="flex justify-end pt-4 border-t border-slate-100 dark:border-slate-800">
           <button
             type="button"
             onClick={handleSave}
