@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { ChevronLeft, ChevronRight, Clock, User, Users, CheckCircle2, FileText, LayoutGrid, List, AlertCircle, XCircle, HelpCircle, X, Eye } from 'lucide-react';
+import React, { useState, useMemo } from 'react';
+import { ChevronLeft, ChevronRight, ChevronDown, Clock, User, Users, CheckCircle2, FileText, LayoutGrid, List, AlertCircle, XCircle, HelpCircle, X, Eye } from 'lucide-react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -204,7 +204,16 @@ export function CalendarViews({
   const [draggedEventId, setDraggedEventId] = useState<number | string | null>(null);
   const [dragOverTarget, setDragOverTarget] = useState<{ dateStr: string; timeSlot?: string } | null>(null);
   const [slotGroupModal, setSlotGroupModal] = useState<{ title: string; events: CalendarEvent[] } | null>(null);
+  const [showMobileLegend, setShowMobileLegend] = useState(false);
   const isDraggingRef = React.useRef(false);
+
+  const eventDateSet = useMemo(() => {
+    const set = new Set<string>();
+    for (const ev of events) {
+      if (ev.date) set.add(ev.date);
+    }
+    return set;
+  }, [events]);
   
   React.useEffect(() => {
     setMounted(true);
@@ -687,50 +696,122 @@ export function CalendarViews({
   // -------------------------
   const renderDayView = () => {
     const dateStr = toYMD(currentDate);
+    const todayStr = toYMD(clientNow);
     const dayEvents = events.filter((e) => e.date === dateStr).sort((a, b) => (a.time || '').localeCompare(b.time || ''));
 
+    // Build quick 7-day strip around currentDate for thumb navigation on mobile
+    const weekStart = new Date(currentDate);
+    weekStart.setDate(weekStart.getDate() - weekStart.getDay());
+    const quickDays = Array.from({ length: 7 }, (_, i) => {
+      const d = new Date(weekStart);
+      d.setDate(d.getDate() + i);
+      return d;
+    });
+    const shortWeekdays = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+
     return (
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-clip p-4 sm:p-6 min-h-[400px]">
-        {dayEvents.length === 0 ? (
-          <div className="flex flex-col items-center justify-center h-64 text-slate-400 dark:text-slate-400">
-            <Clock className="w-12 h-12 mb-3 opacity-20" />
-            <p className="font-bold">Nenhum agendamento para este dia.</p>
-          </div>
-        ) : (
-          <div className="space-y-3">
-            {dayEvents.map((ev) => {
-              const statusStyle = getAppointmentStatusStyle(ev.status, ev.hasEvolution);
+      <div className="space-y-3">
+        {/* Mobile Quick Week Strip (1-tap day switching) */}
+        <div className="md:hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-2 shadow-xs">
+          <div className="grid grid-cols-7 gap-1">
+            {quickDays.map((qd) => {
+              const qStr = toYMD(qd);
+              const isSelected = qStr === dateStr;
+              const isToday = qStr === todayStr;
+              const hasEvents = eventDateSet.has(qStr);
               return (
-                <div
-                  key={ev.id}
-                  onClick={() => onEventClick(ev)}
-                  className={`flex items-center space-x-4 p-4 rounded-2xl border cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-md ${statusStyle.cardClass} ${statusStyle.barClass}`}
+                <button
+                  key={qStr}
+                  type="button"
+                  onClick={() => onDateChange(new Date(qd))}
+                  className={`flex flex-col items-center justify-center py-2 px-1 rounded-xl min-h-[56px] transition-all active:scale-95 cursor-pointer ${
+                    isSelected
+                      ? 'bg-blue-600 text-white shadow-sm'
+                      : isToday
+                      ? 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-cyan-400 border border-blue-200 dark:border-blue-800/70'
+                      : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  }`}
                 >
-                  <div className="text-xl font-black shrink-0 w-16 text-center text-slate-900 dark:text-white">{ev.time}</div>
-                  <div className="w-1 h-12 bg-current opacity-20 rounded-full shrink-0" />
-                  <div className="flex-1 min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h4 className="font-extrabold text-lg text-slate-900 dark:text-white truncate">{ev.patientName}</h4>
-                      <span className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border ${statusStyle.badgeClass}`}>
-                        {statusStyle.label}
-                      </span>
-                    </div>
-                    <p className="text-xs font-semibold text-slate-700 dark:text-slate-300 mt-0.5">{ev.type || 'Atendimento Fisioterapêutico'}</p>
-                    {ev.physioName && (
-                      <p className="text-xs font-bold text-blue-700 dark:text-blue-300 mt-1 flex items-center gap-1">
-                        <User className="w-3.5 h-3.5" />
-                        <span>{formatShortPhysioName(ev.physioName)}</span>
-                      </p>
-                    )}
-                  </div>
-                  <div className="hidden sm:flex items-center gap-2">
-                    <span className={`w-3.5 h-3.5 rounded-full shadow-xs ${statusStyle.dotClass}`} />
-                  </div>
-                </div>
+                  <span
+                    className={`text-[10px] font-semibold uppercase ${
+                      isSelected ? 'text-blue-100' : 'text-slate-500 dark:text-slate-400'
+                    }`}
+                  >
+                    {shortWeekdays[qd.getDay()]}
+                  </span>
+                  <span className="text-sm font-bold font-mono tabular-nums mt-0.5">
+                    {qd.getDate()}
+                  </span>
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full mt-1 ${
+                      hasEvents
+                        ? isSelected
+                          ? 'bg-white'
+                          : 'bg-blue-500 dark:bg-cyan-400'
+                        : 'bg-transparent'
+                    }`}
+                  />
+                </button>
               );
             })}
           </div>
-        )}
+        </div>
+
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-clip p-3 sm:p-6 min-h-[320px] sm:min-h-[400px]">
+          {dayEvents.length === 0 ? (
+            <div className="flex flex-col items-center justify-center h-56 sm:h-64 text-slate-500 dark:text-slate-400 text-center px-4">
+              <Clock className="w-11 h-11 mb-3 opacity-25" />
+              <p className="font-semibold text-sm text-slate-700 dark:text-slate-200">
+                Nenhum agendamento para este dia
+              </p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                Selecione outro dia acima ou agende um novo atendimento.
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-2.5 sm:space-y-3">
+              {dayEvents.map((ev) => {
+                const statusStyle = getAppointmentStatusStyle(ev.status, ev.hasEvolution);
+                return (
+                  <button
+                    key={ev.id}
+                    type="button"
+                    onClick={() => onEventClick(ev)}
+                    className={`w-full text-left flex items-center gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-2xl border cursor-pointer transition-all active:scale-[0.99] sm:hover:-translate-y-0.5 sm:hover:shadow-md ${statusStyle.cardClass} ${statusStyle.barClass}`}
+                  >
+                    <div className="text-base sm:text-xl font-extrabold font-mono tabular-nums shrink-0 w-13 sm:w-16 text-center text-slate-900 dark:text-white">
+                      {ev.time}
+                    </div>
+                    <div className="w-0.5 h-11 bg-current opacity-20 rounded-full shrink-0" />
+                    <div className="flex-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                        <h4 className="font-bold text-[15px] sm:text-base text-slate-900 dark:text-white truncate">
+                          {ev.patientName}
+                        </h4>
+                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${statusStyle.badgeClass}`}>
+                          {statusStyle.label}
+                        </span>
+                      </div>
+                      <p className="text-xs font-medium text-slate-700 dark:text-slate-300 mt-0.5 truncate">
+                        {ev.type || 'Atendimento Fisioterapêutico'}
+                      </p>
+                      {ev.physioName && (
+                        <p className="text-xs font-semibold text-blue-700 dark:text-cyan-300 mt-1 flex items-center gap-1 truncate">
+                          <User className="w-3.5 h-3.5 shrink-0" />
+                          <span className="truncate">{formatShortPhysioName(ev.physioName)}</span>
+                        </p>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className={`hidden sm:block w-3 h-3 rounded-full shadow-xs ${statusStyle.dotClass}`} />
+                      <ChevronRight className="w-4 h-4 text-slate-400 dark:text-slate-400 sm:hidden" />
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </div>
     );
   };
@@ -764,36 +845,37 @@ export function CalendarViews({
   return (
     <div className="space-y-4">
       {/* Calendar Toolbar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
-        <div className="flex items-center space-x-4">
-          <div className="flex items-center space-x-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 pb-1">
+        <div className="flex items-center justify-between sm:justify-start gap-3">
+          <div className="flex items-center space-x-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 shrink-0">
             <button
+              type="button"
               onClick={handlePrev}
-              className="p-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-700 hover:shadow-xs text-slate-600 dark:text-slate-300 transition-all cursor-pointer"
+              aria-label="Período anterior"
+              className="w-9 h-9 sm:w-auto sm:h-auto sm:p-1.5 flex items-center justify-center rounded-lg hover:bg-white dark:hover:bg-slate-700 active:scale-95 text-slate-600 dark:text-slate-300 transition-all cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
+              type="button"
               onClick={() => onDateChange(new Date())}
-              className="px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 hover:shadow-xs rounded-lg transition-all cursor-pointer"
+              className="px-3 h-9 sm:h-auto sm:py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 active:scale-95 rounded-lg transition-all cursor-pointer"
             >
               Hoje
             </button>
             <button
+              type="button"
               onClick={handleNext}
-              className="p-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-700 hover:shadow-xs text-slate-600 dark:text-slate-300 transition-all cursor-pointer"
+              aria-label="Próximo período"
+              className="w-9 h-9 sm:w-auto sm:h-auto sm:p-1.5 flex items-center justify-center rounded-lg hover:bg-white dark:hover:bg-slate-700 active:scale-95 text-slate-600 dark:text-slate-300 transition-all cursor-pointer"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
           </div>
-          <h2 className="text-lg font-black text-slate-800 dark:text-white hidden md:block">
+          <h2 className="text-sm sm:text-lg font-bold text-slate-800 dark:text-slate-100 truncate">
             {getHeaderTitle()}
           </h2>
         </div>
-
-        <h2 className="text-base font-black text-slate-800 dark:text-white md:hidden text-center">
-          {getHeaderTitle()}
-        </h2>
       </div>
 
       {/* Render selected view */}
@@ -801,30 +883,42 @@ export function CalendarViews({
       {viewMode === 'week' && renderWeekView()}
       {viewMode === 'day' && renderDayView()}
 
-      {/* Visual Status Legend */}
-      <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200/80 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-400 font-medium">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1">Legenda:</span>
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/80 border border-sky-200 dark:border-sky-800 text-sky-900 dark:text-sky-200 font-bold">
-          <span className="w-2 h-2 rounded-full bg-sky-500" /> Agendado
-        </span>
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 text-blue-900 dark:text-blue-200 font-bold">
-          <span className="w-2 h-2 rounded-full bg-blue-600" /> Presença Confirmada
-        </span>
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200 font-bold">
-          <span className="w-2 h-2 rounded-full bg-emerald-500" /> Atendido (Evoluído)
-        </span>
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/80 border border-amber-300 dark:border-amber-800 text-amber-950 dark:text-amber-200 font-bold">
-          <span className="w-2 h-2 rounded-full bg-amber-500" /> 📝 Evolução Pendente
-        </span>
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-orange-50 dark:bg-orange-950/80 border border-orange-200 dark:border-orange-800 text-orange-900 dark:text-orange-200 font-bold">
-          <span className="w-2 h-2 rounded-full bg-orange-500" /> Faltou c/ aviso / Remarcar
-        </span>
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/80 border border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200 font-bold">
-          <span className="w-2 h-2 rounded-full bg-rose-500" /> Faltou (Ausente)
-        </span>
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-bold">
-          <span className="w-2 h-2 rounded-full bg-slate-500" /> Cancelado
-        </span>
+      {/* Visual Status Legend (Collapsible on mobile to save vertical space) */}
+      <div className="pt-2 border-t border-slate-200/80 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-400 font-medium">
+        <button
+          type="button"
+          onClick={() => setShowMobileLegend((prev) => !prev)}
+          aria-expanded={showMobileLegend}
+          className="md:hidden w-full flex items-center justify-between py-2 px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer"
+        >
+          <span>Legenda de status</span>
+          <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${showMobileLegend ? 'rotate-180' : ''}`} />
+        </button>
+
+        <div className={`${showMobileLegend ? 'flex mt-2.5' : 'hidden'} md:flex flex-wrap items-center gap-2`}>
+          <span className="hidden md:inline text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1">Legenda:</span>
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/80 border border-sky-200 dark:border-sky-800 text-sky-900 dark:text-sky-200 font-semibold">
+            <span className="w-2 h-2 rounded-full bg-sky-500" /> Agendado
+          </span>
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 text-blue-900 dark:text-blue-200 font-semibold">
+            <span className="w-2 h-2 rounded-full bg-blue-600" /> Presença Confirmada
+          </span>
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200 font-semibold">
+            <span className="w-2 h-2 rounded-full bg-emerald-500" /> Atendido (Evoluído)
+          </span>
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/80 border border-amber-300 dark:border-amber-800 text-amber-950 dark:text-amber-200 font-semibold">
+            <span className="w-2 h-2 rounded-full bg-amber-500" /> Evolução Pendente
+          </span>
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-orange-50 dark:bg-orange-950/80 border border-orange-200 dark:border-orange-800 text-orange-900 dark:text-orange-200 font-semibold">
+            <span className="w-2 h-2 rounded-full bg-orange-500" /> Faltou c/ aviso / Remarcar
+          </span>
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/80 border border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200 font-semibold">
+            <span className="w-2 h-2 rounded-full bg-rose-500" /> Faltou (Ausente)
+          </span>
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-semibold">
+            <span className="w-2 h-2 rounded-full bg-slate-500" /> Cancelado
+          </span>
+        </div>
       </div>
 
       {/* Grouped Slot Appointments Modal */}
@@ -845,7 +939,7 @@ export function CalendarViews({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="relative z-10 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-6 w-full max-w-lg space-y-4 max-h-[85vh] overflow-y-auto"
+              className="relative z-10 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-6 w-full max-w-lg space-y-4 max-h-[85dvh] overflow-clip flex flex-col"
             >
               <div className="flex items-start justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div className="flex items-center space-x-3">

@@ -134,7 +134,7 @@ export function Sidebar() {
   const isSupportActive = pathname === '/support' || pathname === '/suporte';
 
   const renderSidebarInner = (isMobile = false) => (
-    <aside className="w-64 bg-slate-900 text-slate-100 flex flex-col h-full border-r border-slate-800 shrink-0 select-none z-30 overflow-hidden">
+    <aside className={`${isMobile ? 'w-[280px] max-w-[85vw]' : 'w-64'} bg-slate-900 text-slate-100 flex flex-col h-full border-r border-slate-800 shrink-0 select-none z-30 overflow-clip`}>
       {/* Brand Header */}
       <div data-tour="sidebar-brand" className="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between shrink-0">
         <div className="flex items-center space-x-3 min-w-0">
@@ -172,8 +172,9 @@ export function Sidebar() {
 
         {/* Mobile Close Button */}
         <button
+          type="button"
           onClick={closeMobileMenu}
-          className="lg:hidden p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors shrink-0 cursor-pointer"
+          className="lg:hidden w-10 h-10 flex items-center justify-center text-slate-400 hover:text-white rounded-xl hover:bg-slate-800 active:scale-95 transition-all shrink-0 cursor-pointer"
           aria-label="Fechar menu"
         >
           <X className="w-5 h-5" />
@@ -209,7 +210,9 @@ export function Sidebar() {
                     data-tour={`sidebar-nav-${item.href}`}
                     prefetch={false}
                     onClick={closeMobileMenu}
-                    className={`flex items-center space-x-3 px-3 py-2 rounded-xl text-xs font-semibold transition-all duration-200 ${
+                    className={`flex items-center space-x-3 px-3 ${
+                      isMobile ? 'min-h-[44px] py-2.5 text-[13px]' : 'py-2 text-xs'
+                    } rounded-xl font-semibold transition-all duration-200 ${
                       isActive
                         ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
                         : 'text-slate-300 hover:bg-slate-800 hover:text-white'
@@ -226,14 +229,14 @@ export function Sidebar() {
       </nav>
 
       {/* Modern Fixed Bottom Action Section */}
-      <div className="p-3 border-t border-slate-800/80 space-y-1.5 shrink-0 bg-slate-900/95">
+      <div className={`p-3 border-t border-slate-800/80 space-y-2 shrink-0 bg-slate-900/95 ${isMobile ? 'pb-[max(0.875rem,env(safe-area-inset-bottom))]' : ''}`}>
         {/* Suporte e Ajuda */}
         <Link
           href="/suporte"
           data-tour="sidebar-support"
           prefetch={false}
           onClick={closeMobileMenu}
-          className={`w-full flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-semibold transition-all group cursor-pointer ${
+          className={`w-full flex items-center justify-between px-3 ${isMobile ? 'min-h-[44px] py-2.5 text-[13px]' : 'py-2 text-xs'} rounded-xl border font-semibold transition-all group cursor-pointer ${
             isSupportActive
               ? 'bg-blue-600 border-blue-500 text-white shadow-md shadow-blue-600/30'
               : 'bg-slate-800/40 hover:bg-slate-800 border-slate-800 text-slate-300 hover:text-white'
@@ -264,7 +267,7 @@ export function Sidebar() {
               }
             }}
             data-tour="sidebar-pwa"
-            className="lg:hidden w-full flex items-center justify-between px-3 py-2 rounded-xl bg-blue-950/30 hover:bg-blue-900/40 border border-blue-500/20 text-blue-400 hover:text-blue-300 text-xs font-semibold transition group cursor-pointer"
+            className="lg:hidden w-full flex items-center justify-between px-3 min-h-[44px] py-2.5 rounded-xl bg-blue-950/30 hover:bg-blue-900/40 border border-blue-500/20 text-blue-400 hover:text-blue-300 text-[13px] font-semibold transition group cursor-pointer"
             title="Instalar FisMovie no celular"
           >
             <div className="flex items-center gap-2.5">
@@ -303,8 +306,8 @@ export function Sidebar() {
               initial={{ x: '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
-              transition={{ type: 'spring', damping: 25, stiffness: 250 }}
-              className="relative z-10 w-64 h-full flex-1"
+              transition={{ type: 'spring', damping: 28, stiffness: 280 }}
+              className="relative z-10 h-full shrink-0"
             >
               {renderSidebarInner(true)}
             </motion.div>

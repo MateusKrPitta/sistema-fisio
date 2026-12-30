@@ -95,7 +95,7 @@ export default function DashboardPage() {
         subtitle={`Bem-vindo(a) ao FisMovie${user?.fullName ? `, ${user.fullName}` : ''}`}
       />
 
-      <main className="flex-1 p-4 sm:p-6 md:p-8 pb-20 space-y-6 md:space-y-8 overflow-y-auto max-w-full">
+      <main className="flex-1 p-3.5 sm:p-6 md:p-8 pb-8 lg:pb-20 space-y-5 md:space-y-8 overflow-y-auto max-w-full">
         {/* Onboarding & Progress Checklist Card (exibe apenas enquanto houver etapas pendentes e não estiver oculto) */}
         {!loading && metrics?.onboarding?.shouldShow && (
           <div data-tour="dashboard-onboarding">
@@ -113,25 +113,25 @@ export default function DashboardPage() {
         )}
 
         {/* Metric KPI Cards */}
-        <div data-tour="dashboard-metrics" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        <div data-tour="dashboard-metrics" className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
           {/* Card 1: Total Pacientes */}
           <Link href="/patients">
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: 0.05 }}
-              whileHover={{ y: -3, transition: { duration: 0.15 } }}
-              className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between cursor-pointer hover:border-blue-300 dark:hover:border-blue-700 transition-colors"
+              transition={{ duration: 0.25, delay: 0.04 }}
+              whileHover={{ y: -2, transition: { duration: 0.15 } }}
+              className="bg-white dark:bg-slate-900 p-3.5 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex items-start sm:items-center justify-between gap-2 cursor-pointer hover:border-blue-300 dark:hover:border-blue-700 active:scale-[0.98] transition-all h-full"
             >
-              <div className="space-y-1">
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Pacientes</p>
-                <p className="text-2xl sm:text-3xl font-extrabold text-slate-800 dark:text-slate-100">{totalPatients}</p>
-                <p className="text-xs text-emerald-600 font-medium flex items-center">
-                  <ArrowUpRight className="w-3.5 h-3.5 mr-0.5" /> Prontuários ativos
+              <div className="space-y-0.5 sm:space-y-1 min-w-0">
+                <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Pacientes</p>
+                <p className="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-slate-900 dark:text-slate-100">{totalPatients}</p>
+                <p className="text-[11px] sm:text-xs text-emerald-600 dark:text-emerald-400 font-medium flex items-center truncate">
+                  <ArrowUpRight className="w-3.5 h-3.5 mr-0.5 shrink-0" /> Ativos
                 </p>
               </div>
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 shrink-0">
-                <Users className="w-5 h-5 sm:w-6 sm:h-6" />
+              <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-100 dark:border-blue-800/70 flex items-center justify-center text-blue-600 dark:text-cyan-400 shrink-0">
+                <Users className="w-4 h-4 sm:w-6 sm:h-6" />
               </div>
             </motion.div>
           </Link>
@@ -139,23 +139,23 @@ export default function DashboardPage() {
           {/* Card 2: Evoluções Pendentes */}
           <Link href="/appointments">
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: 0.1 }}
-              whileHover={{ y: -3, transition: { duration: 0.15 } }}
-              className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between cursor-pointer hover:border-amber-300 dark:hover:border-amber-700 transition-colors"
+              transition={{ duration: 0.25, delay: 0.08 }}
+              whileHover={{ y: -2, transition: { duration: 0.15 } }}
+              className="bg-white dark:bg-slate-900 p-3.5 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex items-start sm:items-center justify-between gap-2 cursor-pointer hover:border-amber-300 dark:hover:border-amber-700 active:scale-[0.98] transition-all h-full"
             >
-              <div className="space-y-1">
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Evoluções Pendentes</p>
-                <p className="text-2xl sm:text-3xl font-extrabold text-amber-600">
+              <div className="space-y-0.5 sm:space-y-1 min-w-0">
+                <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Pend. Evolução</p>
+                <p className="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-amber-600 dark:text-amber-400">
                   {pendingEvolutions.length}
                 </p>
-                <p className="text-xs text-amber-600/90 font-medium">
-                  {pendingEvolutions.length === 1 ? '1 atendimento pendente' : `${pendingEvolutions.length} aguardando registro`}
+                <p className="text-[11px] sm:text-xs text-amber-600 dark:text-amber-400 font-medium truncate">
+                  {pendingEvolutions.length === 1 ? '1 pendente' : 'Aguardando'}
                 </p>
               </div>
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-600 shrink-0">
-                <Clock className="w-5 h-5 sm:w-6 sm:h-6" />
+              <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-100 dark:border-amber-800/70 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
+                <Clock className="w-4 h-4 sm:w-6 sm:h-6" />
               </div>
             </motion.div>
           </Link>
@@ -163,23 +163,23 @@ export default function DashboardPage() {
           {/* Card 3: A Realizar no Mês */}
           <Link href="/appointments">
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: 0.15 }}
-              whileHover={{ y: -3, transition: { duration: 0.15 } }}
-              className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between cursor-pointer hover:border-purple-300 dark:hover:border-purple-700 transition-colors"
+              transition={{ duration: 0.25, delay: 0.12 }}
+              whileHover={{ y: -2, transition: { duration: 0.15 } }}
+              className="bg-white dark:bg-slate-900 p-3.5 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex items-start sm:items-center justify-between gap-2 cursor-pointer hover:border-purple-300 dark:hover:border-purple-700 active:scale-[0.98] transition-all h-full"
             >
-              <div className="space-y-1">
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">A Realizar no Mês</p>
-                <p className="text-2xl sm:text-3xl font-extrabold text-purple-600">
+              <div className="space-y-0.5 sm:space-y-1 min-w-0">
+                <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">A Realizar</p>
+                <p className="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-indigo-600 dark:text-indigo-400">
                   {pendingAppointmentsThisMonth}
                 </p>
-                <p className="text-xs text-purple-600/90 font-medium">
-                  {todayAppointments} agendado(s) para hoje
+                <p className="text-[11px] sm:text-xs text-indigo-600 dark:text-indigo-400 font-medium truncate">
+                  {todayAppointments} hoje
                 </p>
               </div>
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-purple-50 border border-purple-100 flex items-center justify-center text-purple-600 shrink-0">
-                <Calendar className="w-5 h-5 sm:w-6 sm:h-6" />
+              <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-100 dark:border-indigo-800/70 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0">
+                <Calendar className="w-4 h-4 sm:w-6 sm:h-6" />
               </div>
             </motion.div>
           </Link>
@@ -187,23 +187,23 @@ export default function DashboardPage() {
           {/* Card 4: Concluídos no Mês */}
           <Link href="/appointments">
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: 0.2 }}
-              whileHover={{ y: -3, transition: { duration: 0.15 } }}
-              className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between cursor-pointer hover:border-emerald-300 dark:hover:border-emerald-700 transition-colors"
+              transition={{ duration: 0.25, delay: 0.16 }}
+              whileHover={{ y: -2, transition: { duration: 0.15 } }}
+              className="bg-white dark:bg-slate-900 p-3.5 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex items-start sm:items-center justify-between gap-2 cursor-pointer hover:border-emerald-300 dark:hover:border-emerald-700 active:scale-[0.98] transition-all h-full"
             >
-              <div className="space-y-1">
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Atendimentos Concluídos</p>
-                <p className="text-2xl sm:text-3xl font-extrabold text-emerald-600">
+              <div className="space-y-0.5 sm:space-y-1 min-w-0">
+                <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Concluídos</p>
+                <p className="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
                   {completedAppointmentsMonth}
                 </p>
-                <p className="text-xs text-emerald-600 font-medium">
-                  Sessões finalizadas no mês
+                <p className="text-[11px] sm:text-xs text-emerald-600 dark:text-emerald-400 font-medium truncate">
+                  No mês
                 </p>
               </div>
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 shrink-0">
-                <CheckCircle2 className="w-5 h-5 sm:w-6 sm:h-6" />
+              <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-100 dark:border-emerald-800/70 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
+                <CheckCircle2 className="w-4 h-4 sm:w-6 sm:h-6" />
               </div>
             </motion.div>
           </Link>

@@ -707,15 +707,15 @@ export default function FinancialPage() {
         title="Financeiro e Fluxo de Caixa"
         subtitle="Controle de receitas, saídas e fechamento de folha de pagamento"
       />
-      <main className="flex-1 p-4 sm:p-6 md:p-8 pb-20 space-y-5 w-full">
+      <main className="flex-1 p-3.5 sm:p-6 md:p-8 pb-8 lg:pb-20 space-y-4 sm:space-y-5 w-full">
         {/* Top Bar: Navigation Tabs + Plan Badge + Action Buttons */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-200/90 dark:border-slate-800 pb-3">
-          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
+          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5">
             {[
-              { id: 'overview', label: 'Visão Geral e Fluxo', icon: Layers, show: true },
-              { id: 'receitas', label: 'Entradas (Receitas)', icon: TrendingUp, show: true },
-              { id: 'despesas', label: 'Saídas (Despesas)', icon: TrendingDown, show: isPlanAllowed },
-              { id: 'payroll', label: 'Folha e Repasses', icon: Wallet, show: isPlanAllowed },
+              { id: 'overview', label: 'Visão Geral e Fluxo', shortLabel: 'Visão Geral', icon: Layers, show: true },
+              { id: 'receitas', label: 'Entradas (Receitas)', shortLabel: 'Receitas', icon: TrendingUp, show: true },
+              { id: 'despesas', label: 'Saídas (Despesas)', shortLabel: 'Despesas', icon: TrendingDown, show: isPlanAllowed },
+              { id: 'payroll', label: 'Folha e Repasses', shortLabel: 'Folha', icon: Wallet, show: isPlanAllowed },
             ]
               .filter((tab) => tab.show)
               .map((tab) => {
@@ -729,20 +729,21 @@ export default function FinancialPage() {
                       setActiveTab(tab.id as any);
                       setPage(1);
                     }}
-                    className={`inline-flex items-center gap-2 h-9 px-3.5 rounded-lg text-[13px] font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 sm:gap-2 min-h-[38px] sm:h-9 px-3 sm:px-3.5 rounded-lg text-xs sm:text-[13px] font-semibold transition-all whitespace-nowrap cursor-pointer shrink-0 ${
                       isSelected
                         ? 'bg-blue-600 text-white shadow-2xs'
                         : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80'
                     }`}
                   >
-                    <Icon className={`w-4 h-4 ${isSelected ? 'text-white' : 'text-slate-400 dark:text-slate-400'}`} />
-                    <span>{tab.label}</span>
+                    <Icon className={`w-4 h-4 shrink-0 ${isSelected ? 'text-white' : 'text-slate-400 dark:text-slate-400'}`} />
+                    <span className="sm:hidden">{tab.shortLabel}</span>
+                    <span className="hidden sm:inline">{tab.label}</span>
                   </button>
                 );
               })}
           </div>
 
-          <div className="flex items-center gap-2 shrink-0 self-end lg:self-auto">
+          <div className={`grid ${isPlanAllowed ? 'grid-cols-2' : 'grid-cols-1'} sm:flex items-center gap-2 shrink-0 w-full lg:w-auto`}>
             <span
               className={`hidden sm:inline-flex items-center text-[10px] font-semibold px-2.5 py-1 rounded-full border uppercase tracking-wider ${
                 userPlan === 'gold'
@@ -758,9 +759,9 @@ export default function FinancialPage() {
             <button
               type="button"
               onClick={() => handleOpenNewModal('receita')}
-              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[13px] font-medium shadow-2xs transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[40px] sm:h-9 px-3.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white text-[13px] font-medium shadow-2xs transition-all cursor-pointer"
             >
-              <PlusCircle className="w-4 h-4" />
+              <PlusCircle className="w-4 h-4 shrink-0" />
               <span>Nova receita</span>
             </button>
 
@@ -768,9 +769,9 @@ export default function FinancialPage() {
               <button
                 type="button"
                 onClick={() => handleOpenNewModal('despesa')}
-                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[13px] font-medium shadow-2xs transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[40px] sm:h-9 px-3.5 rounded-lg bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white text-[13px] font-medium shadow-2xs transition-all cursor-pointer"
               >
-                <TrendingDown className="w-4 h-4" />
+                <TrendingDown className="w-4 h-4 shrink-0" />
                 <span>Nova despesa</span>
               </button>
             )}
@@ -885,59 +886,59 @@ export default function FinancialPage() {
 
             {/* Payroll Summary Cards */}
             {payrollData && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-1">
-                  <span className="text-[11px] font-bold text-slate-400 dark:text-slate-400 uppercase tracking-wider block">
-                    Total Folha Prevista
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+                <div className="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-1 min-w-0">
+                  <span className="text-[10px] sm:text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block truncate">
+                    Folha Prevista
                   </span>
-                  <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-slate-100">
+                  <p className="text-lg sm:text-2xl font-extrabold font-mono tabular-nums text-slate-900 dark:text-slate-100 truncate">
                     {formatCurrency(payrollData.summary.totalPayrollAmount)}
                   </p>
-                  <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
-                    {payrollData.summary.totalMembers} profissional(is) cadastrados
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium block truncate">
+                    {payrollData.summary.totalMembers} profissional(is)
                   </span>
                 </div>
 
-                <div className="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-1">
-                  <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider block">
-                    Repasses Já Baixados (Pagos)
+                <div className="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-1 min-w-0">
+                  <span className="text-[10px] sm:text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider block truncate">
+                    Repasses Pagos
                   </span>
-                  <p className="text-xl sm:text-2xl font-black text-emerald-600 dark:text-emerald-400">
+                  <p className="text-lg sm:text-2xl font-extrabold font-mono tabular-nums text-emerald-600 dark:text-emerald-400 truncate">
                     {formatCurrency(payrollData.summary.totalPaidAmount)}
                   </p>
-                  <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
-                    Lançamentos confirmados no caixa
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium block truncate">
+                    Confirmados no caixa
                   </span>
                 </div>
 
-                <div className="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-1">
-                  <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider block">
-                    Repasses Pendentes
+                <div className="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-1 min-w-0">
+                  <span className="text-[10px] sm:text-[11px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider block truncate">
+                    Pendentes
                   </span>
-                  <p className="text-xl sm:text-2xl font-black text-amber-600 dark:text-amber-400">
+                  <p className="text-lg sm:text-2xl font-extrabold font-mono tabular-nums text-amber-600 dark:text-amber-400 truncate">
                     {formatCurrency(payrollData.summary.totalPendingAmount)}
                   </p>
-                  <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
-                    Aguardando liquidação/fechamento
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium block truncate">
+                    Aguardando baixa
                   </span>
                 </div>
 
-                <div className="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-1">
-                  <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider block">
-                    Atendimentos Realizados
+                <div className="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-1 min-w-0">
+                  <span className="text-[10px] sm:text-[11px] font-bold text-blue-600 dark:text-cyan-400 uppercase tracking-wider block truncate">
+                    Atendimentos
                   </span>
-                  <p className="text-xl sm:text-2xl font-black text-blue-600 dark:text-blue-400">
+                  <p className="text-lg sm:text-2xl font-extrabold font-mono tabular-nums text-blue-600 dark:text-cyan-400 truncate">
                     {payrollData.summary.totalSessionsAttended} sessões
                   </p>
-                  <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
-                    Concluídas no mês de apuração
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium block truncate">
+                    Concluídas no mês
                   </span>
                 </div>
               </div>
             )}
 
-            {/* Payroll Team Table */}
-            <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+            {/* Payroll Team Table (Desktop) + Cards (Mobile) */}
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-clip">
               {loadingPayroll ? (
                 <div className="py-20 flex flex-col items-center justify-center space-y-3 text-slate-400">
                   <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
@@ -951,7 +952,8 @@ export default function FinancialPage() {
                   </Link>
                 </div>
               ) : (
-                <div className="overflow-x-auto">
+                <>
+                <div className="hidden md:block overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
                       <tr className="bg-slate-50/70 dark:bg-slate-800/60 border-b border-slate-100 dark:border-slate-800 text-[11px] font-bold text-slate-500 dark:text-slate-300 uppercase tracking-wider">
@@ -1157,6 +1159,162 @@ export default function FinancialPage() {
                     </tbody>
                   </table>
                 </div>
+
+                {/* Mobile Payroll Cards View */}
+                <div className="md:hidden divide-y divide-slate-100 dark:divide-slate-800">
+                  {payrollData.items.map((item) => {
+                    const initial = (item.fullName || 'P').charAt(0).toUpperCase();
+                    const pDay = item.paymentDay || 5;
+                    const today = new Date();
+                    const currentYear = today.getFullYear();
+                    const currentMonth = today.getMonth() + 1;
+                    const currentDay = today.getDate();
+
+                    const isOverdue =
+                      item.launchStatus !== 'baixado' &&
+                      (payrollYear < currentYear ||
+                        (payrollYear === currentYear && payrollMonth < currentMonth) ||
+                        (payrollYear === currentYear && payrollMonth === currentMonth && currentDay > pDay));
+
+                    return (
+                      <div key={item.userId} className="p-4 space-y-3">
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="flex items-center gap-3 min-w-0">
+                            <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0">
+                              {initial}
+                            </div>
+                            <div className="min-w-0">
+                              <h4 className="font-bold text-slate-900 dark:text-slate-100 text-sm truncate">
+                                {item.fullName}
+                              </h4>
+                              <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                                {item.role === 'clinic_admin'
+                                  ? 'Administrador(a)'
+                                  : item.role === 'secretary'
+                                  ? 'Secretária(o)'
+                                  : 'Fisioterapeuta'}{' '}
+                                • {item.sessionCount} sessão(ões)
+                              </p>
+                            </div>
+                          </div>
+                          <div className="text-right shrink-0">
+                            <p className="text-base font-extrabold font-mono tabular-nums text-slate-900 dark:text-slate-100">
+                              {formatCurrency(item.calculatedAmount)}
+                            </p>
+                            <span className="text-[10px] text-slate-500 dark:text-slate-400">
+                              Dia {pDay}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                          <span className="text-slate-600 dark:text-slate-300 text-[11px]">
+                            {item.calculationDetails}
+                          </span>
+                          {item.launchStatus === 'baixado' ? (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800">
+                              <CheckCircle2 className="w-3 h-3" /> Pago / Baixado
+                            </span>
+                          ) : isOverdue ? (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-800 border border-rose-300 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800">
+                              <AlertCircle className="w-3 h-3" /> Atrasado (Dia {pDay})
+                            </span>
+                          ) : item.launchStatus === 'pendente' ? (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-300 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800">
+                              <Clock className="w-3 h-3" /> Pendente
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600 border border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700">
+                              Não Lançado
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="flex items-center gap-2 pt-1">
+                          {item.pixKey && (
+                            <button
+                              type="button"
+                              onClick={() => handleCopyPix(item.pixKey!, item.userId)}
+                              className="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-mono cursor-pointer active:scale-95 transition-all"
+                            >
+                              {copiedPixId === item.userId ? (
+                                <>
+                                  <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                                  <span className="text-emerald-700 dark:text-emerald-400 font-semibold">Copiado</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Copy className="w-3.5 h-3.5 text-slate-400" />
+                                  <span>Copiar PIX</span>
+                                </>
+                              )}
+                            </button>
+                          )}
+
+                          <div className="flex-1 flex justify-end">
+                            {item.launchStatus === 'baixado' && item.financialRecordId ? (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setConfirmAction({
+                                    mode: 'estornar',
+                                    id: item.financialRecordId!,
+                                    title: `Salário / Repasse - ${item.fullName}`,
+                                    amount: item.calculatedAmount,
+                                    type: 'despesa',
+                                  })
+                                }
+                                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/80 text-xs font-semibold cursor-pointer active:scale-95 transition-all"
+                              >
+                                <RotateCcw className="w-3.5 h-3.5" />
+                                <span>Estornar</span>
+                              </button>
+                            ) : item.launchStatus === 'pendente' && item.financialRecordId ? (
+                              <button
+                                type="button"
+                                onClick={() => handleDarBaixa(item.financialRecordId!)}
+                                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer active:scale-95 transition-all"
+                              >
+                                <CheckCircle2 className="w-3.5 h-3.5" />
+                                <span>Dar Baixa</span>
+                              </button>
+                            ) : item.launchStatus === 'nao_lancado' && item.calculatedAmount > 0 ? (
+                              <button
+                                type="button"
+                                onClick={async () => {
+                                  try {
+                                    await api.post('/financial-records/payroll/generate', {
+                                      year: payrollYear,
+                                      month: payrollMonth,
+                                      items: [
+                                        {
+                                          userId: item.userId,
+                                          amount: item.calculatedAmount,
+                                          title: `Salário / Repasse - ${item.fullName} (${monthNames[payrollMonth - 1]}/${payrollYear})`,
+                                          paymentMethod: 'pix',
+                                          status: 'pendente',
+                                        },
+                                      ],
+                                    });
+                                    toast.success(`Lançamento de ${item.fullName} gerado!`);
+                                    fetchPayrollPreview();
+                                  } catch (err: any) {
+                                    toast.error(err.response?.data?.error || 'Erro ao gerar lançamento.');
+                                  }
+                                }}
+                                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer active:scale-95 transition-all"
+                              >
+                                <PlusCircle className="w-3.5 h-3.5" />
+                                <span>Lançar Saída</span>
+                              </button>
+                            ) : null}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+                </>
               )}
             </div>
           </div>
@@ -1259,7 +1417,7 @@ export default function FinancialPage() {
                 )}
 
                 {/* Status Filter Dropdown */}
-                <div className="w-44">
+                <div className="w-full sm:w-44">
                   <CustomSelect
                     size="sm"
                     value={statusFilter}
@@ -1273,7 +1431,7 @@ export default function FinancialPage() {
 
                 {/* Category Filter Dropdown (if viewing despesas or all) */}
                 {activeTab === 'despesas' && (
-                  <div className="w-48">
+                  <div className="w-full sm:w-48">
                     <CustomSelect
                       size="sm"
                       value={categoryFilter}
@@ -1323,7 +1481,7 @@ export default function FinancialPage() {
               </div>
 
               {/* Search Bar */}
-              <form onSubmit={handleSearchSubmit} className="relative min-w-[240px]">
+              <form onSubmit={handleSearchSubmit} className="relative w-full md:w-auto md:min-w-[240px]">
                 <input
                   type="text"
                   value={searchQuery}
@@ -1402,7 +1560,9 @@ export default function FinancialPage() {
                   </p>
                 </div>
               ) : (
-                <div className="overflow-x-auto rounded-t-2xl">
+                <>
+                {/* Desktop Table View */}
+                <div className="hidden md:block overflow-x-auto rounded-t-2xl">
                   <table className="w-full text-left border-collapse">
                     <thead>
                       <tr className="bg-slate-50/70 dark:bg-slate-800/60 border-b border-slate-100 dark:border-slate-800 text-[11px] font-bold text-slate-500 dark:text-slate-300 uppercase tracking-wider">
@@ -1547,6 +1707,120 @@ export default function FinancialPage() {
                     </tbody>
                   </table>
                 </div>
+
+                {/* Mobile Cards View */}
+                <div className="md:hidden divide-y divide-slate-100 dark:divide-slate-800">
+                  {records.map((r) => {
+                    const isReceita = r.type === 'receita';
+                    const patientName = r.patient?.fullName || r.patient?.name;
+                    const recipientName = r.recipientUser?.fullName || (r.recipientUser as any)?.full_name;
+
+                    return (
+                      <div key={r.id} className="p-3.5 sm:p-4 space-y-2.5">
+                        <div className="flex items-start justify-between gap-2.5">
+                          <div className="min-w-0 flex-1 space-y-0.5">
+                            <h4 className="font-bold text-slate-900 dark:text-slate-100 text-[13px] leading-snug line-clamp-2">
+                              {r.title}
+                            </h4>
+                            {patientName && (
+                              <span className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate">
+                                <UserIcon className="w-3 h-3 shrink-0" />
+                                <span className="truncate">{patientName}</span>
+                              </span>
+                            )}
+                            {recipientName && (
+                              <span className="text-[11px] text-indigo-600 dark:text-indigo-400 flex items-center gap-1 font-medium truncate">
+                                <Wallet className="w-3 h-3 shrink-0" />
+                                <span className="truncate">{recipientName}</span>
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="text-right shrink-0 space-y-1">
+                            <span
+                              className={`block text-sm font-extrabold font-mono tabular-nums ${
+                                isReceita ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
+                              }`}
+                            >
+                              {isReceita ? '+' : '-'} {formatCurrency(r.amount)}
+                            </span>
+                            <div>{getStatusBadge(r.status)}</div>
+                          </div>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+                          <span className="font-mono font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">
+                            {r.date ? new Date(r.date + 'T12:00:00').toLocaleDateString('pt-BR') : '-'}
+                          </span>
+                          <span className="uppercase font-mono font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-md">
+                            {r.paymentMethod || 'PIX'}
+                          </span>
+                          <span
+                            className={`inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md text-[10px] font-bold ${
+                              isReceita
+                                ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800'
+                                : 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-800'
+                            }`}
+                          >
+                            {isReceita ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
+                            {isReceita ? 'Receita' : 'Despesa'}
+                          </span>
+                          {r.category && !isReceita && getCategoryBadge(r.category)}
+                        </div>
+
+                        <div className="flex items-center gap-2 pt-1.5 border-t border-slate-100 dark:border-slate-800/80">
+                          {r.status !== 'baixado' && r.status !== 'cancelado' && (
+                            <button
+                              type="button"
+                              onClick={() => handleDarBaixa(r.id)}
+                              className="flex-1 inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-xs font-semibold transition-all cursor-pointer"
+                            >
+                              <CheckCircle2 className="w-3.5 h-3.5" />
+                              <span>Confirmar Baixa</span>
+                            </button>
+                          )}
+
+                          {r.status === 'baixado' && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setConfirmAction({
+                                  mode: 'estornar',
+                                  id: r.id,
+                                  title: r.title,
+                                  amount: r.amount,
+                                  type: r.type,
+                                })
+                              }
+                              className="flex-1 inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/80 text-xs font-semibold active:scale-[0.98] transition-all cursor-pointer"
+                            >
+                              <RotateCcw className="w-3.5 h-3.5" />
+                              <span>Estornar Baixa</span>
+                            </button>
+                          )}
+
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setConfirmAction({
+                                mode: 'excluir',
+                                id: r.id,
+                                title: r.title,
+                                amount: r.amount,
+                                type: r.type,
+                              })
+                            }
+                            aria-label="Excluir lançamento"
+                            className="w-9 h-9 inline-flex items-center justify-center rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800/60 active:scale-95 transition-all cursor-pointer shrink-0"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+                </>
               )}
 
               {/* Pagination Bar (Memoized Reusable Component) */}

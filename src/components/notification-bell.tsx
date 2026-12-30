@@ -293,11 +293,11 @@ export function NotificationBell({ onBirthdayCountChange }: NotificationBellProp
         title={unreadCount > 0 ? `${unreadCount} notificação(ões) não lida(s)` : 'Notificações'}
         aria-label="Abrir central de notificações"
         aria-expanded={isOpen}
-        className="p-2 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 hover:bg-blue-50 dark:hover:bg-slate-800 rounded-lg transition-colors relative flex items-center justify-center cursor-pointer"
+        className="w-10 h-10 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 hover:bg-blue-50 dark:hover:bg-slate-800 active:scale-95 rounded-xl transition-all relative flex items-center justify-center cursor-pointer"
       >
         <Bell className="w-5 h-5" />
         {unreadCount > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-mono font-bold tabular-nums flex items-center justify-center ring-2 ring-white dark:ring-slate-900 shadow-2xs">
+          <span className="absolute top-0.5 right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-mono font-bold tabular-nums flex items-center justify-center ring-2 ring-white dark:ring-slate-900 shadow-2xs">
             {unreadCount > 99 ? '99+' : unreadCount}
           </span>
         )}
@@ -310,7 +310,7 @@ export function NotificationBell({ onBirthdayCountChange }: NotificationBellProp
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -4, scale: 0.98 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
-            className="absolute right-0 mt-2 w-[340px] sm:w-[390px] bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xl overflow-clip z-50 flex flex-col"
+            className="fixed inset-x-3 top-[60px] sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-[390px] max-h-[78dvh] bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xl overflow-clip z-50 flex flex-col"
           >
             {/* Header */}
             <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
@@ -432,9 +432,9 @@ export function NotificationBell({ onBirthdayCountChange }: NotificationBellProp
                               onClick={(e) => handleDelete(e, item)}
                               title="Remover notificação"
                               aria-label="Remover notificação"
-                              className="opacity-0 group-hover:opacity-100 p-1 rounded-md text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-all cursor-pointer"
+                              className="opacity-75 sm:opacity-0 sm:group-hover:opacity-100 p-1.5 rounded-md text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-all cursor-pointer"
                             >
-                              <Trash2 className="w-3 h-3" />
+                              <Trash2 className="w-3.5 h-3.5" />
                             </button>
                           </div>
                         </div>

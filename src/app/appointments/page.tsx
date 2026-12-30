@@ -280,6 +280,8 @@ export default function AppointmentsPage() {
       const savedMode = localStorage.getItem('fisio_appointments_view_mode') as 'month' | 'week' | 'day' | null;
       if (savedMode && ['month', 'week', 'day'].includes(savedMode)) {
         setViewMode(savedMode);
+      } else if (window.innerWidth < 768) {
+        setViewMode('day');
       }
     }
   }, []);
@@ -1203,16 +1205,16 @@ export default function AppointmentsPage() {
         subtitle="Gerencie horários, avaliações e sessões fisioterapêuticas da clínica"
       />
 
-      <main className="flex-1 p-3 sm:p-4 pb-20 space-y-4 overflow-y-auto max-w-full">
+      <main className="flex-1 p-3 sm:p-4 pb-8 lg:pb-20 space-y-3.5 sm:space-y-4 overflow-y-auto max-w-full">
         {/* Header Action & Filter Bar */}
-        <div className="bg-white dark:bg-slate-900 p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3 w-full">
+        <div className="bg-white dark:bg-slate-900 p-3 sm:p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-2.5 sm:gap-3 w-full">
           <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 flex-1 min-w-0">
             {/* View Mode Toggle Switch */}
-            <div className="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center space-x-1 shrink-0 border border-slate-200/80 dark:border-slate-700">
+            <div className="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl grid grid-cols-3 sm:flex items-center gap-1 flex-1 sm:flex-none shrink-0 border border-slate-200/80 dark:border-slate-700">
               {[
-                { id: 'month', label: 'Mês', icon: LayoutGrid },
-                { id: 'week', label: 'Semana', icon: CalendarDays },
-                { id: 'day', label: 'Dia', icon: List },
+                { id: 'month', label: 'Mês', shortLabel: 'Mês', icon: LayoutGrid },
+                { id: 'week', label: 'Semana', shortLabel: 'Sem.', icon: CalendarDays },
+                { id: 'day', label: 'Dia', shortLabel: 'Dia', icon: List },
               ].map((mode) => {
                 const Icon = mode.icon;
                 return (
@@ -1220,13 +1222,14 @@ export default function AppointmentsPage() {
                     key={mode.id}
                     type="button"
                     onClick={() => handleSetViewMode(mode.id as any)}
-                    className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                    className={`flex items-center justify-center space-x-1.5 min-h-[36px] sm:min-h-0 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                       viewMode === mode.id
-                        ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm'
+                        ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-cyan-400 shadow-sm'
                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                     }`}
                   >
-                    <Icon className="w-3.5 h-3.5" />
+                    <Icon className="w-3.5 h-3.5 shrink-0" />
+                    <span className="sm:hidden">{mode.shortLabel}</span>
                     <span className="hidden sm:inline">{mode.label}</span>
                   </button>
                 );
@@ -1235,7 +1238,7 @@ export default function AppointmentsPage() {
 
             {/* Fisioterapeuta Filter */}
             {uniquePhysios.length > 0 && (
-              <div className="shrink-0 w-44 sm:w-48 min-w-[160px]">
+              <div className="w-full sm:w-48 sm:shrink-0">
                 <CustomSelect
                   size="sm"
                   value={selectedPhysioFilter}
@@ -1251,51 +1254,54 @@ export default function AppointmentsPage() {
               </div>
             )}
 
-            <div data-tour="appointments-search" className="relative flex-1 min-w-[140px] max-w-xs">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Buscar paciente ou data..."
-                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl pl-9 pr-8 py-2 text-xs text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none transition-all"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              )}
-            </div>
+            <div className="flex items-center gap-2 w-full sm:w-auto sm:flex-1">
+              <div data-tour="appointments-search" className="relative flex-1 min-w-0 sm:max-w-xs">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Buscar paciente ou data..."
+                  className="w-full h-9 bg-slate-50/80 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-700/80 rounded-lg pl-9 pr-8 py-1.5 text-[13px] text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none transition-all"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Limpar busca"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
 
-            {/* Advanced Filter Button */}
-            <button
-              type="button"
-              onClick={() => setShowFilterModal(true)}
-              className={`relative inline-flex items-center justify-center space-x-2 px-3.5 py-2 rounded-xl font-semibold text-xs transition-all shrink-0 border cursor-pointer ${
-                activeFilterCount > 0
-                  ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 border-blue-300 dark:border-blue-700 shadow-sm'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:bg-slate-200/80 dark:hover:bg-slate-700 hover:text-slate-800 dark:hover:text-slate-200'
-              }`}
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Filtros</span>
-              {activeFilterCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-blue-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-sm animate-pulse">
-                  {activeFilterCount}
-                </span>
-              )}
-            </button>
+              {/* Advanced Filter Button */}
+              <button
+                type="button"
+                onClick={() => setShowFilterModal(true)}
+                className={`relative inline-flex items-center justify-center space-x-1.5 h-9 px-3.5 rounded-lg font-semibold text-xs transition-all shrink-0 border cursor-pointer ${
+                  activeFilterCount > 0
+                    ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-cyan-400 border-blue-300 dark:border-blue-700 shadow-sm'
+                    : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
+                }`}
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+                <span>Filtros</span>
+                {activeFilterCount > 0 && (
+                  <span className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-blue-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-sm">
+                    {activeFilterCount}
+                  </span>
+                )}
+              </button>
+            </div>
           </div>
 
           <button
             type="button"
             data-tour="appointments-new-btn"
             onClick={openNewAppointmentModal}
-            className="w-full xl:w-auto inline-flex items-center justify-center space-x-2 bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow-md shadow-blue-500/20 transition-all shrink-0 cursor-pointer"
+            className="w-full xl:w-auto inline-flex items-center justify-center space-x-2 min-h-[40px] sm:min-h-[38px] bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white px-4 py-2 rounded-lg font-semibold text-[13px] shadow-2xs transition-all shrink-0 cursor-pointer"
           >
             <PlusCircle className="w-4 h-4" />
             <span>Agendar Novo Atendimento</span>

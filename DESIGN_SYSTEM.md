@@ -214,7 +214,25 @@ Todo bloco expansível (FAQ, onboarding, histórico de avaliações, filtros ava
 
 ---
 
-## 11. Checklist Obrigatório (PR / Nova Tela)
+## 11. Ergonomia Mobile & PWA (`mobile-design` + `impeccable`)
+
+1. **Navegação na Zona do Polegar (`MobileBottomNav`):**
+   - Em `< lg`, o `LayoutShell` exibe a barra inferior fixa (`MobileBottomNav`) com `pb-safe` (`env(safe-area-inset-bottom)`) e até **5 abas** adaptadas ao perfil (`user.role`), sendo a última **"Mais"** para abrir a gaveta completa (`Sidebar`).
+   - O `viewport` em `layout.tsx` deve manter `viewportFit: "cover"` (sem bloquear zoom do usuário).
+2. **Cabeçalho Mobile Limpo (`Header`):**
+   - Em `< sm`, manter apenas **Menu**, **Título legível** (sem truncar excessivamente), **Notificações** e **Avatar**. Ações secundárias (Tema, Guia, Novo Paciente) ficam acessíveis no menu do perfil em `< sm` e visíveis na barra em `sm:`/`md:`.
+   - Dropdowns (`NotificationBell` e Perfil) devem usar `fixed inset-x-3 top-[60px] sm:absolute ...` para nunca cortar nas bordas em telas estreitas (320px–390px).
+3. **Alvos de Toque & Inputs Mobile:**
+   - Botões/links móveis devem ter área mínima confortável (`min-h-[40px]` a `44px`), feedback tátil imediato (`active:scale-95` / `active:scale-[0.99]`) e nunca depender exclusivamente de `hover:` (ex.: botões de exclusão devem ser visíveis em touch).
+   - Em `< 640px`, inputs e textareas mantêm `font-size: 16px` via `globals.css` para evitar zoom automático indesejado no iOS Safari.
+4. **Tabelas, KPIs & Agenda no Celular:**
+   - Toda tabela com 4+ colunas (Financeiro, Folha, Evoluções, Pacientes) **deve** ter cards dedicados em `md:hidden` com ações principais de fácil toque.
+   - Grids de KPIs devem usar `grid-cols-2 lg:grid-cols-4` com padding compacto (`p-3.5 sm:p-5`) para leitura rápida sem rolagem excessiva.
+   - Na Agenda, dispositivos `< 768px` iniciam na visão **Dia** acompanhada da faixa rápida semanal (`quickDays`) clicável.
+
+---
+
+## 12. Checklist Obrigatório (PR / Nova Tela)
 
 Antes de considerar qualquer tela ou componente concluído:
 - [ ] Testado em **Light Mode** e **Dark Mode** (nenhum `bg-white` ou `text-slate-600/700` solto sem `dark:`).

@@ -893,29 +893,29 @@ export default function PatientsListPage() {
         subtitle="Consulte, filtre e gerencie a lista de pacientes da clínica"
       />
 
-      <main className="flex-1 p-4 sm:p-6 md:p-8 pb-20 space-y-6 overflow-y-auto max-w-full">
+      <main className="flex-1 p-3.5 sm:p-6 md:p-8 pb-8 lg:pb-20 space-y-4 sm:space-y-6 overflow-y-auto max-w-full">
         {/* Control Bar: Search & New Patient Action */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-3 bg-white dark:bg-slate-900 p-3.5 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
           <div className="relative w-full sm:w-80 md:w-96" data-tour="patients-search">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Buscar por nome ou telefone..."
-              className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl pl-10 pr-4 py-2 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900 transition-all"
+              className="w-full h-9 bg-slate-50/80 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-700/80 rounded-lg pl-10 pr-4 py-1.5 text-[13px] text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900 transition-all"
             />
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="text-xs text-slate-500 font-medium hidden md:inline-block">
-              Total: <strong className="text-slate-800 dark:text-slate-200">{totalRecords}</strong> pacientes
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium hidden md:inline-block">
+              Total: <strong className="text-slate-800 dark:text-slate-200 font-mono">{totalRecords}</strong> pacientes
             </span>
             <Link
               href="/pacientes/new"
               data-tour="patients-new-btn"
               prefetch={false}
-              className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl font-semibold text-sm shadow-sm transition-all shrink-0"
+              className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 min-h-[40px] sm:h-9 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white px-4 rounded-lg font-semibold text-[13px] shadow-2xs transition-all shrink-0"
             >
               <PlusCircle className="w-4 h-4" />
               <span>Cadastrar Paciente</span>
@@ -1030,7 +1030,7 @@ export default function PatientsListPage() {
               </div>
 
               {/* Mobile Cards View */}
-              <div className="md:hidden space-y-3 p-3 bg-slate-50 dark:bg-slate-950/60">
+              <div className="md:hidden divide-y divide-slate-100 dark:divide-slate-800">
                 {patients.map((patient, idx) => {
                   const patientName = patient.name || patient.fullName || 'Paciente sem Nome';
                   const initial = patientName.charAt(0).toUpperCase();
@@ -1038,47 +1038,52 @@ export default function PatientsListPage() {
                   return (
                     <motion.div
                       key={patient.id}
-                      initial={{ opacity: 0, y: 8 }}
+                      initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.15, delay: idx * 0.03 }}
-                      className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm flex flex-col space-y-3"
+                      transition={{ duration: 0.15, delay: Math.min(idx * 0.03, 0.2) }}
+                      className="p-3.5 sm:p-4 flex flex-col space-y-3 bg-white dark:bg-slate-900"
                     >
-                      <div className="flex items-center space-x-3">
+                      <button
+                        type="button"
+                        onClick={() => openDetailsModal(patient.id)}
+                        className="w-full text-left flex items-center space-x-3 cursor-pointer active:opacity-80 transition-opacity"
+                      >
                         <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-bold flex items-center justify-center text-sm shadow-xs shrink-0">
                           {initial}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="font-bold text-slate-800 dark:text-slate-100 text-sm truncate">{patientName}</p>
-                          <div className="flex flex-col space-y-0.5 mt-0.5">
+                          <p className="font-bold text-slate-900 dark:text-slate-100 text-sm truncate">{patientName}</p>
+                          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 mt-0.5">
                             <p className="text-[11px] text-slate-500 dark:text-slate-300 flex items-center space-x-1">
                               <Phone className="w-3 h-3 text-slate-400" />
                               <span className="font-mono">{patient.phone || 'S/ telefone'}</span>
                             </p>
+                            <span className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center space-x-1 truncate max-w-[150px]">
+                              <User className="w-3 h-3 text-blue-500 dark:text-cyan-400 shrink-0" />
+                              <span className="truncate">{patient.user?.fullName || patient.user?.name || 'Clínica'}</span>
+                            </span>
                           </div>
                         </div>
-                      </div>
-                      
-                      <div className="border-t border-slate-100 dark:border-slate-800 pt-3 flex items-center justify-between">
-                        <div className="flex items-center space-x-1.5 text-xs text-slate-600 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 px-2 py-1 rounded">
-                          <User className="w-3 h-3 text-blue-500 dark:text-cyan-400" />
-                          <span className="truncate max-w-[140px]">{patient.user?.fullName || patient.user?.name || 'Clínica'}</span>
-                        </div>
-                        <div className="flex items-center space-x-1">
-                          <button
-                            onClick={() => openDetailsModal(patient.id)}
-                            className="p-1.5 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 hover:bg-blue-50 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
-                            title="Ver Detalhes"
-                          >
-                            <Eye className="w-4 h-4" />
-                          </button>
-                          <button
-                            onClick={() => openDeleteModal(patient)}
-                            className="p-1.5 text-slate-500 dark:text-slate-300 hover:text-red-600 dark:hover:text-rose-400 hover:bg-red-50 dark:hover:bg-rose-950/40 rounded-lg transition-colors cursor-pointer"
-                            title="Excluir"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
-                        </div>
+                      </button>
+
+                      <div className="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                        <button
+                          type="button"
+                          onClick={() => openDetailsModal(patient.id)}
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-cyan-400 border border-blue-200/70 dark:border-blue-800/70 text-xs font-semibold active:scale-[0.98] transition-all cursor-pointer"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>Ver ficha e agenda</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => openDeleteModal(patient)}
+                          aria-label="Excluir paciente"
+                          className="w-9 h-9 inline-flex items-center justify-center rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800/60 active:scale-95 transition-all cursor-pointer shrink-0"
+                          title="Excluir"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
                       </div>
                     </motion.div>
                   );
@@ -1087,21 +1092,23 @@ export default function PatientsListPage() {
             </>
 
             {totalPages > 1 && (
-              <div className="flex items-center justify-center space-x-2 py-4 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex items-center justify-between sm:justify-center gap-2 px-4 py-3.5 border-t border-slate-100 dark:border-slate-800">
                 <button
+                  type="button"
                   onClick={() => setPage(p => Math.max(1, p - 1))}
                   disabled={page === 1}
-                  className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-200 disabled:opacity-40 font-medium text-xs hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                  className="h-9 sm:h-8 px-3.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 disabled:opacity-40 font-medium text-xs hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition-all cursor-pointer"
                 >
                   Anterior
                 </button>
-                <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
-                  Página {page} de {totalPages}
+                <span className="text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 tabular-nums">
+                  {page} / {totalPages}
                 </span>
                 <button
+                  type="button"
                   onClick={() => setPage(p => Math.min(totalPages, p + 1))}
                   disabled={page === totalPages}
-                  className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-200 disabled:opacity-40 font-medium text-xs hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                  className="h-9 sm:h-8 px-3.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 disabled:opacity-40 font-medium text-xs hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition-all cursor-pointer"
                 >
                   Próxima
                 </button>
