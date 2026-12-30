@@ -287,9 +287,9 @@ export function PhotoAttachmentManager({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="aspect-square rounded-2xl border-2 border-dashed border-slate-200 hover:border-blue-400 bg-slate-50/50 hover:bg-blue-50/40 flex flex-col items-center justify-center space-y-1.5 text-slate-500 hover:text-blue-600 transition-all cursor-pointer group"
+              className="aspect-square rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500 bg-slate-50/50 dark:bg-slate-900/50 hover:bg-blue-50/40 dark:hover:bg-blue-950/30 flex flex-col items-center justify-center space-y-1.5 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-cyan-400 transition-all cursor-pointer group"
             >
-              <div className="w-9 h-9 rounded-xl bg-white group-hover:bg-blue-100 flex items-center justify-center shadow-2xs">
+              <div className="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 group-hover:bg-blue-100 dark:group-hover:bg-blue-900/50 flex items-center justify-center shadow-2xs transition-colors">
                 <Plus className="w-4 h-4" />
               </div>
               <span className="text-xs font-semibold">Adicionar mais</span>

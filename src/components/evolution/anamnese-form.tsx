@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { api } from '@/lib/api';
 
 import React, { useState, useRef, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { 
   Save, 
   Loader2, 
@@ -139,7 +140,12 @@ export function AnamneseForm({ patientId, appointmentId }: { patientId: string, 
   };
 
   return (
-    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.22, ease: 'easeOut' }}
+      className="space-y-8"
+    >
       <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
         <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">Anamnese</h2>
       </div>
@@ -180,6 +186,6 @@ export function AnamneseForm({ patientId, appointmentId }: { patientId: string, 
           </button>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

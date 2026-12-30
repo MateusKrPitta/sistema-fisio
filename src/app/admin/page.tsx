@@ -1193,7 +1193,7 @@ export default function AdminCompaniesPage() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-4xl w-full overflow-hidden my-6 flex flex-col max-h-[90vh]"
+              className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-4xl w-full overflow-clip my-6 flex flex-col max-h-[90vh]"
             >
               {/* Modal Header */}
               <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 flex items-center justify-between shrink-0">
@@ -1736,8 +1736,12 @@ export default function AdminCompaniesPage() {
                       </button>
                       <button
                         type="submit"
-                        disabled={saving}
-                        className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm shadow-blue-600/30 flex items-center space-x-2 transition-all cursor-pointer"
+                        disabled={
+                          saving ||
+                          !companyName.trim() ||
+                          (!editingCompany && (!adminEmail.trim().includes('@') || !adminPassword.trim()))
+                        }
+                        className="bg-blue-600 hover:bg-blue-700 disabled:opacity-45 disabled:cursor-not-allowed text-white px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm shadow-blue-600/30 flex items-center space-x-2 transition-all cursor-pointer"
                       >
                         {saving && <Loader2 className="w-4 h-4 animate-spin" />}
                         <span>{saving ? 'Salvando...' : editingCompany ? 'Salvar' : 'Cadastrar Empresa e Acessos'}</span>
@@ -2190,7 +2194,7 @@ export default function AdminCompaniesPage() {
                       ) : (
                         <div className="border border-slate-200 dark:border-slate-800 rounded-2xl overflow-visible">
                           <table className="w-full text-left text-xs">
-                            <thead className="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 font-bold uppercase text-slate-500">
+                            <thead className="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 font-bold uppercase text-slate-500 dark:text-slate-300">
                               <tr>
                                 <th className="p-3">Título</th>
                                 <th className="p-3">Valor</th>
@@ -2325,8 +2329,12 @@ export default function AdminCompaniesPage() {
                       </button>
                       <button
                         type="submit"
-                        disabled={saving}
-                        className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm shadow-blue-600/30 flex items-center space-x-2 transition-all cursor-pointer"
+                        disabled={
+                          saving ||
+                          !companyName.trim() ||
+                          (!editingCompany && (!adminEmail.trim().includes('@') || !adminPassword.trim()))
+                        }
+                        className="bg-blue-600 hover:bg-blue-700 disabled:opacity-45 disabled:cursor-not-allowed text-white px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm shadow-blue-600/30 flex items-center space-x-2 transition-all cursor-pointer"
                       >
                         {saving && <Loader2 className="w-4 h-4 animate-spin" />}
                         <span>{saving ? 'Salvando...' : 'Salvar'}</span>
@@ -2348,7 +2356,7 @@ export default function AdminCompaniesPage() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-3xl sm:max-w-4xl w-full overflow-hidden my-4"
+              className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-3xl sm:max-w-4xl w-full overflow-clip my-4"
             >
               {/* Header */}
               <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 flex items-center justify-between">
@@ -2617,8 +2625,13 @@ export default function AdminCompaniesPage() {
                   </button>
                   <button
                     type="submit"
-                    disabled={savingMember}
-                    className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm shadow-blue-600/30 flex items-center space-x-2 transition-all cursor-pointer"
+                    disabled={
+                      savingMember ||
+                      !mFullName.trim() ||
+                      !mEmail.trim().includes('@') ||
+                      (!editingMember && !mPassword.trim())
+                    }
+                    className="bg-blue-600 hover:bg-blue-700 disabled:opacity-45 disabled:cursor-not-allowed text-white px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm shadow-blue-600/30 flex items-center space-x-2 transition-all cursor-pointer"
                   >
                     {savingMember && <Loader2 className="w-4 h-4 animate-spin" />}
                     <span>{savingMember ? 'Salvando...' : editingMember ? 'Salvar' : 'Adicionar Profissional'}</span>

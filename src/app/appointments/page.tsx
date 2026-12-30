@@ -42,7 +42,6 @@ import {
   Image as ImageIcon,
   UploadCloud,
   Save,
-  ArrowLeft,
   ZoomIn,
   Plus,
   SlidersHorizontal,
@@ -53,7 +52,9 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useToast } from '@/components/toast-context';
+import { useAuth } from '@/context/auth-context';
 import { CalendarViews, CalendarEvent } from '@/components/calendar/CalendarViews';
+import { BackButton } from '@/components/back-button';
 
 const QUICK_CLINICAL_CHIPS = [
   'Paciente relata redução no quadro de dor.',
@@ -250,6 +251,7 @@ const getStatusBadgeStyle = (status?: string) => {
 const isRealClinicalEvolution = (notes?: string | null, has_evolution?: boolean) => {
   if (has_evolution !== undefined && has_evolution !== null) {
     if (!has_evolution) return false;
+    if (notes === undefined) return true;
   }
   if (!notes || typeof notes !== 'string' || notes.trim() === '') return false;
   const clean = notes.trim();
@@ -261,6 +263,8 @@ const isRealClinicalEvolution = (notes?: string | null, has_evolution?: boolean)
 
 export default function AppointmentsPage() {
   const { toast } = useToast();
+  const { user } = useAuth();
+  const canManageFinancial = user?.role === 'superadmin' || user?.role === 'clinic_admin';
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [patientsList, setPatientsList] = useState<PatientOption[]>([]);
   const [loading, setLoading] = useState(true);
@@ -298,6 +302,8 @@ export default function AppointmentsPage() {
   const [editStatus, setEditStatus] = useState('');
   const [editError, setEditError] = useState('');
   const [isStatusDropdownOpen, setIsStatusDropdownOpen] = useState(false);
+  const [showEstornarModal, setShowEstornarModal] = useState(false);
+  const [estornandoBaixa, setEstornandoBaixa] = useState(false);
   // Form templates state for linking Avaliação
   const [templatesList, setTemplatesList] = useState<any[]>([]);
   const [selectedTemplateId, setSelectedTemplateId] = useState<number | string>('');
@@ -818,7 +824,13 @@ export default function AppointmentsPage() {
     else if (newStatus === 'Não atendido (Sem cobrança)') statusApiValue = 'cancelado';
 
     try {
-      await api.put(`/appointments/${selectedApp.id}`, { status: statusApiValue });
+      const res: any = await api.put(`/appointments/${selectedApp.id}`, { status: statusApiValue });
+      const returnedRecord = res?.financialRecord || res?.data?.financialRecord;
+      if (returnedRecord) {
+        const syncedApp: Appointment = { ...updated, financialRecord: returnedRecord };
+        setSelectedApp(syncedApp);
+        setAppointments((prev) => prev.map((a) => (a.id === selectedApp.id ? syncedApp : a)));
+      }
       toast({
         title: 'Status e Financeiro Atualizados!',
         description: `Atendimento de ${selectedApp.patientName} alterado para "${newStatus}".`,
@@ -837,8 +849,18 @@ export default function AppointmentsPage() {
 
   const handleGiveBaixa = async (app: Appointment) => {
     try {
-      await api.post(`/appointments/${app.id}/baixa`, { paymentMethod: 'pix' });
-      await handleUpdateStatus('Atendido');
+      const res: any = await api.post(`/appointments/${app.id}/baixa`, { paymentMethod: 'pix' });
+      const financialRecord = res?.financialRecord || res?.appointment?.financialRecord || {
+        ...(app.financialRecord || {}),
+        status: 'baixado',
+      };
+      const updatedApp: Appointment = {
+        ...app,
+        status: 'Atendido',
+        financialRecord,
+      };
+      setSelectedApp(updatedApp);
+      setAppointments((prev) => prev.map((a) => (a.id === app.id ? updatedApp : a)));
       toast({
         title: 'Baixa Financeira Efetuada!',
         description: `Atendimento de ${app.patientName} foi baixado e concluído no Financeiro.`,
@@ -850,6 +872,36 @@ export default function AppointmentsPage() {
         description: err?.response?.data?.error || err?.message || 'Não foi possível concluir a baixa financeira.',
         type: 'error',
       });
+    }
+  };
+
+  const handleEstornarBaixa = async () => {
+    const financialRecordId = (selectedApp as any)?.financialRecord?.id;
+    if (!selectedApp || !financialRecordId) return;
+    setEstornandoBaixa(true);
+    try {
+      const res: any = await api.put(`/financial-records/${financialRecordId}`, { status: 'pendente' });
+      const updatedRecord = res?.id ? res : { ...(selectedApp as any).financialRecord, status: 'pendente', paidAt: null };
+      const updatedApp: Appointment = {
+        ...selectedApp,
+        financialRecord: updatedRecord,
+      };
+      setSelectedApp(updatedApp);
+      setAppointments((prev) => prev.map((a) => (a.id === selectedApp.id ? updatedApp : a)));
+      setShowEstornarModal(false);
+      toast({
+        title: 'Baixa Estornada!',
+        description: `O lançamento financeiro de ${selectedApp.patientName} voltou para Pendente.`,
+        type: 'success',
+      });
+    } catch (err: any) {
+      toast({
+        title: 'Erro ao Estornar Baixa',
+        description: err?.response?.data?.error || err?.message || 'Não foi possível estornar a baixa financeira.',
+        type: 'error',
+      });
+    } finally {
+      setEstornandoBaixa(false);
     }
   };
 
@@ -1312,101 +1364,127 @@ export default function AppointmentsPage() {
           </div>
         )}
 
-        {/* Modal Agendamento */}
+        {/* Drawer Lateral: Agendar Atendimento */}
         <AnimatePresence>
           {showModal && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
+            <div className="fixed inset-0 z-50 flex justify-end">
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
-                className="fixed inset-0 bg-slate-950/70 backdrop-blur-xs"
+                className="fixed inset-0 bg-slate-950/40 backdrop-blur-[1px]"
                 onClick={() => setShowModal(false)}
               />
 
               <motion.div
-                initial={{ opacity: 0, scale: 0.95, y: 15 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95, y: 10 }}
-                transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-                className="relative z-10 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-6 w-full max-w-md space-y-4 max-h-[90vh] overflow-y-auto"
+                initial={{ x: '100%' }}
+                animate={{ x: 0 }}
+                exit={{ x: '100%' }}
+                transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+                className="relative z-10 h-full w-full max-w-md bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col"
               >
-                <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base sm:text-lg border-b border-slate-100 dark:border-slate-800 pb-3">
-                  Agendar Atendimento
-                </h3>
-
-                <form onSubmit={handleAddAppointment} className="space-y-4">
-                  {modalError && (
-                    <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-3 text-xs text-red-600 dark:text-red-400 font-medium flex items-start space-x-2">
-                      <AlertCircle className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
-                      <span>{modalError}</span>
+                {/* Drawer Header */}
+                <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-500/15 border border-blue-200/70 dark:border-blue-500/20 text-blue-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
+                      <CalendarDays className="w-4 h-4" />
                     </div>
-                  )}
-
-                  {/* Custom Pretty Patient Select */}
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                      Nome do Paciente *
-                    </label>
-                    <PatientSelect
-                      patients={patientsList}
-                      selected={patientName}
-                      onSelect={(name) => setPatientName(name)}
-                    />
+                    <div className="min-w-0">
+                      <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base leading-tight truncate">
+                        Agendar Atendimento
+                      </h3>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                        Consulte os horários disponíveis na agenda ao lado
+                      </p>
+                    </div>
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowModal(false)}
+                    className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
+                    aria-label="Fechar"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {/* Drawer Form */}
+                <form onSubmit={handleAddAppointment} className="flex-1 flex flex-col min-h-0">
+                  <div className="flex-1 overflow-y-auto p-5 space-y-4">
+                    {modalError && (
+                      <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-3 text-xs text-red-600 dark:text-red-400 font-medium flex items-start space-x-2">
+                        <AlertCircle className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
+                        <span>{modalError}</span>
+                      </div>
+                    )}
+
+                    {/* Custom Pretty Patient Select */}
                     <div>
-                      <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1">
-                        Data *
+                      <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
+                        Paciente <span className="text-rose-500">*</span>
                       </label>
-                      <input
-                        type="date"
-                        required
-                        value={date}
-                        onChange={(e) => {
-                          const newD = e.target.value;
-                          setDate(newD);
-                          checkConflict(newD, time);
-                        }}
-                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-sm text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none"
+                      <PatientSelect
+                        patients={patientsList}
+                        selected={patientName}
+                        onSelect={(name) => setPatientName(name)}
                       />
                     </div>
 
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1">
-                        Horário *
-                      </label>
-                      <input
-                        type="time"
-                        required
-                        value={time}
-                        onChange={(e) => {
-                          const newT = e.target.value;
-                          setTime(newT);
-                          checkConflict(date, newT);
-                        }}
-                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-sm text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none"
-                      />
+                    <div className="grid grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
+                          Data <span className="text-rose-500">*</span>
+                        </label>
+                        <input
+                          type="date"
+                          required
+                          value={date}
+                          onChange={(e) => {
+                            const newD = e.target.value;
+                            setDate(newD);
+                            checkConflict(newD, time);
+                          }}
+                          className="w-full h-9 bg-slate-50/80 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-700/80 rounded-lg px-3 py-1.5 text-[13px] text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition-all"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
+                          Horário <span className="text-rose-500">*</span>
+                        </label>
+                        <input
+                          type="time"
+                          required
+                          value={time}
+                          onChange={(e) => {
+                            const newT = e.target.value;
+                            setTime(newT);
+                            checkConflict(date, newT);
+                          }}
+                          className="w-full h-9 bg-slate-50/80 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-700/80 rounded-lg px-3 py-1.5 text-[13px] text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition-all"
+                        />
+                      </div>
                     </div>
                   </div>
 
-                  <div className="pt-3 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 sm:space-x-3">
+                  {/* Drawer Footer */}
+                  <div className="px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 flex items-center justify-end gap-2 shrink-0">
                     <button
                       type="button"
                       onClick={() => setShowModal(false)}
-                      className="px-4 py-2 text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 text-center"
+                      className="h-9 px-4 rounded-lg border border-slate-200 dark:border-slate-700 text-[13px] font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                     >
                       Cancelar
                     </button>
                     <button
                       type="submit"
-                      disabled={!patientName || !!modalError}
-                      className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm text-center transition-all flex items-center justify-center space-x-2"
+                      disabled={!patientName.trim() || !date || !time || !!modalError}
+                      title={!patientName.trim() || !date || !time ? 'Preencha paciente, data e horário' : undefined}
+                      className="h-9 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-45 disabled:cursor-not-allowed text-white text-[13px] font-medium shadow-2xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <CheckCircle2 className="w-4 h-4" />
-                      <span>Confirmar Agendamento</span>
+                      <span>Confirmar</span>
                     </button>
                   </div>
                 </form>
@@ -1415,38 +1493,41 @@ export default function AppointmentsPage() {
           )}
         </AnimatePresence>
 
-        {/* Modal Detalhes / Edição / Status / Evolução do Atendimento */}
+        {/* Drawer Lateral: Detalhes / Edição / Status / Evolução do Atendimento */}
         <AnimatePresence>
           {selectedApp && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+            <div className="fixed inset-0 z-50 flex justify-end">
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
-                className="fixed inset-0 bg-slate-950/70 backdrop-blur-xs"
-                onClick={() => setSelectedApp(null)}
+                className="fixed inset-0 bg-slate-950/40 backdrop-blur-[1px]"
+                onClick={() => {
+                  setSelectedApp(null);
+                  setInlineEvolutionOpen(false);
+                  setIsEditing(false);
+                }}
               />
 
               <motion.div
-                layout
-                initial={{ opacity: 0, scale: 0.95, y: 15 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95, y: 10 }}
-                transition={{ type: 'spring', damping: 26, stiffness: 280 }}
-                className={`relative z-10 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-6 w-full max-h-[92vh] overflow-y-auto transition-all duration-300 ${
-                  inlineEvolutionOpen ? 'max-w-4xl sm:max-w-5xl' : 'max-w-lg'
+                initial={{ x: '100%' }}
+                animate={{ x: 0 }}
+                exit={{ x: '100%' }}
+                transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+                className={`relative z-10 h-full w-full bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-clip transition-[max-width] duration-300 ease-out ${
+                  inlineEvolutionOpen ? 'max-w-4xl' : 'max-w-md'
                 }`}
               >
-                {/* Modal Top Bar */}
-                <div className="flex items-start justify-between border-b border-slate-100 dark:border-slate-800 pb-4 mb-4">
+                {/* Drawer Sticky Top Bar */}
+                <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-start justify-between gap-3 shrink-0">
                   <div className="flex items-center space-x-3 min-w-0">
-                    <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-slate-900 to-slate-700 text-white font-black text-base flex items-center justify-center shrink-0 shadow-sm">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-xs">
                       {(selectedApp.patientName || 'P').charAt(0).toUpperCase()}
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <h3 className="font-bold text-slate-900 dark:text-slate-100 text-base sm:text-lg truncate">
+                        <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base truncate">
                           {selectedApp.patientName}
                         </h3>
                         {selectedApp.hasEvolution && (
@@ -1455,24 +1536,22 @@ export default function AppointmentsPage() {
                           </span>
                         )}
                       </div>
-                      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-0.5">
-                        <p className="text-xs text-slate-500 dark:text-slate-400 font-medium truncate">{selectedApp.type}</p>
-                        <span className="hidden sm:inline text-slate-300 dark:text-slate-600">•</span>
-                        <div className="flex items-center space-x-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">
-                          <CalendarDays className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
+                      <div className="flex flex-wrap items-center gap-1.5 mt-1">
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium truncate">
+                          {selectedApp.type}
+                        </span>
+                        <div className="inline-flex items-center space-x-1 text-[11px] font-semibold text-slate-600 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">
+                          <CalendarDays className="w-3 h-3 text-slate-400" />
                           <span>{getWeekdayLabel(selectedApp.date || '').shortDate}</span>
-                          <span className="text-slate-300 dark:text-slate-600 mx-0.5">-</span>
-                          <Clock className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
+                          <span className="text-slate-300 dark:text-slate-600">·</span>
+                          <Clock className="w-3 h-3 text-slate-400" />
                           <span>{normalizeTime(selectedApp.time)}</span>
                         </div>
                         {selectedApp.physioName && (
-                          <>
-                            <span className="hidden sm:inline text-slate-300 dark:text-slate-600">•</span>
-                            <div className="flex items-center space-x-1 text-[11px] font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700">
-                              <User className="w-3 h-3 text-slate-500 dark:text-slate-400" />
-                              <span className="truncate max-w-[150px] sm:max-w-none">{selectedApp.physioName}</span>
-                            </div>
-                          </>
+                          <div className="inline-flex items-center space-x-1 text-[11px] font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md border border-slate-200/80 dark:border-slate-700">
+                            <User className="w-3 h-3 text-blue-500 dark:text-cyan-400" />
+                            <span className="truncate max-w-[140px]">{selectedApp.physioName}</span>
+                          </div>
                         )}
                       </div>
                     </div>
@@ -1480,27 +1559,33 @@ export default function AppointmentsPage() {
 
                   <button
                     type="button"
-                    onClick={() => setSelectedApp(null)}
-                    className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0"
+                    onClick={() => {
+                      setSelectedApp(null);
+                      setInlineEvolutionOpen(false);
+                      setIsEditing(false);
+                    }}
+                    className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0 cursor-pointer"
+                    aria-label="Fechar"
                   >
-                    <X className="w-5 h-5" />
+                    <X className="w-4 h-4" />
                   </button>
                 </div>
 
-                {/* Main Content: Single Column OR Side-by-Side with Inline Evolution */}
+                {/* Drawer Scrollable Content */}
+                <div className="flex-1 overflow-y-auto p-5">
                 {!inlineEvolutionOpen ? (
                   /* Standard Details Mode */
                   <div className="space-y-4">
                     {/* Quick Status Selection Bar */}
-                    <div className="space-y-2">
-                      <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                        Alterar Status do Atendimento
+                    <div className="space-y-1.5">
+                      <label className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+                        Status do atendimento
                       </label>
                       <div className="relative">
                         <button 
                           type="button"
                           onClick={() => setIsStatusDropdownOpen(!isStatusDropdownOpen)}
-                          className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500 rounded-xl px-3 py-2.5 text-sm text-slate-800 dark:text-slate-100 flex items-center justify-between transition-all cursor-pointer"
+                          className="w-full h-9 bg-slate-50/80 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-700/80 hover:border-slate-300 dark:hover:border-slate-600 rounded-lg px-3 py-1.5 text-[13px] text-slate-800 dark:text-slate-100 flex items-center justify-between transition-all cursor-pointer"
                         >
                           <div className="flex items-center space-x-2">
                             <div className={`w-2.5 h-2.5 rounded-full ${[
@@ -1600,33 +1685,55 @@ export default function AppointmentsPage() {
                     </div>
 
                     {/* Financial Baixa Action Banner */}
-                    <div className="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-xl p-3.5 flex items-center justify-between gap-3">
-                      <div className="flex items-center space-x-2.5 min-w-0">
-                        <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold shrink-0 shadow-2xs">
-                          <CheckCircle2 className="w-5 h-5" />
+                    <div className="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-xl p-3.5 flex flex-col gap-3">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex items-center space-x-2.5 min-w-0">
+                          <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold shrink-0 shadow-2xs">
+                            <CheckCircle2 className="w-5 h-5" />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-xs font-bold text-emerald-950 dark:text-emerald-100">Baixa no Financeiro</p>
+                            <p className="text-[11px] text-emerald-700 dark:text-emerald-300 font-medium">
+                              {(selectedApp as any)?.financialRecord?.status === 'baixado'
+                                ? 'Pagamento confirmado no caixa da clínica.'
+                                : 'Atendimentos confirmados dão baixa automática.'}
+                            </p>
+                          </div>
                         </div>
-                        <div className="min-w-0">
-                          <p className="text-xs font-bold text-emerald-950 dark:text-emerald-100">Baixa no Financeiro</p>
-                          <p className="text-[11px] text-emerald-700 dark:text-emerald-300 font-medium">
-                            Atendimentos confirmados dão baixa automática.
-                          </p>
-                        </div>
+
+                        {(selectedApp as any)?.financialRecord?.status === 'baixado' ? (
+                          <div className="bg-emerald-100/70 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 flex items-center space-x-1.5">
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            <span>Baixa confirmada</span>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => handleGiveBaixa(selectedApp)}
+                            className="h-9 bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 rounded-lg text-xs font-semibold shrink-0 shadow-2xs transition-colors cursor-pointer"
+                          >
+                            Confirmar baixa
+                          </button>
+                        )}
                       </div>
 
-                      {(selectedApp as any)?.financialRecord?.status === 'baixado' ? (
-                        <div className="bg-emerald-100/50 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 flex items-center space-x-1.5">
-                          <CheckCircle2 className="w-4 h-4" />
-                          <span>Baixa Confirmada</span>
-                        </div>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => handleGiveBaixa(selectedApp)}
-                          className="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 shadow-sm transition-all cursor-pointer"
-                        >
-                          Confirmar Baixa
-                        </button>
-                      )}
+                      {(selectedApp as any)?.financialRecord?.status === 'baixado' &&
+                        canManageFinancial &&
+                        Boolean((selectedApp as any)?.financialRecord?.id) && (
+                          <div className="pt-2.5 border-t border-emerald-200/70 dark:border-emerald-800/70 flex items-center justify-between gap-2">
+                            <span className="text-[11px] text-emerald-800/90 dark:text-emerald-300/90">
+                              Baixou por engano? Reabra para pendente.
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => setShowEstornarModal(true)}
+                              className="h-8 px-3 rounded-lg bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-900/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/80 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer"
+                            >
+                              <RotateCcw className="w-3.5 h-3.5" />
+                              <span>Estornar</span>
+                            </button>
+                          </div>
+                        )}
                     </div>
 
                     {/* Patient Contact & WhatsApp Action Card */}
@@ -1671,37 +1778,37 @@ export default function AppointmentsPage() {
                       const isAtendido = (selectedApp.status || '').toLowerCase().includes('atendido') || (selectedApp.status || '').toLowerCase().includes('finalizado');
 
                       return (
-                        <div className={`${hasEvolution ? 'bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800' : isAtendido ? 'bg-amber-50/90 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800' : 'bg-blue-50/90 dark:bg-blue-950/40 border-blue-300 dark:border-blue-800'} border rounded-2xl p-4 flex items-center justify-between gap-3 shadow-2xs`}>
-                          <div className="flex items-center space-x-3 min-w-0">
-                            <div className={`w-10 h-10 rounded-xl text-white flex items-center justify-center font-bold shrink-0 shadow-2xs ${hasEvolution ? 'bg-emerald-600' : isAtendido ? 'bg-amber-600' : 'bg-blue-600'}`}>
-                              {hasEvolution ? <CheckCircle2 className="w-5 h-5" /> : <FileText className="w-5 h-5" />}
+                        <div className={`${hasEvolution ? 'bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800' : isAtendido ? 'bg-amber-50/90 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800' : 'bg-blue-50/90 dark:bg-blue-950/40 border-blue-200 dark:border-blue-800'} border rounded-xl p-4 flex flex-col gap-3 shadow-2xs`}>
+                          <div className="flex items-center gap-3 min-w-0">
+                            <div className={`w-9 h-9 rounded-lg text-white flex items-center justify-center font-bold shrink-0 shadow-2xs ${hasEvolution ? 'bg-emerald-600' : isAtendido ? 'bg-amber-600' : 'bg-blue-600'}`}>
+                              {hasEvolution ? <CheckCircle2 className="w-4 h-4" /> : <FileText className="w-4 h-4" />}
                             </div>
-                            <div className="min-w-0">
-                              <p className={`text-xs sm:text-sm font-bold ${hasEvolution ? 'text-emerald-950 dark:text-emerald-100' : isAtendido ? 'text-amber-950 dark:text-amber-100' : 'text-blue-950 dark:text-blue-100'}`}>
-                                {hasEvolution ? 'Evolução Registrada' : isAtendido ? 'Evolução Pendente' : 'Evolução do Paciente'}
+                            <div className="min-w-0 flex-1">
+                              <p className={`text-[13px] font-semibold leading-snug ${hasEvolution ? 'text-emerald-950 dark:text-emerald-100' : isAtendido ? 'text-amber-950 dark:text-amber-100' : 'text-blue-950 dark:text-blue-100'}`}>
+                                {hasEvolution ? 'Evolução registrada' : isAtendido ? 'Evolução pendente' : 'Evolução do paciente'}
                               </p>
-                              <p className={`text-[11px] font-medium truncate ${hasEvolution ? 'text-emerald-700 dark:text-emerald-300' : isAtendido ? 'text-amber-700 dark:text-amber-300' : 'text-blue-700 dark:text-blue-300'}`}>
+                              <p className={`text-xs leading-snug mt-0.5 ${hasEvolution ? 'text-emerald-700 dark:text-emerald-300' : isAtendido ? 'text-amber-700 dark:text-amber-300' : 'text-blue-700 dark:text-blue-300'}`}>
                                 {hasEvolution ? 'Anotações clínicas e anexos salvos' : isAtendido ? 'Atendimento realizado: registre a evolução clínica' : 'Registre a evolução clínica da sessão'}
                               </p>
                             </div>
                           </div>
 
-                          <div className="flex items-center space-x-2 shrink-0">
+                          <div className="flex items-center gap-2 pt-2.5 border-t border-black/5 dark:border-white/10">
                             {hasEvolution && (
                               <button
                                 type="button"
                                 onClick={handleCopyEvolutionNotes}
-                                className="bg-white dark:bg-slate-900 hover:bg-emerald-100 dark:hover:bg-slate-800 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700 px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center space-x-1.5 shadow-2xs hover:scale-[1.02] active:scale-95"
+                                className="h-9 bg-white dark:bg-slate-900 hover:bg-emerald-100 dark:hover:bg-slate-800 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 shadow-2xs shrink-0"
                                 title="Copiar anotações da evolução"
                               >
                                 {copiedEvolutionNotes ? (
                                   <>
-                                    <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                                    <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                                     <span>Copiado</span>
                                   </>
                                 ) : (
                                   <>
-                                    <Copy className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+                                    <Copy className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
                                     <span>Copiar</span>
                                   </>
                                 )}
@@ -1710,10 +1817,10 @@ export default function AppointmentsPage() {
                             <button
                               type="button"
                               onClick={handleOpenInlineEvolution}
-                              className={`${hasEvolution ? 'bg-emerald-600 hover:bg-emerald-700' : isAtendido ? 'bg-amber-600 hover:bg-amber-700' : 'bg-blue-600 hover:bg-blue-700'} text-white px-4 py-2.5 rounded-xl text-xs font-bold shrink-0 shadow-sm transition-all cursor-pointer flex items-center space-x-1.5 hover:scale-[1.02] active:scale-95`}
+                              className={`flex-1 h-9 ${hasEvolution ? 'bg-emerald-600 hover:bg-emerald-700' : isAtendido ? 'bg-amber-600 hover:bg-amber-700' : 'bg-blue-600 hover:bg-blue-700'} text-white px-3.5 rounded-lg text-xs font-semibold shadow-2xs transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5`}
                             >
-                              {hasEvolution ? <Search className="w-4 h-4" /> : <PlusCircle className="w-4 h-4" />}
-                              <span>{hasEvolution ? 'Ver / Editar Evolução' : isAtendido ? 'Inserir Evolução' : 'Atender e Evoluir'}</span>
+                              {hasEvolution ? <Search className="w-3.5 h-3.5" /> : <PlusCircle className="w-3.5 h-3.5" />}
+                              <span>{hasEvolution ? 'Ver / editar evolução' : isAtendido ? 'Inserir evolução' : 'Atender e evoluir'}</span>
                             </button>
                           </div>
                         </div>
@@ -1762,7 +1869,8 @@ export default function AppointmentsPage() {
                           </button>
                           <button
                             type="submit"
-                            className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-1.5 rounded-lg shadow-xs cursor-pointer"
+                            disabled={!editDate || !editTime}
+                            className="bg-blue-600 hover:bg-blue-700 disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs font-semibold px-4 py-1.5 rounded-lg shadow-xs cursor-pointer transition-all"
                           >
                             Salvar
                           </button>
@@ -1770,26 +1878,6 @@ export default function AppointmentsPage() {
                       </form>
                     )}
 
-                    {/* Footer Action Buttons */}
-                    <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-                      <button
-                        type="button"
-                        onClick={() => setIsEditing(!isEditing)}
-                        className="inline-flex items-center space-x-1.5 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer"
-                      >
-                        <Edit3 className="w-3.5 h-3.5" />
-                        <span>{isEditing ? 'Fechar Edição' : 'Editar Horário'}</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteAppointment(selectedApp.id)}
-                        className="inline-flex items-center space-x-1.5 text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 bg-red-50 dark:bg-red-950/40 hover:bg-red-100 dark:hover:bg-red-900/40 border border-red-200 dark:border-red-800/60 px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                        <span>Excluir Atendimento</span>
-                      </button>
-                    </div>
                   </div>
                 ) : (
                   /* Expanded Side-by-Side Evolution Form with Framer Motion */
@@ -1841,14 +1929,12 @@ export default function AppointmentsPage() {
                         </a>
                       )}
 
-                      <button
-                        type="button"
+                      <BackButton
                         onClick={handleCloseInlineEvolution}
-                        className="w-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center space-x-2 transition-colors cursor-pointer"
-                      >
-                        <ArrowLeft className="w-3.5 h-3.5" />
-                        <span>Voltar aos Detalhes</span>
-                      </button>
+                        label="Voltar aos detalhes"
+                        fullWidth
+                        className="h-9"
+                      />
                     </div>
 
                     {/* Right Column: Interactive Clinical Evolution Form */}
@@ -2043,8 +2129,9 @@ export default function AppointmentsPage() {
                         <button
                           type="button"
                           onClick={handleSaveInlineEvolution}
-                          disabled={isSavingEvolution}
-                          className="px-5 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition-all flex items-center space-x-2 cursor-pointer hover:scale-[1.02] active:scale-95 disabled:opacity-50"
+                          disabled={isSavingEvolution || (!evolutionNotes.replace(/<[^>]*>/g, '').trim() && evolutionImages.length === 0)}
+                          title={!evolutionNotes.replace(/<[^>]*>/g, '').trim() && evolutionImages.length === 0 ? 'Digite uma anotação clínica ou anexe uma foto para salvar' : undefined}
+                          className="px-5 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition-all flex items-center space-x-2 cursor-pointer hover:scale-[1.02] active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:scale-100"
                         >
                           {isSavingEvolution ? (
                             <>
@@ -2061,6 +2148,30 @@ export default function AppointmentsPage() {
                       </div>
                     </div>
                   </motion.div>
+                )}
+                </div>
+
+                {/* Drawer Sticky Footer (Details Mode) */}
+                {!inlineEvolutionOpen && (
+                  <div className="px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 flex items-center justify-between gap-3 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setIsEditing(!isEditing)}
+                      className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      <Edit3 className="w-3.5 h-3.5" />
+                      <span>{isEditing ? 'Fechar edição' : 'Editar horário'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteAppointment(selectedApp.id)}
+                      className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 bg-red-50 dark:bg-red-950/40 hover:bg-red-100 dark:hover:bg-red-900/40 border border-red-200 dark:border-red-800/60 text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>Excluir atendimento</span>
+                    </button>
+                  </div>
                 )}
               </motion.div>
             </div>
@@ -2237,6 +2348,85 @@ export default function AppointmentsPage() {
                       )}
                     </button>
                   </div>
+                </div>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>
+
+        {/* Modal: Confirmação de Estorno Financeiro */}
+        <AnimatePresence>
+          {showEstornarModal && selectedApp && (
+            <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs overflow-clip">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.96, y: 8 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, y: 8 }}
+                transition={{ duration: 0.18, ease: 'easeOut' }}
+                className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xl max-w-md w-full overflow-clip flex flex-col"
+              >
+                <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800/80 flex items-center justify-center shrink-0">
+                      <RotateCcw className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                        Estornar baixa financeira?
+                      </h3>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                        O pagamento voltará para Pendente
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={estornandoBaixa}
+                    onClick={() => setShowEstornarModal(false)}
+                    className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer disabled:opacity-45"
+                    aria-label="Fechar"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <div className="p-5 space-y-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                  <div className="bg-slate-50/80 dark:bg-slate-950/90 border border-slate-200/80 dark:border-slate-800 rounded-xl p-3.5">
+                    <p className="font-semibold text-slate-900 dark:text-slate-100">
+                      {selectedApp.patientName}
+                    </p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 font-mono">
+                      {selectedApp.date ? selectedApp.date.split('T')[0].split('-').reverse().join('/') : ''} • {selectedApp.time}
+                    </p>
+                  </div>
+                  <p>
+                    O lançamento no financeiro voltará para <strong className="text-amber-700 dark:text-amber-300">Pendente</strong>{' '}
+                    e a data de pagamento será removida. O agendamento e a evolução clínica do paciente continuam preservados.
+                  </p>
+                </div>
+
+                <div className="px-5 py-3.5 bg-slate-50/70 dark:bg-slate-950/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2 shrink-0">
+                  <button
+                    type="button"
+                    disabled={estornandoBaixa}
+                    onClick={() => setShowEstornarModal(false)}
+                    className="h-9 px-4 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-[13px] font-medium transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="button"
+                    disabled={estornandoBaixa}
+                    onClick={handleEstornarBaixa}
+                    className="h-9 px-4 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[13px] font-medium inline-flex items-center gap-1.5 shadow-2xs transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                  >
+                    {estornandoBaixa ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <RotateCcw className="w-3.5 h-3.5" />
+                    )}
+                    <span>Confirmar estorno</span>
+                  </button>
                 </div>
               </motion.div>
             </div>

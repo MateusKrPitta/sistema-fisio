@@ -201,7 +201,7 @@ export default function ReportsPage() {
               <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse min-w-[550px]">
                   <thead>
-                    <tr className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200/80 dark:border-slate-800 text-slate-500 dark:text-slate-400 font-bold uppercase text-[10px] tracking-wider">
+                    <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200/80 dark:border-slate-800 text-slate-500 dark:text-slate-300 font-bold uppercase text-[10px] tracking-wider">
                       <th className="py-3.5 px-6">Paciente</th>
                       <th className="py-3.5 px-4">Fisioterapeuta Responsável</th>
                       <th className="py-3.5 px-6 text-right">Ações</th>

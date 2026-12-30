@@ -132,7 +132,7 @@ export default function BirthdaysPage() {
         subtitle="Notificações automáticas de aniversariantes do dia e envio de felicitações"
       />
 
-      <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 overflow-y-auto max-w-7xl mx-auto w-full">
+      <main className="flex-1 p-4 sm:p-6 md:p-8 pb-20 space-y-6 overflow-y-auto w-full">
         {/* Today's Birthday Banner Notification */}
         {todayList.length > 0 && (
           <motion.div

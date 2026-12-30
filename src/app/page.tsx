@@ -290,7 +290,7 @@ export default function DashboardPage() {
                   <div className="hidden md:block overflow-x-auto w-full">
                     <table className="w-full text-left text-xs sm:text-sm border-collapse">
                       <thead>
-                        <tr className="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 font-bold uppercase text-[10px] sm:text-xs tracking-wider">
+                        <tr className="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-300 font-bold uppercase text-[10px] sm:text-xs tracking-wider">
                           <th className="py-3 px-4">Paciente</th>
                           <th className="py-3 px-4">Data e Horário</th>
                           <th className="py-3 px-4">Status</th>
@@ -331,7 +331,7 @@ export default function DashboardPage() {
                               <td className="py-3.5 px-4 whitespace-nowrap">
                                 <div className="flex items-center space-x-1.5 text-xs text-slate-700 dark:text-slate-200 font-medium">
                                   <span className="font-semibold">{formattedDate}</span>
-                                  {appTime && <span className="text-slate-400 dark:text-slate-500 font-normal">às {appTime}</span>}
+                                  {appTime && <span className="text-slate-500 dark:text-slate-400 font-normal">às {appTime}</span>}
                                   {isTodayApp && (
                                     <span className="ml-1 px-2 py-0.5 text-[10px] font-extrabold bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 rounded-full border border-rose-200 dark:border-rose-900/50">
                                       Hoje

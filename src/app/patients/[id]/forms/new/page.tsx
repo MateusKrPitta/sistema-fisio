@@ -8,7 +8,6 @@ import {
   FileSpreadsheet,
   Calendar,
   CheckCircle2,
-  ArrowLeft,
   Sliders,
   Type,
   Hash,
@@ -29,6 +28,7 @@ import { AnamneseEvaluation } from '@/components/evaluations/anamnese-evaluation
 import { PainMapEvaluation } from '@/components/evaluations/pain-map-evaluation';
 import { PostureEvaluation } from '@/components/evaluations/posture-evaluation';
 import { PhotoAttachmentManager } from '@/components/photo-attachment-manager';
+import { BackButton } from '@/components/back-button';
 
 export default function NewPatientFormRecordPage() {
   const params = useParams();
@@ -126,9 +126,48 @@ export default function NewPatientFormRecordPage() {
     setAnswers((prev) => ({ ...prev, [key]: value }));
   };
 
+  const missingRequiredDynamicField = (() => {
+    if (!selectedTemplate) return null;
+    if (!recordDate) return 'Data da avaliação';
+    for (const mod of selectedTemplate.modules || []) {
+      for (const f of mod.fields || []) {
+        if (!f.isRequired) continue;
+        const labelLower = (f.label || '').toLowerCase();
+        if (labelLower.includes('quantidade de o2')) {
+          const hasO2BoolField = (mod.fields || []).some((other: any) => {
+            const otherLabel = (other.label || '').toLowerCase();
+            return (
+              (otherLabel.includes('o2') || otherLabel.includes('oxigênio') || otherLabel.includes('oxigenio')) &&
+              !otherLabel.includes('quantidade')
+            );
+          });
+          if (hasO2BoolField) continue;
+        }
+        const key = String(f.id || f.label);
+        const val = answers[key];
+        const isEmpty =
+          val === undefined ||
+          val === null ||
+          (typeof val === 'string' && val.trim() === '') ||
+          (Array.isArray(val) && val.length === 0);
+        if (isEmpty) return f.label;
+      }
+    }
+    return null;
+  })();
+
   const handleSubmitDynamic = (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedTemplate) return;
+
+    if (missingRequiredDynamicField) {
+      toast({
+        title: 'Campo obrigatório pendente',
+        description: `Preencha o campo obrigatório: ${missingRequiredDynamicField}.`,
+        type: 'error',
+      });
+      return;
+    }
 
     setSaving(true);
     const payload = {
@@ -291,16 +330,11 @@ export default function NewPatientFormRecordPage() {
         subtitle="Selecione o tipo de avaliação clínica ou escala funcional"
       />
 
-      <main className="flex-1 p-4 sm:p-6 md:p-8 pb-20 space-y-6 overflow-y-auto max-w-full">
+      <main className="flex-1 p-4 sm:p-6 pb-20 overflow-y-auto">
+        <div className="max-w-4xl mx-auto w-full space-y-4">
         {/* Top Back Navigation Bar */}
         <div className="flex items-center justify-between">
-          <button
-            onClick={() => router.back()}
-            className="inline-flex items-center space-x-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-2 rounded-xl text-xs font-semibold shadow-xs transition-colors cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Voltar ao Perfil do Paciente</span>
-          </button>
+          <BackButton onClick={() => router.back()} label="Voltar ao perfil do paciente" />
         </div>
 
         {loading ? (
@@ -308,27 +342,27 @@ export default function NewPatientFormRecordPage() {
             <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
           </div>
         ) : (
-          <div className="space-y-6 max-w-4xl mx-auto">
+          <div className="space-y-4">
             {/* Evaluation Type Selector & Date Header Card */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                    1. Categoria Clínica
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-4 sm:p-5 space-y-3">
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                <div className="sm:col-span-3">
+                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
+                    Categoria clínica
                   </label>
                   <CustomSelect
                     value={selectedCategory}
                     onChange={(val) => setSelectedCategory(String(val))}
                     options={allCategories.map((c) => ({
                       value: c,
-                      label: c === 'Todas' ? 'Todas as Categorias' : c,
+                      label: c === 'Todas' ? 'Todas as categorias' : c,
                     }))}
                   />
                 </div>
 
-                <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                    2. Escala / Teste Avaliativo *
+                <div className="sm:col-span-6">
+                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
+                    Escala / teste avaliativo <span className="text-red-500">*</span>
                   </label>
                   <CustomSelect
                     value={selectedEvaluationId}
@@ -337,16 +371,16 @@ export default function NewPatientFormRecordPage() {
                   />
                 </div>
 
-                <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                    Data da Avaliação *
+                <div className="sm:col-span-3">
+                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
+                    Data da avaliação <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="date"
                     required
                     value={recordDate}
                     onChange={(e) => setRecordDate(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none font-medium"
+                    className="w-full h-9 bg-slate-50/80 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-700/80 rounded-lg px-3 py-1.5 text-[13px] text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none font-medium"
                   />
                 </div>
               </div>
@@ -522,10 +556,10 @@ export default function NewPatientFormRecordPage() {
                                     value={currentVal ?? ''}
                                     onChange={(e) => handleAnswerChange(answerKey, e.target.value)}
                                     placeholder={`0 ${f.unit || ''}`}
-                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl pl-3.5 pr-12 py-2 text-sm font-mono font-semibold text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none"
+                                    className="w-full h-9 bg-slate-50/80 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-700/80 rounded-lg pl-3 pr-12 py-1.5 text-[13px] font-mono font-medium text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
                                   />
                                   {f.unit && (
-                                    <span className="absolute right-3 top-2 text-xs text-blue-600 dark:text-blue-400 font-extrabold font-mono pointer-events-none bg-blue-50 dark:bg-blue-950/60 px-1.5 py-0.5 rounded border border-blue-100 dark:border-blue-800">
+                                    <span className="absolute right-2.5 top-1.5 text-[11px] text-blue-600 dark:text-blue-400 font-bold font-mono pointer-events-none bg-blue-50 dark:bg-blue-950/60 px-1.5 py-0.5 rounded border border-blue-100 dark:border-blue-800">
                                       {f.unit}
                                     </span>
                                   )}
@@ -539,7 +573,7 @@ export default function NewPatientFormRecordPage() {
                                   value={currentVal ?? ''}
                                   onChange={(e) => handleAnswerChange(answerKey, e.target.value)}
                                   placeholder="Digite a resposta..."
-                                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none"
+                                  className="w-full h-9 bg-slate-50/80 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-700/80 rounded-lg px-3 py-1.5 text-[13px] text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
                                 />
                               )}
 
@@ -550,7 +584,7 @@ export default function NewPatientFormRecordPage() {
                                   value={currentVal ?? ''}
                                   onChange={(e) => handleAnswerChange(answerKey, e.target.value)}
                                   placeholder="Descreva detalhadamente..."
-                                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none"
+                                  className="w-full bg-slate-50/80 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-700/80 rounded-lg p-2.5 text-[13px] text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
                                 />
                               )}
 
@@ -560,7 +594,7 @@ export default function NewPatientFormRecordPage() {
                                   type="date"
                                   value={currentVal ?? ''}
                                   onChange={(e) => handleAnswerChange(answerKey, e.target.value)}
-                                  className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100"
+                                  className="h-9 bg-slate-50/80 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-700/80 rounded-lg px-3 py-1.5 text-[13px] text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
                                 />
                               )}
 
@@ -738,8 +772,9 @@ export default function NewPatientFormRecordPage() {
                 <div className="flex flex-col sm:flex-row items-center justify-end gap-3 pt-2">
                   <button
                     type="submit"
-                    disabled={saving}
-                    className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed text-white px-8 py-3 rounded-xl font-bold text-sm shadow-md transition-all cursor-pointer"
+                    disabled={saving || Boolean(missingRequiredDynamicField)}
+                    title={missingRequiredDynamicField ? `Preencha o campo obrigatório: ${missingRequiredDynamicField}` : undefined}
+                    className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-45 disabled:cursor-not-allowed text-white px-8 py-3 rounded-xl font-bold text-sm shadow-md transition-all cursor-pointer"
                   >
                     {saving ? <Loader2 className="w-5 h-5 animate-spin" /> : <CheckCircle2 className="w-5 h-5" />}
                     <span>{saving ? 'Salvando...' : 'Salvar'}</span>
@@ -749,6 +784,7 @@ export default function NewPatientFormRecordPage() {
             )}
           </div>
         )}
+        </div>
       </main>
     </>
   );

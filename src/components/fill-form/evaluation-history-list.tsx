@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   Calendar,
   CheckCircle2,
@@ -1330,22 +1331,30 @@ export function EvaluationHistoryList({
                 )}
 
                 <div className="p-2 text-slate-400">
-                  {isExpanded ? (
-                    isLoadingThisRecord ? (
-                      <Loader2 className="w-5 h-5 text-blue-600 animate-spin" />
-                    ) : (
-                      <ChevronUp className="w-5 h-5 text-blue-600" />
-                    )
+                  {isExpanded && isLoadingThisRecord ? (
+                    <Loader2 className="w-5 h-5 text-blue-600 dark:text-cyan-400 animate-spin" />
                   ) : (
-                    <ChevronDown className="w-5 h-5" />
+                    <ChevronDown
+                      className={`w-5 h-5 transition-transform duration-200 ${
+                        isExpanded ? 'rotate-180 text-blue-600 dark:text-cyan-400' : ''
+                      }`}
+                    />
                   )}
                 </div>
               </div>
             </div>
 
             {/* Accordion Body */}
-            {isExpanded && (
-              <div className="px-4 pb-5 sm:px-6 sm:pb-6 space-y-5 border-t border-slate-100 dark:border-slate-800 pt-5 bg-slate-50/40 dark:bg-slate-950/40">
+            <AnimatePresence initial={false}>
+              {isExpanded && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.22, ease: 'easeOut' }}
+                  className="overflow-hidden"
+                >
+                  <div className="px-4 pb-5 sm:px-6 sm:pb-6 space-y-5 border-t border-slate-100 dark:border-slate-800 pt-5 bg-slate-50/40 dark:bg-slate-950/40">
                   {isLoadingThisRecord && !effectiveRecord.answers ? (
                     <div className="p-10 flex flex-col items-center justify-center space-y-3 text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
                       <Loader2 className="w-8 h-8 text-blue-600 animate-spin" />
@@ -1990,8 +1999,10 @@ export function EvaluationHistoryList({
                   )}
                     </>
                   )}
-              </div>
-            )}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         );
       })}

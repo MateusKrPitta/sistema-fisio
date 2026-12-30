@@ -12,10 +12,10 @@ import {
   Loader2,
   AlertCircle,
   Plus,
-  ArrowLeft,
   Trash2,
   Edit3,
 } from 'lucide-react';
+import { BackButton } from '@/components/back-button';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CLINICAL_PRESETS, ClinicalPreset, CustomField, calculateNIHSSScore, getNIHSSBadge, calculatePREP2Score, PREP2Result } from '@/lib/clinical-presets';
 import { FieldRenderer } from './fill-form/field-renderer';
@@ -585,7 +585,7 @@ export function FillFormModal({ isOpen, onClose, patient, onSuccess }: FillFormM
   const modalContent = (
     <AnimatePresence>
       {isOpen && patient && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-3 md:p-4 lg:p-6 overflow-hidden">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-3 md:p-4 lg:p-6 overflow-clip">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -601,7 +601,11 @@ export function FillFormModal({ isOpen, onClose, patient, onSuccess }: FillFormM
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18, ease: 'easeOut' }}
-          className="relative bg-white dark:bg-slate-900 rounded-none sm:rounded-3xl shadow-2xl w-full max-w-5xl h-[100dvh] max-h-[100dvh] sm:h-[92dvh] sm:max-h-[94dvh] flex flex-col overflow-hidden border-0 sm:border border-slate-200/90 dark:border-slate-800 z-10"
+          className={`relative bg-white dark:bg-slate-900 rounded-none sm:rounded-2xl shadow-2xl w-full max-w-5xl flex flex-col overflow-clip border-0 sm:border border-slate-200/90 dark:border-slate-800 z-10 ${
+            viewMode === 'history'
+              ? 'h-[100dvh] sm:h-auto sm:min-h-[380px] max-h-[100dvh] sm:max-h-[88dvh]'
+              : 'h-[100dvh] max-h-[100dvh] sm:h-[92dvh] sm:max-h-[94dvh]'
+          }`}
         >
           {/* Header Bar - Fixo no topo do flex container (sem sticky, evitando glitch de repaint em iPad/tablet) */}
           <div className="px-3.5 sm:px-6 py-3 sm:py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2.5 sm:gap-4 bg-white dark:bg-slate-900 shrink-0 shadow-xs z-20">
@@ -646,15 +650,13 @@ export function FillFormModal({ isOpen, onClose, patient, onSuccess }: FillFormM
                   <span className="inline sm:hidden">Novo</span>
                 </button>
               ) : (
-                <button
-                  type="button"
+                <BackButton
                   onClick={() => setViewMode('history')}
-                  className="inline-flex items-center space-x-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold px-2.5 sm:px-3.5 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer shrink-0"
+                  className="h-9 shrink-0"
                 >
-                  <ArrowLeft className="w-4 h-4" />
-                  <span className="hidden sm:inline">Ver Histórico</span>
+                  <span className="hidden sm:inline">Ver histórico</span>
                   <span className="inline sm:hidden">Voltar</span>
-                </button>
+                </BackButton>
               )}
 
               {/* Botão Fechar - Somente o X */}
@@ -968,7 +970,7 @@ export function FillFormModal({ isOpen, onClose, patient, onSuccess }: FillFormM
                         return (
                         <div
                           key={scaleGroup.groupName || scaleIdx}
-                          className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden"
+                          className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-clip"
                         >
                           <div className="bg-slate-900 dark:bg-slate-950 text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800">
                             <div className="flex items-center space-x-3.5 min-w-0">

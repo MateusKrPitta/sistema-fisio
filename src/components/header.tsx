@@ -23,6 +23,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '@/context/auth-context';
 import { useLayout } from './layout-shell';
 import { ThemeToggle } from './theme-toggle';
+import { NotificationBell } from './notification-bell';
 import { APP_VERSION } from '@/lib/version';
 import { PrivacyPolicyModal } from './privacy-policy-modal';
 
@@ -134,6 +135,9 @@ export function Header({
         </button>
 
         <ThemeToggle />
+
+        {/* Central de Notificações (Multi-Tenant + RBAC) */}
+        <NotificationBell onBirthdayCountChange={setTodayBirthdayCount} />
 
         {/* Birthday Notification Button */}
         {shouldShowBirthday && (

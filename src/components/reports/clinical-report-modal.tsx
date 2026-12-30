@@ -13,9 +13,9 @@ import {
   CheckCircle2,
   Clock,
   ChevronRight,
-  ArrowLeft,
   Activity,
 } from 'lucide-react';
+import { BackButton } from '@/components/back-button';
 import { api } from '@/lib/api';
 import {
   PatientItem,
@@ -194,7 +194,7 @@ export function ClinicalReportModal({
   return (
     <AnimatePresence>
       {patient && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4 lg:p-6 overflow-hidden printable-modal-wrapper">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4 lg:p-6 overflow-clip printable-modal-wrapper">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -210,7 +210,7 @@ export function ClinicalReportModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 15 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="printable-modal-box relative bg-slate-50 dark:bg-slate-950 rounded-none sm:rounded-3xl shadow-2xl w-full max-w-6xl max-h-screen sm:max-h-[94vh] h-full sm:h-[92vh] flex flex-col overflow-hidden border-0 sm:border border-slate-200/90 dark:border-slate-800 z-10"
+            className="printable-modal-box relative bg-slate-50 dark:bg-slate-950 rounded-none sm:rounded-3xl shadow-2xl w-full max-w-6xl max-h-screen sm:max-h-[94vh] h-full sm:h-[92vh] flex flex-col overflow-clip border-0 sm:border border-slate-200/90 dark:border-slate-800 z-10"
           >
             {/* Print Only Official Medical Header */}
             <div className="hidden print:flex flex-col border-b-2 border-slate-900 pb-4 mb-6">
@@ -316,14 +316,11 @@ export function ClinicalReportModal({
                 <div className="space-y-4 sm:space-y-6">
                   {/* Back to Evaluations & Direct Close Bar */}
                   <div className="flex items-center justify-between gap-2 print:hidden">
-                    <button
-                      type="button"
+                    <BackButton
                       onClick={() => setSelectedRecordId(null)}
-                      className="inline-flex items-center space-x-2 text-xs font-extrabold text-blue-600 dark:text-blue-400 hover:text-blue-700 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl shadow-xs hover:shadow-sm transition-all cursor-pointer"
-                    >
-                      <ArrowLeft className="w-4 h-4" />
-                      <span>Voltar para Lista de Avaliações</span>
-                    </button>
+                      label="Voltar para avaliações"
+                      className="h-9"
+                    />
 
                     <button
                       type="button"
@@ -868,14 +865,11 @@ export function ClinicalReportModal({
 
                       {/* Barra de Ações Inferior • Voltar & Fechar */}
                       <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 print:hidden">
-                        <button
-                          type="button"
+                        <BackButton
                           onClick={() => setSelectedRecordId(null)}
-                          className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 text-xs font-extrabold text-blue-600 dark:text-blue-400 hover:text-blue-700 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-5 py-2.5 rounded-xl shadow-xs hover:shadow-sm transition-all cursor-pointer"
-                        >
-                          <ArrowLeft className="w-4 h-4" />
-                          <span>Voltar para Lista de Avaliações</span>
-                        </button>
+                          label="Voltar para avaliações"
+                          className="w-full sm:w-auto justify-center h-9"
+                        />
 
                         <button
                           type="button"

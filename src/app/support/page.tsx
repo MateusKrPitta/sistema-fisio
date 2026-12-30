@@ -643,11 +643,11 @@ export default function SupportPage() {
                           {item.question}
                         </span>
                       </div>
-                      {isOpen ? (
-                        <ChevronUp className="w-4 h-4 text-slate-400 shrink-0" />
-                      ) : (
-                        <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
-                      )}
+                      <ChevronDown
+                        className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ${
+                          isOpen ? 'rotate-180 text-blue-600 dark:text-cyan-400' : ''
+                        }`}
+                      />
                     </button>
                     <AnimatePresence initial={false}>
                       {isOpen && (
@@ -655,7 +655,7 @@ export default function SupportPage() {
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: 'auto', opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.2 }}
+                          transition={{ duration: 0.2, ease: 'easeOut' }}
                           className="overflow-hidden"
                         >
                           <div className="p-4 pt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800/60 bg-white dark:bg-slate-900">

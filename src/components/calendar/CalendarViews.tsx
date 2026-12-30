@@ -690,9 +690,9 @@ export function CalendarViews({
     const dayEvents = events.filter((e) => e.date === dateStr).sort((a, b) => (a.time || '').localeCompare(b.time || ''));
 
     return (
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden p-4 sm:p-6 min-h-[400px]">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-clip p-4 sm:p-6 min-h-[400px]">
         {dayEvents.length === 0 ? (
-          <div className="flex flex-col items-center justify-center h-64 text-slate-400">
+          <div className="flex flex-col items-center justify-center h-64 text-slate-400 dark:text-slate-400">
             <Clock className="w-12 h-12 mb-3 opacity-20" />
             <p className="font-bold">Nenhum agendamento para este dia.</p>
           </div>

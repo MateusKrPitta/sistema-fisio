@@ -568,7 +568,7 @@ function EvolutionsContent() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse whitespace-nowrap">
                 <thead>
-                  <tr className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">
+                  <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-300 font-semibold">
                     <th className="p-4 pl-6">Nome do Paciente</th>
                     <th className="p-4">Contato</th>
                     <th className="p-4">Fisioterapeuta Responsável</th>
@@ -676,7 +676,7 @@ function EvolutionsContent() {
       {/* HISTÓRICO DE EVOLUÇÕES SIDE MODAL (PAGINADO & FILTRADO NO BACKEND) */}
       <AnimatePresence>
         {historyModalOpen && (
-          <div className="fixed inset-0 z-[60] flex justify-end bg-slate-950/50 backdrop-blur-xs">
+          <div className="fixed inset-0 z-60 flex justify-end bg-slate-950/40 backdrop-blur-[1px]">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -1007,12 +1007,12 @@ function EvolutionsContent() {
       {/* EDIT / INSERT EVOLUTION MODAL */}
       <AnimatePresence>
         {editModalOpen && (
-          <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-xs overflow-y-auto">
+          <div className="fixed inset-0 z-70 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs overflow-y-auto">
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 w-full max-w-xl overflow-hidden my-8"
+              className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 w-full max-w-xl overflow-clip my-8"
             >
               {/* Header */}
               <div className="flex items-center justify-between p-5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/80">
@@ -1244,8 +1244,9 @@ function EvolutionsContent() {
                   </button>
                   <button
                     type="submit"
-                    disabled={savingEvolution}
-                    className="inline-flex items-center space-x-2 bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow-md shadow-emerald-600/20 transition-all cursor-pointer disabled:opacity-50"
+                    disabled={savingEvolution || !editDate || !editStartTime || !editEndTime || !editNotes.trim()}
+                    title={!editDate || !editStartTime || !editEndTime || !editNotes.trim() ? 'Preencha data, horários e as anotações clínicas' : undefined}
+                    className="inline-flex items-center space-x-2 bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow-md shadow-emerald-600/20 transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
                   >
                     {savingEvolution ? (
                       <Loader2 className="w-4 h-4 animate-spin" />

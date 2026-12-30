@@ -78,17 +78,17 @@ export function InteractivePainBodyMap({
       {/* Top Instructions matching the requested layout */}
       {showInstructions && (
         <div className="space-y-1 select-none">
-          <p className="text-sm sm:text-base font-semibold text-slate-800">
+          <p className="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-100">
             Clique na imagem para marcar o ponto da dor do paciente.
           </p>
-          <p className="text-xs sm:text-sm text-slate-500 font-medium">
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
             Obs: Clique novamente no ponto caso queira remover.
           </p>
         </div>
       )}
 
       {/* 4 Body Views Layout - Standardized Equal Anatomical Height & Proportion */}
-      <div className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-6 shadow-xs overflow-x-auto">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-4 sm:p-6 shadow-xs overflow-x-auto">
         <div className="flex flex-nowrap items-end justify-center gap-6 sm:gap-10 min-w-[700px] max-w-5xl mx-auto py-2">
           {BODY_VIEWS.map((view) => {
             const viewMarkers = markers.filter((m) => m.viewId === view.id);
@@ -96,14 +96,14 @@ export function InteractivePainBodyMap({
             return (
               <div key={view.id} className="flex flex-col items-center select-none shrink-0">
                 {/* View Label */}
-                <h4 className="text-base sm:text-lg font-bold text-slate-700 mb-3 tracking-wide text-center">
+                <h4 className="text-sm sm:text-base font-semibold text-slate-700 dark:text-slate-200 mb-3 tracking-wide text-center">
                   {view.label}
                 </h4>
 
                 {/* Standardized Figure Container with identical height and matching natural aspect ratio */}
                 <div
                   onClick={(e) => handleImageClick(e, view.id)}
-                  className={`relative h-[340px] sm:h-[400px] md:h-[460px] w-auto flex items-center justify-center ${
+                  className={`relative h-[340px] sm:h-[400px] md:h-[460px] w-auto flex items-center justify-center dark:bg-slate-100/95 dark:rounded-2xl dark:px-3 dark:py-2 ${
                     readOnly ? 'cursor-default' : 'cursor-crosshair'
                   } group`}
                   title={readOnly ? view.label : `Clique para marcar ponto de dor na visão: ${view.label}`}

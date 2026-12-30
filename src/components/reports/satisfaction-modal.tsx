@@ -219,7 +219,7 @@ export const SatisfactionModal: React.FC<SatisfactionModalProps> = ({
   return (
     <AnimatePresence>
       {isOpen && patient && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4 overflow-hidden">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4 overflow-clip">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -235,7 +235,7 @@ export const SatisfactionModal: React.FC<SatisfactionModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 16 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="relative bg-white dark:bg-slate-900 w-full max-w-2xl max-h-screen sm:max-h-[92vh] h-full sm:h-auto rounded-none sm:rounded-3xl border-0 sm:border border-slate-200/90 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden z-10"
+            className="relative bg-white dark:bg-slate-900 w-full max-w-2xl max-h-screen sm:max-h-[92vh] h-full sm:h-auto rounded-none sm:rounded-3xl border-0 sm:border border-slate-200/90 dark:border-slate-800 shadow-2xl flex flex-col overflow-clip z-10"
           >
             {/* Modal Header - Sticky & Mobile First com Botão Fechar Sempre Visível */}
             <div className="px-4 sm:px-6 py-3.5 sm:py-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 bg-slate-50/70 dark:bg-slate-900/70 sticky top-0 z-20">

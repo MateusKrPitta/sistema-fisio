@@ -1,5 +1,5 @@
-// Service Worker para FisMovie PWA (Lightweight & Safe)
-const CACHE_NAME = 'fismovie-pwa-v3';
+// Service Worker para FisMovie PWA (Lightweight, Safe & Web Push)
+const CACHE_NAME = 'fismovie-pwa-v4';
 const OFFLINE_URL = '/offline';
 
 const PRECACHE_ASSETS = [
@@ -71,4 +71,67 @@ self.addEventListener('fetch', (event) => {
       })
     );
   }
+});
+
+// Web Push: Exibe notificação nativa no celular/desktop mesmo em segundo plano
+self.addEventListener('push', (event) => {
+  if (!event.data) return;
+
+  let payload = {
+    title: 'FisMovie',
+    body: 'Você recebeu uma nova notificação.',
+    url: '/notifications',
+    tag: 'fismovie-general',
+  };
+
+  try {
+    const parsed = event.data.json();
+    payload = {
+      title: parsed.title || payload.title,
+      body: parsed.body || payload.body,
+      url: parsed.url || payload.url,
+      tag: parsed.tag || payload.tag,
+    };
+  } catch {
+    try {
+      payload.body = event.data.text() || payload.body;
+    } catch {
+      // fallback default
+    }
+  }
+
+  event.waitUntil(
+    self.registration.showNotification(payload.title, {
+      body: payload.body,
+      icon: '/icons/icon-192x192.png',
+      badge: '/icons/icon-192x192.png',
+      tag: payload.tag,
+      renotify: true,
+      data: { url: payload.url },
+    })
+  );
+});
+
+// Ao tocar na notificação, foca a aba existente do FisMovie ou abre direto na tela do evento
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const targetUrl = (event.notification.data && event.notification.data.url) || '/notifications';
+
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+      for (const client of clientList) {
+        if ('focus' in client) {
+          client.focus();
+          if ('navigate' in client) {
+            return client.navigate(targetUrl).catch(() => client);
+          }
+          return client;
+        }
+      }
+      if (self.clients.openWindow) {
+        return self.clients.openWindow(targetUrl);
+      }
+      return undefined;
+    })
+  );
 });

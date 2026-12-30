@@ -778,12 +778,12 @@ export function TeamTab({ companyIdFilter = null }: TeamTabProps) {
       {/* Modal: Add or Edit Team Member */}
       <AnimatePresence>
         {modalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs overflow-y-auto">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-xl w-full overflow-hidden my-8"
+              className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-xl w-full overflow-clip my-8"
             >
               <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 flex items-center justify-between">
                 <div className="flex items-center space-x-3">
@@ -1140,8 +1140,23 @@ export function TeamTab({ companyIdFilter = null }: TeamTabProps) {
                   </button>
                   <button
                     type="submit"
-                    disabled={saving}
-                    className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm shadow-blue-600/30 flex items-center space-x-2 transition-all cursor-pointer"
+                    disabled={
+                      saving ||
+                      !fullName.trim() ||
+                      !email.trim().includes('@') ||
+                      (!editingMember && !password.trim()) ||
+                      (!editingMember &&
+                        Boolean(
+                          quota &&
+                            ((role === 'secretary' &&
+                              (quota.maxSecretaries === 0 ||
+                                (quota.maxSecretaries !== null && quota.secretariesUsed >= quota.maxSecretaries))) ||
+                              ((role === 'physiotherapist' || role === 'clinic_admin') &&
+                                quota.maxPhysios !== null &&
+                                quota.physiosUsed >= quota.maxPhysios))
+                        ))
+                    }
+                    className="bg-blue-600 hover:bg-blue-700 disabled:opacity-45 disabled:cursor-not-allowed text-white px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm shadow-blue-600/30 flex items-center space-x-2 transition-all cursor-pointer"
                   >
                     {saving && <Loader2 className="w-4 h-4 animate-spin" />}
                     <span>{saving ? 'Salvando...' : editingMember ? 'Salvar' : 'Cadastrar Membro'}</span>

@@ -205,7 +205,7 @@ export default function FormTemplatesPage() {
 
       <LoadingOverlay isVisible={isModalLoading} message="Carregando Escalas..." />
 
-      <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 overflow-y-auto max-w-7xl mx-auto w-full">
+      <main className="flex-1 p-4 sm:p-6 md:p-8 pb-20 space-y-6 overflow-y-auto w-full">
         {/* Header Bar */}
         <div className="flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
           <div>
@@ -473,8 +473,8 @@ export default function FormTemplatesPage() {
                     </button>
                     <button
                       type="submit"
-                      disabled={selectedModuleIds.length === 0 || !templateTitle}
-                      className="bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-md shadow-blue-500/20 flex items-center space-x-1.5 cursor-pointer transition-all"
+                      disabled={selectedModuleIds.length === 0 || !templateTitle.trim()}
+                      className="bg-blue-600 hover:bg-blue-500 disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-md shadow-blue-500/20 flex items-center space-x-1.5 cursor-pointer transition-all"
                     >
                       <Check className="w-4 h-4" />
                       <span>Salvar</span>

@@ -463,14 +463,14 @@ export function ModuleTutorialModal() {
   const IconComponent = activeModule.icon || LayoutDashboard;
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-y-auto">
+    <div className="fixed inset-0 z-80 flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-y-auto">
         {/* Backdrop overlay */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={handleCloseOnly}
-          className="fixed inset-0 bg-slate-950/75 backdrop-blur-md transition-opacity"
+          className="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"
         />
 
         {/* Modal Container */}
@@ -479,7 +479,7 @@ export function ModuleTutorialModal() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 15 }}
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden z-10 flex flex-col max-h-[90vh]"
+          className="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-clip z-10 flex flex-col max-h-[90vh]"
         >
           {/* Header Banner - Elegant, High-End Style aligned with system theme with generous padding */}
           <div className="relative p-6 sm:p-7 pb-6 sm:pb-7 bg-gradient-to-b from-slate-50 via-white to-white dark:from-slate-800/80 dark:via-slate-900 dark:to-slate-900 border-b border-slate-100 dark:border-slate-800 overflow-hidden">

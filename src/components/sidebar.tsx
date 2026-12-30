@@ -254,23 +254,26 @@ export function Sidebar() {
           </span>
         </Link>
 
-        {/* Botão de Instalação PWA */}
-        <button
-          onClick={() => {
-            if (typeof window !== 'undefined') {
-              window.dispatchEvent(new CustomEvent('open-pwa-install'));
-            }
-          }}
-          data-tour="sidebar-pwa"
-          className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-blue-950/30 hover:bg-blue-900/40 border border-blue-500/20 text-blue-400 hover:text-blue-300 text-xs font-semibold transition group cursor-pointer"
-          title="Instalar FisMovie no celular ou computador"
-        >
-          <div className="flex items-center gap-2.5">
-            <Smartphone className="w-4 h-4 text-blue-400 group-hover:scale-110 transition-transform" />
-            <span className="truncate">Instalar Aplicativo</span>
-          </div>
-          <Download className="w-3.5 h-3.5 text-blue-400/70 group-hover:translate-y-0.5 transition-transform" />
-        </button>
+        {/* Botão de Instalação PWA (somente mobile) */}
+        {isMobile && (
+          <button
+            type="button"
+            onClick={() => {
+              if (typeof window !== 'undefined') {
+                window.dispatchEvent(new CustomEvent('open-pwa-install'));
+              }
+            }}
+            data-tour="sidebar-pwa"
+            className="lg:hidden w-full flex items-center justify-between px-3 py-2 rounded-xl bg-blue-950/30 hover:bg-blue-900/40 border border-blue-500/20 text-blue-400 hover:text-blue-300 text-xs font-semibold transition group cursor-pointer"
+            title="Instalar FisMovie no celular"
+          >
+            <div className="flex items-center gap-2.5">
+              <Smartphone className="w-4 h-4 text-blue-400 group-hover:scale-110 transition-transform" />
+              <span className="truncate">Instalar Aplicativo</span>
+            </div>
+            <Download className="w-3.5 h-3.5 text-blue-400/70 group-hover:translate-y-0.5 transition-transform" />
+          </button>
+        )}
       </div>
     </aside>
   );

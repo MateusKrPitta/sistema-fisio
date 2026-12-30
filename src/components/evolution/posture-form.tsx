@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { Save, Loader2, Upload, Camera, Trash2 } from 'lucide-react';
 import { useToast } from '@/components/toast-context';
 
@@ -60,7 +61,12 @@ export function PostureForm({ patientId }: { patientId: string }) {
   };
 
   return (
-    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 max-w-2xl mx-auto bg-white dark:bg-slate-900 p-8 border border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl">
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.22, ease: 'easeOut' }}
+      className="space-y-8 max-w-2xl mx-auto bg-white dark:bg-slate-900 p-8 border border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl"
+    >
       <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
         <h2 className="text-2xl font-normal text-slate-800 dark:text-slate-100">Avaliação postural</h2>
       </div>
@@ -151,6 +157,6 @@ export function PostureForm({ patientId }: { patientId: string }) {
           <span>Salvar</span>
         </button>
       </div>
-    </div>
+    </motion.div>
   );
 }

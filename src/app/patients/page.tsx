@@ -629,9 +629,33 @@ export default function PatientsListPage() {
       .finally(() => setLoadingDetails(false));
   };
 
+  const isModalNameValid = Boolean((detailedPatient?.name || detailedPatient?.fullName || '').trim());
+  const isModalCpfValid = (detailedPatient?.cpf || '').replace(/\D/g, '').length === 11;
+  const isModalPhoneValid = (detailedPatient?.phone || '').replace(/\D/g, '').length >= 10;
+  const isModalPatientValid = Boolean(detailedPatient) && isModalNameValid && isModalCpfValid && isModalPhoneValid;
+
+  const isEditNameValid = Boolean(editForm.name.trim());
+  const isEditCpfValid = editForm.cpf.replace(/\D/g, '').length === 11;
+  const isEditPhoneValid = editForm.phone.replace(/\D/g, '').length >= 10;
+  const isEditFormValid = isEditNameValid && isEditCpfValid && isEditPhoneValid;
+
   // Save changes made inside live details modal
   const handleSaveModalPatient = async () => {
     if (!detailedPatient) return;
+
+    if (!isModalPatientValid) {
+      toast({
+        title: 'Campos obrigatórios incompletos',
+        description: !isModalNameValid
+          ? 'Informe o nome completo do paciente.'
+          : !isModalCpfValid
+          ? 'Informe um CPF válido com 11 dígitos.'
+          : 'Informe um telefone/WhatsApp válido.',
+        type: 'error',
+      });
+      return;
+    }
+
     setSavingDetails(true);
 
     const patientName = detailedPatient.name || detailedPatient.fullName || '';
@@ -754,6 +778,19 @@ export default function PatientsListPage() {
   const handleSaveEdit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingPatientId) return;
+
+    if (!isEditFormValid) {
+      toast({
+        title: 'Campos obrigatórios incompletos',
+        description: !isEditNameValid
+          ? 'Informe o nome completo do paciente.'
+          : !isEditCpfValid
+          ? 'Informe um CPF válido com 11 dígitos.'
+          : 'Informe um telefone válido.',
+        type: 'error',
+      });
+      return;
+    }
 
     setSavingEdit(true);
     const parsedEditTempId = editForm.templateId ? Number(editForm.templateId) : null;
@@ -893,10 +930,10 @@ export default function PatientsListPage() {
             <p className="text-xs font-semibold text-slate-400">Carregando lista essencial de pacientes...</p>
           </div>
         ) : patients.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-slate-200 p-8 sm:p-12 text-center space-y-3 shadow-xs">
-            <Users className="w-12 h-12 text-slate-300 mx-auto" />
-            <h3 className="text-lg font-bold text-slate-700">Nenhum paciente encontrado</h3>
-            <p className="text-sm text-slate-400">Tente buscar por outro termo ou cadastre um novo paciente.</p>
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 sm:p-12 text-center space-y-3 shadow-xs">
+            <Users className="w-12 h-12 text-slate-300 dark:text-slate-600 mx-auto" />
+            <h3 className="text-lg font-bold text-slate-700 dark:text-slate-100">Nenhum paciente encontrado</h3>
+            <p className="text-sm text-slate-500 dark:text-slate-400">Tente buscar por outro termo ou cadastre um novo paciente.</p>
           </div>
         ) : (
           <div data-tour="patients-table" className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
@@ -905,7 +942,7 @@ export default function PatientsListPage() {
               <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="bg-slate-50/80 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider">
+                    <tr className="bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-300 font-bold uppercase tracking-wider">
                       <th className="py-3.5 px-4 sm:px-6">Paciente</th>
                       <th className="py-3.5 px-4">Fisioterapeuta</th>
                       <th className="py-3.5 px-4">Contato</th>
@@ -933,7 +970,7 @@ export default function PatientsListPage() {
                                 {initial}
                               </div>
                               <div className="min-w-0">
-                                <p className="font-bold text-slate-800 dark:text-slate-100 text-sm truncate group-hover:text-blue-600 transition-colors">
+                                <p className="font-bold text-slate-800 dark:text-slate-100 text-sm truncate group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">
                                   {patientName}
                                 </p>
                               </div>
@@ -941,9 +978,9 @@ export default function PatientsListPage() {
                           </td>
 
                           {/* Fisioterapeuta Column */}
-                          <td className="py-3.5 px-4 text-slate-700 whitespace-nowrap">
+                          <td className="py-3.5 px-4 text-slate-700 dark:text-slate-200 whitespace-nowrap">
                             <div className="flex items-center space-x-1.5">
-                              <User className="w-3.5 h-3.5 text-blue-500 shrink-0" />
+                              <User className="w-3.5 h-3.5 text-blue-500 dark:text-cyan-400 shrink-0" />
                               <span className="font-medium text-xs">
                                 {patient.user?.fullName || patient.user?.name || 'Não vinculado'}
                               </span>
@@ -951,15 +988,15 @@ export default function PatientsListPage() {
                           </td>
 
                           {/* Contato Column */}
-                          <td className="py-3.5 px-4 text-slate-600 whitespace-nowrap">
+                          <td className="py-3.5 px-4 text-slate-600 dark:text-slate-300 whitespace-nowrap">
                             <div className="flex items-center space-x-1.5">
-                              <Phone className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                              <span>{patient.phone || '—'}</span>
+                              <Phone className="w-3.5 h-3.5 text-slate-400 dark:text-slate-400 shrink-0" />
+                              <span className="font-mono">{patient.phone || '—'}</span>
                             </div>
                           </td>
 
                           {/* Cadastro Date Column */}
-                          <td className="py-3.5 px-4 text-slate-500 whitespace-nowrap hidden lg:table-cell">
+                          <td className="py-3.5 px-4 text-slate-500 dark:text-slate-300 whitespace-nowrap hidden lg:table-cell font-mono">
                             {formatDate(patient.createdAt)}
                           </td>
 
@@ -969,7 +1006,7 @@ export default function PatientsListPage() {
                               {/* 1. Visualizar / Detalhes (Opens Modal GET /patients/:id) */}
                               <button
                                 onClick={() => openDetailsModal(patient.id)}
-                                className="p-2 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800 rounded-xl transition-all border border-transparent hover:border-blue-200 dark:hover:border-slate-700 cursor-pointer"
+                                className="p-2 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 hover:bg-blue-50 dark:hover:bg-slate-800 rounded-xl transition-all border border-transparent hover:border-blue-200 dark:hover:border-slate-700 cursor-pointer"
                                 title="Visualizar Informações Detalhadas"
                               >
                                 <Eye className="w-4 h-4" />
@@ -978,7 +1015,7 @@ export default function PatientsListPage() {
                               {/* 2. Excluir Paciente Button */}
                               <button
                                 onClick={() => openDeleteModal(patient)}
-                                className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-xl transition-all border border-transparent hover:border-red-200 dark:hover:border-red-800/40 cursor-pointer"
+                                className="p-2 text-slate-500 dark:text-slate-300 hover:text-red-600 dark:hover:text-rose-400 hover:bg-red-50 dark:hover:bg-rose-950/40 rounded-xl transition-all border border-transparent hover:border-red-200 dark:hover:border-rose-800/50 cursor-pointer"
                                 title="Excluir Paciente"
                               >
                                 <Trash2 className="w-4 h-4" />
@@ -993,7 +1030,7 @@ export default function PatientsListPage() {
               </div>
 
               {/* Mobile Cards View */}
-              <div className="md:hidden space-y-3 p-3 bg-slate-50">
+              <div className="md:hidden space-y-3 p-3 bg-slate-50 dark:bg-slate-950/60">
                 {patients.map((patient, idx) => {
                   const patientName = patient.name || patient.fullName || 'Paciente sem Nome';
                   const initial = patientName.charAt(0).toUpperCase();
@@ -1004,39 +1041,39 @@ export default function PatientsListPage() {
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.15, delay: idx * 0.03 }}
-                      className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col space-y-3"
+                      className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm flex flex-col space-y-3"
                     >
                       <div className="flex items-center space-x-3">
                         <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-bold flex items-center justify-center text-sm shadow-xs shrink-0">
                           {initial}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="font-bold text-slate-800 text-sm truncate">{patientName}</p>
+                          <p className="font-bold text-slate-800 dark:text-slate-100 text-sm truncate">{patientName}</p>
                           <div className="flex flex-col space-y-0.5 mt-0.5">
-                            <p className="text-[11px] text-slate-500 flex items-center space-x-1">
+                            <p className="text-[11px] text-slate-500 dark:text-slate-300 flex items-center space-x-1">
                               <Phone className="w-3 h-3 text-slate-400" />
-                              <span>{patient.phone || 'S/ telefone'}</span>
+                              <span className="font-mono">{patient.phone || 'S/ telefone'}</span>
                             </p>
                           </div>
                         </div>
                       </div>
                       
-                      <div className="border-t border-slate-100 pt-3 flex items-center justify-between">
-                        <div className="flex items-center space-x-1.5 text-xs text-slate-500 bg-slate-50 px-2 py-1 rounded">
-                          <User className="w-3 h-3 text-blue-500" />
-                          <span className="truncate max-w-[120px]">{patient.user?.fullName || patient.user?.name || 'Clínica'}</span>
+                      <div className="border-t border-slate-100 dark:border-slate-800 pt-3 flex items-center justify-between">
+                        <div className="flex items-center space-x-1.5 text-xs text-slate-600 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 px-2 py-1 rounded">
+                          <User className="w-3 h-3 text-blue-500 dark:text-cyan-400" />
+                          <span className="truncate max-w-[140px]">{patient.user?.fullName || patient.user?.name || 'Clínica'}</span>
                         </div>
                         <div className="flex items-center space-x-1">
                           <button
                             onClick={() => openDetailsModal(patient.id)}
-                            className="p-1.5 text-slate-500 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+                            className="p-1.5 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 hover:bg-blue-50 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
                             title="Ver Detalhes"
                           >
                             <Eye className="w-4 h-4" />
                           </button>
                           <button
                             onClick={() => openDeleteModal(patient)}
-                            className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors cursor-pointer"
+                            className="p-1.5 text-slate-500 dark:text-slate-300 hover:text-red-600 dark:hover:text-rose-400 hover:bg-red-50 dark:hover:bg-rose-950/40 rounded-lg transition-colors cursor-pointer"
                             title="Excluir"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -1050,21 +1087,21 @@ export default function PatientsListPage() {
             </>
 
             {totalPages > 1 && (
-              <div className="flex items-center justify-center space-x-2 py-4">
+              <div className="flex items-center justify-center space-x-2 py-4 border-t border-slate-100 dark:border-slate-800">
                 <button
                   onClick={() => setPage(p => Math.max(1, p - 1))}
                   disabled={page === 1}
-                  className="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 disabled:opacity-50 font-medium text-xs hover:bg-slate-50"
+                  className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-200 disabled:opacity-40 font-medium text-xs hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                 >
                   Anterior
                 </button>
-                <span className="text-xs font-semibold text-slate-600">
+                <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
                   Página {page} de {totalPages}
                 </span>
                 <button
                   onClick={() => setPage(p => Math.min(totalPages, p + 1))}
                   disabled={page === totalPages}
-                  className="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 disabled:opacity-50 font-medium text-xs hover:bg-slate-50"
+                  className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-200 disabled:opacity-40 font-medium text-xs hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                 >
                   Próxima
                 </button>
@@ -1159,8 +1196,9 @@ export default function PatientsListPage() {
                     <button
                       type="button"
                       onClick={handleSaveModalPatient}
-                      disabled={savingDetails}
-                      className="bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white px-4 py-2.5 rounded-xl font-bold text-xs shadow-md transition-all shrink-0 flex items-center space-x-2 cursor-pointer"
+                      disabled={savingDetails || !isModalPatientValid}
+                      title={!isModalPatientValid ? 'Preencha Nome, CPF (11 dígitos) e Telefone para salvar' : 'Salvar alterações'}
+                      className="bg-emerald-600 hover:bg-emerald-700 disabled:opacity-45 disabled:cursor-not-allowed text-white px-4 py-2.5 rounded-xl font-bold text-xs shadow-md transition-all shrink-0 flex items-center space-x-2 cursor-pointer"
                     >
                       {savingDetails ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -1203,11 +1241,12 @@ export default function PatientsListPage() {
                     <div className="space-y-4 pt-1">
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                         <div className="sm:col-span-2 lg:col-span-1">
-                          <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                            Nome Completo *
+                          <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
+                            Nome completo <span className="text-rose-500">*</span>
                           </label>
                           <input
                             type="text"
+                            required
                             value={detailedPatient.name || detailedPatient.fullName || ''}
                             onChange={(e) =>
                               setDetailedPatient({
@@ -1216,16 +1255,27 @@ export default function PatientsListPage() {
                                 fullName: e.target.value,
                               })
                             }
-                            className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-blue-500 focus:outline-none transition-colors"
+                            className={`w-full h-9 bg-slate-50/80 dark:bg-slate-950/90 border rounded-lg px-3 py-1.5 text-[13px] font-medium text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:outline-none transition-all ${
+                              !isModalNameValid
+                                ? 'border-rose-500/80 dark:border-rose-500/70 focus:border-rose-500 focus:ring-rose-500/20'
+                                : 'border-slate-200 dark:border-slate-700/80 focus:border-blue-500 focus:ring-blue-500/20'
+                            }`}
                           />
+                          {!isModalNameValid && (
+                            <p className="text-[10px] text-rose-500 dark:text-rose-400 mt-1 font-medium">
+                              Nome obrigatório
+                            </p>
+                          )}
                         </div>
 
                         <div>
-                          <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                            CPF *
+                          <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
+                            CPF <span className="text-rose-500">*</span>
                           </label>
                           <input
                             type="text"
+                            required
+                            maxLength={14}
                             value={detailedPatient.cpf || ''}
                             onChange={(e) =>
                               setDetailedPatient({
@@ -1234,13 +1284,22 @@ export default function PatientsListPage() {
                               })
                             }
                             placeholder="000.000.000-00"
-                            className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-xs font-mono font-bold text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-blue-500 focus:outline-none transition-colors"
+                            className={`w-full h-9 bg-slate-50/80 dark:bg-slate-950/90 border rounded-lg px-3 py-1.5 text-[13px] font-mono font-medium text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:outline-none transition-all ${
+                              !isModalCpfValid
+                                ? 'border-rose-500/80 dark:border-rose-500/70 focus:border-rose-500 focus:ring-rose-500/20'
+                                : 'border-slate-200 dark:border-slate-700/80 focus:border-blue-500 focus:ring-blue-500/20'
+                            }`}
                           />
+                          {!isModalCpfValid && (
+                            <p className="text-[10px] text-rose-500 dark:text-rose-400 mt-1 font-medium">
+                              Informe os 11 dígitos do CPF
+                            </p>
+                          )}
                         </div>
 
                         <div>
-                          <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                            Data de Nascimento
+                          <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
+                            Data de nascimento
                           </label>
                           <input
                             type="date"
@@ -1252,12 +1311,12 @@ export default function PatientsListPage() {
                                 birthDate: e.target.value,
                               })
                             }
-                            className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-blue-500 focus:outline-none transition-colors"
+                            className="w-full h-9 bg-slate-50/80 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-700/80 rounded-lg px-3 py-1.5 text-[13px] font-medium text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition-all"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+                          <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
                             Gênero
                           </label>
                           <CustomSelect
@@ -1268,7 +1327,6 @@ export default function PatientsListPage() {
                                 gender: String(val),
                               })
                             }
-                            size="sm"
                             options={[
                               { value: 'Feminino', label: 'Feminino' },
                               { value: 'Masculino', label: 'Masculino' },
@@ -1278,12 +1336,13 @@ export default function PatientsListPage() {
                         </div>
 
                         <div>
-                          <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                            Telefone / WhatsApp *
+                          <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
+                            Telefone / WhatsApp <span className="text-rose-500">*</span>
                           </label>
-                          <div className="flex items-center space-x-2">
+                          <div className="flex items-center gap-1.5">
                             <input
                               type="text"
+                              required
                               value={detailedPatient.phone || ''}
                               onChange={(e) =>
                                 setDetailedPatient({
@@ -1293,25 +1352,34 @@ export default function PatientsListPage() {
                               }
                               maxLength={15}
                               placeholder="(11) 99999-9999"
-                              className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-xs font-mono font-bold text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-blue-500 focus:outline-none transition-colors"
+                              className={`w-full h-9 bg-slate-50/80 dark:bg-slate-950/90 border rounded-lg px-3 py-1.5 text-[13px] font-mono font-medium text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:outline-none transition-all ${
+                                !isModalPhoneValid
+                                  ? 'border-rose-500/80 dark:border-rose-500/70 focus:border-rose-500 focus:ring-rose-500/20'
+                                  : 'border-slate-200 dark:border-slate-700/80 focus:border-blue-500 focus:ring-blue-500/20'
+                              }`}
                             />
                             {detailedPatient.phone && (
                               <a
                                 href={`https://wa.me/55${detailedPatient.phone.replace(/\D/g, '')}`}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2.5 rounded-xl font-bold text-xs shrink-0 flex items-center space-x-1"
+                                className="h-9 bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 rounded-lg font-semibold text-xs shrink-0 inline-flex items-center justify-center transition-colors"
                                 title="Abrir WhatsApp"
                               >
-                                <span>WA</span>
+                                WA
                               </a>
                             )}
                           </div>
+                          {!isModalPhoneValid && (
+                            <p className="text-[10px] text-rose-500 dark:text-rose-400 mt-1 font-medium">
+                              Informe um telefone válido com DDD
+                            </p>
+                          )}
                         </div>
 
                         <div>
-                          <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                            Estado Civil
+                          <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
+                            Estado civil
                           </label>
                           <CustomSelect
                             value={detailedPatient.maritalStatus || detailedPatient.marital_status || 'Solteiro(a)'}
@@ -1322,7 +1390,6 @@ export default function PatientsListPage() {
                                 marital_status: String(val),
                               })
                             }
-                            size="sm"
                             options={[
                               { value: 'Solteiro(a)', label: 'Solteiro(a)' },
                               { value: 'Casado(a)', label: 'Casado(a)' },
@@ -1334,8 +1401,8 @@ export default function PatientsListPage() {
                         </div>
 
                         <div>
-                          <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                            Telefone de Emergência
+                          <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
+                            Telefone de emergência
                           </label>
                           <input
                             type="text"
@@ -1350,12 +1417,12 @@ export default function PatientsListPage() {
                             }}
                             maxLength={15}
                             placeholder="(11) 98888-8888"
-                            className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-xs font-mono font-bold text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-blue-500 focus:outline-none transition-colors"
+                            className="w-full h-9 bg-slate-50/80 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-700/80 rounded-lg px-3 py-1.5 text-[13px] font-mono font-medium text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition-all"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+                          <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
                             E-mail
                           </label>
                           <input
@@ -1367,13 +1434,14 @@ export default function PatientsListPage() {
                                 email: e.target.value,
                               })
                             }
-                            className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-blue-500 focus:outline-none transition-colors"
+                            placeholder="paciente@email.com"
+                            className="w-full h-9 bg-slate-50/80 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-700/80 rounded-lg px-3 py-1.5 text-[13px] font-medium text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition-all"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                            Fisioterapeuta Responsável
+                          <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
+                            Fisioterapeuta responsável
                           </label>
                           <CustomSelect
                             value={detailedPatient.userId ?? detailedPatient.user_id ?? detailedPatient.user?.id ?? ''}
@@ -1386,20 +1454,20 @@ export default function PatientsListPage() {
                                 user: selected ? { id: selected.id, fullName: selected.fullName || selected.name, email: selected.email } : null,
                               });
                             }}
-                            size="sm"
                             options={[
                               { value: '', label: 'Sem fisioterapeuta vinculado' },
                               ...therapists.map((t) => ({
                                 value: t.id,
-                                label: `${t.fullName || t.name || t.email}${t.crefito ? ` (CREFITO: ${t.crefito})` : ''}`,
+                                label: t.fullName || t.name || t.email,
+                                sublabel: t.crefito ? `CREFITO: ${t.crefito}` : undefined,
                               })),
                             ]}
                           />
                         </div>
 
                         <div>
-                          <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-                            Valor por Sessão (R$)
+                          <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
+                            Valor por sessão (R$)
                           </label>
                           <CurrencyInput
                             value={Number(detailedPatient.sessionRate || detailedPatient.session_rate || 0)}
@@ -1589,20 +1657,19 @@ export default function PatientsListPage() {
                               </div>
 
                               <div>
-                                <label className="block font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-1 text-[11px]">
-                                  Profissional Responsável *
+                                <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
+                                  Profissional responsável <span className="text-rose-500">*</span>
                                 </label>
-                                <select
+                                <CustomSelect
                                   value={modalPlanUserId}
-                                  onChange={(e) => setModalPlanUserId(e.target.value)}
-                                  className="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 focus:border-blue-500 focus:outline-none"
-                                >
-                                  {therapists.map((t: any) => (
-                                    <option key={t.id} value={t.id}>
-                                      {t.name || t.fullName}
-                                    </option>
-                                  ))}
-                                </select>
+                                  onChange={(val) => setModalPlanUserId(String(val))}
+                                  size="sm"
+                                  placeholder="Selecione o profissional"
+                                  options={therapists.map((t: any) => ({
+                                    value: String(t.id),
+                                    label: t.fullName || t.name || t.email,
+                                  }))}
+                                />
                               </div>
                             </div>
 
@@ -1756,19 +1823,20 @@ export default function PatientsListPage() {
                                           />
                                         </div>
                                         <div>
-                                          <label className="block text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase mb-1">Profissional</label>
-                                          <select
+                                          <label className="block text-[11px] font-medium text-slate-600 dark:text-slate-300 mb-1">Profissional</label>
+                                          <CustomSelect
                                             value={editingAppForm.userId}
-                                            onChange={(e) => setEditingAppForm({ ...editingAppForm, userId: e.target.value })}
-                                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1 font-bold text-slate-800 dark:text-slate-100 text-xs"
-                                          >
-                                            <option value="">Selecione...</option>
-                                            {therapists.map((t: any) => (
-                                              <option key={t.id} value={t.id}>
-                                                {t.name || t.fullName}
-                                              </option>
-                                            ))}
-                                          </select>
+                                            onChange={(val) => setEditingAppForm({ ...editingAppForm, userId: String(val) })}
+                                            size="xs"
+                                            placeholder="Selecione..."
+                                            options={[
+                                              { value: '', label: 'Selecione...' },
+                                              ...therapists.map((t: any) => ({
+                                                value: String(t.id),
+                                                label: t.fullName || t.name || t.email,
+                                              })),
+                                            ]}
+                                          />
                                         </div>
                                       </div>
 
@@ -1910,8 +1978,9 @@ export default function PatientsListPage() {
                       <button
                         type="button"
                         onClick={handleSaveModalPatient}
-                        disabled={savingDetails}
-                        className="bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-bold px-5 py-2.5 rounded-xl text-xs flex items-center space-x-1.5 shadow-md transition-all cursor-pointer"
+                        disabled={savingDetails || !isModalPatientValid}
+                        title={!isModalPatientValid ? 'Preencha Nome, CPF (11 dígitos) e Telefone para salvar' : 'Salvar alterações'}
+                        className="bg-emerald-600 hover:bg-emerald-700 disabled:opacity-45 disabled:cursor-not-allowed text-white font-bold px-5 py-2.5 rounded-xl text-xs flex items-center space-x-1.5 shadow-md transition-all cursor-pointer"
                       >
                         {savingDetails ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1988,24 +2057,24 @@ export default function PatientsListPage() {
                   <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
                 </div>
               ) : (
-                <form onSubmit={handleSaveEdit} className="space-y-4 text-xs">
+                <form onSubmit={handleSaveEdit} className="space-y-3.5">
                   <div>
-                    <label className="block font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
-                      Nome Completo *
+                    <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
+                      Nome completo <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="text"
                       required
                       value={editForm.name}
                       onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
-                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none"
+                      className="w-full h-9 bg-slate-50/80 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-700/80 rounded-lg px-3 py-1.5 text-[13px] text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition-all"
                     />
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                      <label className="block font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
-                        CPF *
+                      <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
+                        CPF <span className="text-red-500">*</span>
                       </label>
                       <input
                         type="text"
@@ -2013,54 +2082,24 @@ export default function PatientsListPage() {
                         value={editForm.cpf}
                         placeholder="000.000.000-00"
                         onChange={(e) => setEditForm({ ...editForm, cpf: maskCpf(e.target.value) })}
-                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none font-mono"
+                        className="w-full h-9 bg-slate-50/80 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-700/80 rounded-lg px-3 py-1.5 text-[13px] text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none font-mono transition-all"
                       />
                     </div>
 
                     <div>
-                      <label className="block font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
-                        Telefone *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={editForm.phone}
-                        placeholder="(11) 99999-9999"
-                        onChange={(e) => setEditForm({ ...editForm, phone: maskPhone(e.target.value) })}
-                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none font-mono"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                      <label className="block font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
-                        E-mail
-                      </label>
-                      <input
-                        type="email"
-                        value={editForm.email}
-                        onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
-                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
-                        Data de Nascimento
+                      <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
+                        Nascimento
                       </label>
                       <input
                         type="date"
                         value={editForm.birthdate ? editForm.birthdate.split('T')[0] : ''}
                         onChange={(e) => setEditForm({ ...editForm, birthdate: e.target.value })}
-                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none"
+                        className="w-full h-9 bg-slate-50/80 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-700/80 rounded-lg px-3 py-1.5 text-[13px] text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition-all"
                       />
                     </div>
-                  </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
+                      <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
                         Gênero
                       </label>
                       <CustomSelect
@@ -2069,14 +2108,44 @@ export default function PatientsListPage() {
                         options={[
                           { value: 'Feminino', label: 'Feminino' },
                           { value: 'Masculino', label: 'Masculino' },
-                          { value: 'Outro', label: 'Outro / Prefiro não informar' },
+                          { value: 'Outro', label: 'Outro' },
                         ]}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
+                        Telefone / WhatsApp <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={editForm.phone}
+                        placeholder="(11) 99999-9999"
+                        onChange={(e) => setEditForm({ ...editForm, phone: maskPhone(e.target.value) })}
+                        className="w-full h-9 bg-slate-50/80 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-700/80 rounded-lg px-3 py-1.5 text-[13px] text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none font-mono transition-all"
                       />
                     </div>
 
                     <div>
-                      <label className="block font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
-                        Fisioterapeuta Responsável
+                      <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
+                        E-mail
+                      </label>
+                      <input
+                        type="email"
+                        value={editForm.email}
+                        onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
+                        className="w-full h-9 bg-slate-50/80 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-700/80 rounded-lg px-3 py-1.5 text-[13px] text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition-all"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
+                        Fisioterapeuta responsável
                       </label>
                       <CustomSelect
                         value={editForm.userId}
@@ -2092,19 +2161,17 @@ export default function PatientsListPage() {
                         ]}
                       />
                     </div>
-                  </div>
 
-                  <div className="grid grid-cols-1 gap-3">
                     <div>
-                      <label className="block font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
-                        Avaliação Associada
+                      <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
+                        Avaliação associada
                       </label>
                       <CustomSelect
                         value={editForm.templateId}
                         onChange={(val) => setEditForm({ ...editForm, templateId: String(val) })}
-                        placeholder="Nenhuma Avaliação Vinculada"
+                        placeholder="Nenhuma avaliação vinculada"
                         options={[
-                          { value: '', label: 'Nenhuma Avaliação Vinculada' },
+                          { value: '', label: 'Nenhuma avaliação vinculada' },
                           ...templates.map((t) => ({
                             value: String(t.id),
                             label: t.title,
@@ -2115,29 +2182,30 @@ export default function PatientsListPage() {
                   </div>
 
                   <div>
-                    <label className="block font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
-                      Observações Clínicas
+                    <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
+                      Observações clínicas
                     </label>
                     <textarea
                       rows={3}
                       value={editForm.notes}
                       onChange={(e) => setEditForm({ ...editForm, notes: e.target.value })}
-                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none resize-none"
+                      className="w-full bg-slate-50/80 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-700/80 rounded-lg px-3 py-2 text-[13px] text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none resize-none transition-all"
                     />
                   </div>
 
-                  <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end space-x-3">
+                  <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2">
                     <button
                       type="button"
                       onClick={() => setEditModalOpen(false)}
-                      className="px-4 py-2 font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
+                      className="h-9 px-3.5 rounded-lg border border-slate-200 dark:border-slate-700 text-[13px] font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                     >
                       Cancelar
                     </button>
                     <button
                       type="submit"
-                      disabled={savingEdit}
-                      className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-semibold px-5 py-2.5 rounded-xl shadow-xs flex items-center space-x-1.5"
+                      disabled={savingEdit || !isEditFormValid}
+                      title={!isEditFormValid ? 'Preencha Nome, CPF (11 dígitos) e Telefone para salvar' : 'Salvar'}
+                      className="h-9 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-45 disabled:cursor-not-allowed text-white text-[13px] font-medium shadow-2xs flex items-center gap-1.5 transition-colors cursor-pointer"
                     >
                       {savingEdit ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
                       <span>Salvar</span>

@@ -3,6 +3,7 @@
 import React, { Suspense, useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { motion } from 'framer-motion';
 import { Activity, Lock, Mail, ArrowRight, AlertCircle, CheckCircle2, Loader2, Clock, Eye, EyeOff, Sparkles } from 'lucide-react';
 import { api } from '@/lib/api';
 import { useAuth } from '@/context/auth-context';
@@ -78,7 +79,12 @@ function LoginForm() {
 
   if (entering) {
     return (
-      <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl p-8 sm:p-10 space-y-6 text-center animate-in fade-in duration-500">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.97 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.25, ease: 'easeOut' }}
+        className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-8 sm:p-10 space-y-6 text-center"
+      >
         <div className="relative inline-flex items-center justify-center">
           <div className="absolute -inset-4 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-full blur-xl opacity-50 animate-pulse" />
           <div className="relative w-20 h-20 rounded-2xl bg-gradient-to-tr from-blue-600 to-cyan-500 shadow-2xl flex items-center justify-center">
@@ -107,7 +113,7 @@ function LoginForm() {
           <Loader2 className="w-4 h-4 animate-spin text-cyan-400" />
           <span>Acessando o sistema...</span>
         </div>
-      </div>
+      </motion.div>
     );
   }
 

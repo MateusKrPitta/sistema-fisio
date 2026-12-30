@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
+import { motion } from 'framer-motion';
 import { 
   Star, 
   CheckCircle2, 
@@ -273,12 +274,17 @@ export default function PublicSatisfactionSurveyPage() {
 
         {/* Submitted Success Screen */}
         {submitted ? (
-          <div className="bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-slate-100 text-center animate-in zoom-in-95 duration-300">
-            <div className="w-16 h-16 rounded-3xl bg-gradient-to-tr from-emerald-500 to-teal-500 text-white flex items-center justify-center mx-auto mb-5 shadow-lg shadow-emerald-500/20">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
+            className="bg-white rounded-2xl p-8 sm:p-10 shadow-xl border border-slate-100 text-center"
+          >
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-500 text-white flex items-center justify-center mx-auto mb-5 shadow-lg shadow-emerald-500/20">
               <CheckCircle2 className="w-9 h-9" />
             </div>
 
-            <h2 className="text-xl sm:text-2xl font-black text-slate-900 mb-2">
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-2">
               Muito obrigado pelo seu feedback! 🌟
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 leading-relaxed max-w-md mx-auto mb-6">
@@ -289,7 +295,7 @@ export default function PublicSatisfactionSurveyPage() {
               <Heart className="w-4 h-4 text-rose-500 fill-rose-500" />
               <span>Cuidando da sua saúde e bem-estar todos os dias.</span>
             </div>
-          </div>
+          </motion.div>
         ) : (
           /* Main Survey Form */
           <form onSubmit={handleSubmit} className="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-100 space-y-8">

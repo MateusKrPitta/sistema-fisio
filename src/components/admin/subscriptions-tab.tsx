@@ -212,12 +212,13 @@ export function SubscriptionsTab({ companies }: { companies: CompanyOption[] }) 
     if (!inv.pixQrCode && inv.status !== 'paid') {
       setPixLoading(true);
       try {
-        const res = await api.post(`/subscription-invoices/${inv.id}/pix`, {});
-        const updated = res.data?.invoice || inv;
+        const res: any = await api.post(`/subscription-invoices/${inv.id}/pix`, {});
+        const body = res?.data || res;
+        const updated = body?.invoice || inv;
         setActivePixInvoice({
           ...updated,
-          pixQrCode: res.data?.pixData?.pixQrCode || updated.pixQrCode,
-          pixQrCodeBase64: res.data?.pixData?.pixQrCodeBase64 || updated.pixQrCodeBase64,
+          pixQrCode: body?.pixData?.pixQrCode || body?.pixData?.qrCode || updated.pixQrCode,
+          pixQrCodeBase64: body?.pixData?.pixQrCodeBase64 || body?.pixData?.qrCodeBase64 || updated.pixQrCodeBase64,
         });
         fetchInvoices();
       } catch (err: any) {
@@ -642,12 +643,12 @@ export function SubscriptionsTab({ companies }: { companies: CompanyOption[] }) 
       {/* Modal: Nova Cobrança Manual */}
       <AnimatePresence>
         {modalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh]"
+              className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-lg overflow-clip flex flex-col max-h-[90vh]"
             >
               <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                 <h3 className="text-base font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
@@ -760,8 +761,9 @@ export function SubscriptionsTab({ companies }: { companies: CompanyOption[] }) 
                   </button>
                   <button
                     type="submit"
-                    disabled={savingInvoice}
-                    className="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-500 text-white px-5 py-2 rounded-xl text-xs font-bold shadow-md shadow-blue-500/20 disabled:opacity-50 cursor-pointer"
+                    disabled={savingInvoice || !selectedCompanyId || !invoiceTitle.trim() || !(Number(invoiceAmount) > 0) || !invoiceDueDate}
+                    title={!selectedCompanyId || !invoiceTitle.trim() || !(Number(invoiceAmount) > 0) || !invoiceDueDate ? 'Selecione a clínica e preencha título, valor e vencimento' : undefined}
+                    className="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-500 text-white px-5 py-2 rounded-xl text-xs font-bold shadow-md shadow-blue-500/20 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-all"
                   >
                     {savingInvoice ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
                     <span>Gerar Cobrança</span>
@@ -776,12 +778,12 @@ export function SubscriptionsTab({ companies }: { companies: CompanyOption[] }) 
       {/* Modal: PIX QR Code & Copia e Cola */}
       <AnimatePresence>
         {pixModalOpen && activePixInvoice && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-md overflow-hidden flex flex-col p-6 space-y-5"
+              className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-md overflow-clip flex flex-col p-6 space-y-5"
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-2.5">

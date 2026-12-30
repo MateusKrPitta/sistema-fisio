@@ -5,7 +5,6 @@ import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { Header } from '@/components/header';
 import { api } from '@/lib/api';
 import {
-  ArrowLeft,
   Loader2,
   Save,
   Clock,
@@ -41,6 +40,7 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { useToast } from '@/components/toast-context';
 import { formatCurrency } from '@/components/currency-input';
+import { BackButton } from '@/components/back-button';
 
 const QUICK_CLINICAL_CHIPS = [
   'Paciente relata redução no quadro de dor.',
@@ -395,13 +395,7 @@ export default function NewEvolutionPage() {
       <main className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 pb-20 space-y-6 max-w-5xl mx-auto w-full">
         {/* Navigation & Action Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <button
-            onClick={() => router.back()}
-            className="inline-flex items-center space-x-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-2 rounded-xl text-xs font-semibold shadow-xs transition-colors cursor-pointer w-fit"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Voltar</span>
-          </button>
+          <BackButton onClick={() => router.back()} label="Voltar" />
 
           {previousEvolutions.length > 0 && (
             <div className="flex items-center space-x-2">
@@ -705,8 +699,9 @@ export default function NewEvolutionPage() {
                 <button
                   type="button"
                   onClick={handleSave}
-                  disabled={saving}
-                  className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white px-8 py-2.5 rounded-xl font-bold text-sm shadow-md transition-all cursor-pointer"
+                  disabled={saving || !recordDate || !startTime || (!evolutionNotes.replace(/<[^>]*>/g, '').trim() && images.length === 0)}
+                  title={!recordDate || !startTime || (!evolutionNotes.replace(/<[^>]*>/g, '').trim() && images.length === 0) ? 'Informe data, horário e uma anotação clínica ou foto' : undefined}
+                  className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-45 disabled:cursor-not-allowed text-white px-8 py-2.5 rounded-xl font-bold text-sm shadow-md transition-all cursor-pointer"
                 >
                   {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                   <span>{saving ? 'Salvando...' : 'Salvar'}</span>

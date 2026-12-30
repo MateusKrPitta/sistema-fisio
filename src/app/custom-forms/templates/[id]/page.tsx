@@ -9,11 +9,11 @@ import {
   Sparkles,
   Loader2,
   Eye,
-  X,
-  ArrowLeft
+  X
 } from 'lucide-react';
 import { useToast } from '@/components/toast-context';
 import { CustomModule } from '../../modules/page';
+import { BackButton } from '@/components/back-button';
 
 export interface FormTemplate {
   id: number | string;
@@ -166,13 +166,9 @@ export default function FormTemplateViewPage() {
       />
 
       <main className="flex-1 p-4 sm:p-6 md:p-8 pb-20 space-y-6 overflow-y-auto max-w-full">
-        <button
-          onClick={() => router.push('/avaliacoes/modelos')}
-          className="inline-flex items-center space-x-2 text-slate-500 hover:text-blue-600 text-sm font-semibold transition-colors mb-4"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Voltar para Lista de Avaliações</span>
-        </button>
+        <div className="w-full max-w-4xl mx-auto">
+          <BackButton href="/avaliacoes/modelos" label="Voltar para avaliações" />
+        </div>
 
         {loading ? (
           <div className="flex justify-center p-12">

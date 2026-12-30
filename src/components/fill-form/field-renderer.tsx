@@ -167,7 +167,7 @@ export function FieldRenderer({ field, value, onChange, index, allAnswers, onAns
             return (
               <label
                 key={optIdx}
-                className={`group flex items-center space-x-3 p-2.5 sm:p-3 rounded-xl border transition-all cursor-pointer ${activeBgClass}`}
+                className={`group relative flex items-center space-x-3 p-2.5 sm:p-3 rounded-xl border transition-all cursor-pointer ${activeBgClass}`}
               >
                 <input
                   type="radio"
@@ -204,7 +204,7 @@ export function FieldRenderer({ field, value, onChange, index, allAnswers, onAns
             return (
               <label
                 key={optIdx}
-                className={`group flex items-center space-x-3 p-2.5 rounded-xl border transition-all cursor-pointer text-xs ${
+                className={`group relative flex items-center space-x-3 p-2.5 rounded-xl border transition-all cursor-pointer text-xs ${
                   isSelected
                     ? 'bg-blue-50/80 dark:bg-blue-950/80 border-blue-500 text-blue-950 dark:text-blue-200 font-bold shadow-2xs'
                     : 'bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'

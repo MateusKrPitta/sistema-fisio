@@ -13,7 +13,6 @@ import {
   Calendar,
   User,
   PlusCircle,
-  ArrowLeft,
   CheckCircle2,
   FileSpreadsheet,
   Award,
@@ -26,6 +25,7 @@ import { motion } from 'framer-motion';
 import { useAuth } from '@/context/auth-context';
 import { ImageLightbox } from '@/components/image-lightbox';
 import { InteractivePainBodyMap } from '@/components/interactive-pain-body-map';
+import { BackButton } from '@/components/back-button';
 
 export default function PatientReportsPage() {
   const { user } = useAuth();
@@ -117,13 +117,7 @@ export default function PatientReportsPage() {
       <main className="flex-1 p-4 sm:p-6 md:p-8 pb-20 space-y-6 overflow-y-auto max-w-full print:p-0 print:bg-white">
         {/* Print & Action Bar */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 print:hidden">
-          <button
-            onClick={() => router.push(`/patients/${patientId}`)}
-            className="inline-flex items-center space-x-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-2.5 rounded-xl text-xs font-semibold shadow-xs transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Voltar ao Perfil do Paciente</span>
-          </button>
+          <BackButton href={`/pacientes/${patientId}`} label="Voltar ao perfil do paciente" />
 
           <div className="flex items-center gap-3">
             <button

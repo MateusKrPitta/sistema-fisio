@@ -1366,7 +1366,7 @@ export default function CustomModulesPage() {
         subtitle="Crie conjuntos de perguntas, escalas de dor e medições separadas para montar suas Avaliações"
       />
 
-      <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 overflow-y-auto max-w-7xl mx-auto w-full">
+      <main className="flex-1 p-4 sm:p-6 md:p-8 pb-20 space-y-6 overflow-y-auto w-full">
         {/* Header Bar & Search */}
         <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 w-full">
             {/* Search Input */}
@@ -1742,7 +1742,7 @@ export default function CustomModulesPage() {
                     <button
                       type="submit"
                       disabled={fields.length === 0 || !selectedPatientId}
-                      className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-semibold px-5 py-2.5 rounded-xl shadow-xs flex items-center space-x-1.5 cursor-pointer"
+                      className="bg-blue-600 hover:bg-blue-700 disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs font-semibold px-5 py-2.5 rounded-xl shadow-xs flex items-center space-x-1.5 cursor-pointer"
                     >
                       <Check className="w-4 h-4" />
                       <span>Salvar</span>
@@ -1773,7 +1773,7 @@ export default function CustomModulesPage() {
       {/* EVOLUTIONS SIDE MODAL */}
       <AnimatePresence>
         {evolutionsModalOpen && (
-          <div className="fixed inset-0 z-[60] flex justify-end bg-slate-950/40 backdrop-blur-sm">
+          <div className="fixed inset-0 z-60 flex justify-end bg-slate-950/40 backdrop-blur-[1px]">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -1967,12 +1967,12 @@ export default function CustomModulesPage() {
       {/* EDIT EVOLUTION MODAL */}
       <AnimatePresence>
         {editingEvolutionModalOpen && (
-          <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm overflow-y-auto">
+          <div className="fixed inset-0 z-70 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs overflow-y-auto">
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 w-full max-w-xl overflow-hidden my-8"
+              className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 w-full max-w-xl overflow-clip my-8"
             >
               {/* Header */}
               <div className="flex items-center justify-between p-5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/70">
@@ -2158,8 +2158,9 @@ export default function CustomModulesPage() {
                   </button>
                   <button
                     type="submit"
-                    disabled={savingEvolution}
-                    className="inline-flex items-center space-x-2 bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow-md shadow-emerald-600/20 transition-all cursor-pointer disabled:opacity-50"
+                    disabled={savingEvolution || !editDate || !editStartTime || !editEndTime || !editNotes.trim()}
+                    title={!editDate || !editStartTime || !editEndTime || !editNotes.trim() ? 'Preencha data, horários e as anotações clínicas' : undefined}
+                    className="inline-flex items-center space-x-2 bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow-md shadow-emerald-600/20 transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
                   >
                     {savingEvolution ? (
                       <Loader2 className="w-4 h-4 animate-spin" />

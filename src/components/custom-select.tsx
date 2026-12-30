@@ -110,12 +110,12 @@ export function CustomSelect({
 
   const sizeClasses =
     size === 'xs'
-      ? 'px-2.5 py-1 text-xs'
+      ? 'h-7 px-2.5 text-xs rounded-lg'
       : size === 'sm'
-      ? 'px-3 py-1.5 text-xs'
+      ? 'h-8 px-2.5 text-xs rounded-lg'
       : size === 'lg'
-      ? 'px-4 py-3 text-base'
-      : 'px-3.5 py-2.5 text-xs sm:text-sm';
+      ? 'h-11 px-3.5 text-sm rounded-xl'
+      : 'h-9 px-3 text-[13px] rounded-lg';
 
   return (
     <div ref={containerRef} className={`relative select-none ${className}`}>
@@ -124,7 +124,7 @@ export function CustomSelect({
         type="button"
         disabled={disabled}
         onClick={() => setIsOpen(!isOpen)}
-        className={`w-full bg-slate-50 dark:bg-slate-950 hover:bg-white dark:hover:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500 rounded-xl ${sizeClasses} flex items-center justify-between gap-2 text-left font-medium text-slate-800 dark:text-slate-100 shadow-2xs transition-all duration-200 ${
+        className={`w-full bg-slate-50/80 dark:bg-slate-950/90 hover:bg-white dark:hover:bg-slate-900 border border-slate-200 dark:border-slate-700/80 hover:border-slate-300 dark:hover:border-slate-600 ${sizeClasses} flex items-center justify-between gap-2 text-left font-medium text-slate-800 dark:text-slate-100 transition-all duration-150 ${
           isOpen ? 'ring-2 ring-blue-500/20 border-blue-500 bg-white dark:bg-slate-900' : ''
         } ${disabled ? 'opacity-50 cursor-not-allowed bg-slate-100 dark:bg-slate-800' : 'cursor-pointer'} ${triggerClassName}`}
       >
@@ -139,14 +139,14 @@ export function CustomSelect({
             <span className="shrink-0 text-blue-600 dark:text-cyan-400">{selectedOption.icon}</span>
           ) : null}
 
-          <span className="truncate font-semibold">
+          <span className="truncate font-medium">
             {selectedOption ? selectedOption.label : <span className="text-slate-400 font-normal">{placeholder}</span>}
           </span>
         </div>
 
         <ChevronDown
-          className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ${
-            isOpen ? 'rotate-180 text-blue-600' : ''
+          className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform duration-150 ${
+            isOpen ? 'rotate-180 text-blue-500' : ''
           }`}
         />
       </button>

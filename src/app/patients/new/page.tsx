@@ -6,29 +6,37 @@ import { Header } from '@/components/header';
 import { api } from '@/lib/api';
 import {
   User,
-  ArrowLeft,
+  Phone,
   Loader2,
   CheckCircle2,
   AlertCircle,
   Calendar,
   Sparkles,
-  ShieldCheck
+  ShieldCheck,
+  Clock,
 } from 'lucide-react';
 import Link from 'next/link';
 import { useToast } from '@/components/toast-context';
 import { useAuth } from '@/context/auth-context';
 import { CustomSelect } from '@/components/custom-select';
 import { CurrencyInput } from '@/components/currency-input';
+import { BackButton } from '@/components/back-button';
 
 const WEEKDAYS = [
-  { id: 1, label: 'Segunda' },
-  { id: 2, label: 'Terça' },
-  { id: 3, label: 'Quarta' },
-  { id: 4, label: 'Quinta' },
-  { id: 5, label: 'Sexta' },
-  { id: 6, label: 'Sábado' },
-  { id: 0, label: 'Domingo' },
+  { id: 1, label: 'Segunda', short: 'Seg' },
+  { id: 2, label: 'Terça', short: 'Ter' },
+  { id: 3, label: 'Quarta', short: 'Qua' },
+  { id: 4, label: 'Quinta', short: 'Qui' },
+  { id: 5, label: 'Sexta', short: 'Sex' },
+  { id: 6, label: 'Sábado', short: 'Sáb' },
+  { id: 0, label: 'Domingo', short: 'Dom' },
 ];
+
+const INPUT_CLASS =
+  'w-full h-9 bg-slate-50/80 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-700/80 hover:border-slate-300 dark:hover:border-slate-600 rounded-lg px-3 py-1.5 text-[13px] text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition-all';
+
+const LABEL_CLASS =
+  'block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5';
 
 function calculatePlanDetails(
   startDateStr: string,
@@ -213,9 +221,41 @@ export default function NewPatientPage() {
     }));
   };
 
+  const isCpfComplete = cpf.replace(/\D/g, '').length === 11;
+  const isPhoneComplete = phone.replace(/\D/g, '').length >= 10;
+  const isPlanValid =
+    !enableSchedulePlan ||
+    Boolean(startDate && endDate && calculatePlanDetails(startDate, endDate, selectedDays).totalSessions > 0);
+  const isFormValid =
+    fullName.trim().length > 0 &&
+    (therapists.length === 0 || Boolean(selectedTherapistId)) &&
+    isCpfComplete &&
+    Boolean(birthDate) &&
+    Boolean(gender) &&
+    isPhoneComplete &&
+    !isNaN(Number(sessionRate)) &&
+    Number(sessionRate) >= 0 &&
+    isPlanValid;
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+
+    if (!isFormValid) {
+      setError(
+        !fullName.trim()
+          ? 'Informe o nome completo do paciente.'
+          : !isCpfComplete
+          ? 'Informe um CPF válido com 11 dígitos.'
+          : !birthDate
+          ? 'Informe a data de nascimento.'
+          : !isPhoneComplete
+          ? 'Informe um telefone / WhatsApp válido com DDD.'
+          : 'Verifique os campos obrigatórios antes de salvar.'
+      );
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -314,424 +354,431 @@ export default function NewPatientPage() {
 
   return (
     <>
-      <Header title="Cadastrar Novo Paciente" subtitle="Preencha os dados do paciente e programe os horários de atendimento na agenda" />
+      <Header
+        title="Novo Paciente"
+        subtitle="Cadastre os dados cadastrais e, se desejar, programe as sessões na agenda"
+      />
 
-      <main className="flex-1 p-4 sm:p-6 md:p-8 space-y-6 overflow-y-auto max-w-4xl max-w-full">
-        <Link
-          href="/pacientes"
-          className="inline-flex items-center space-x-2 text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Voltar para Lista de Pacientes</span>
-        </Link>
-
-        {error && (
-          <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-4 flex items-center space-x-3 text-red-600 dark:text-red-400 text-sm">
-            <AlertCircle className="w-5 h-5 shrink-0" />
-            <span>{error}</span>
+      <main className="flex-1 p-4 sm:p-6 md:p-8 overflow-y-auto">
+        <div className="w-full space-y-4 pb-16">
+          <div className="flex items-center justify-between gap-3">
+            <BackButton href="/pacientes" label="Voltar para pacientes" />
+            <span className="text-[11px] text-slate-400 dark:text-slate-500">
+              Campos com <span className="text-red-500">*</span> são obrigatórios
+            </span>
           </div>
-        )}
 
-        <form onSubmit={handleSubmit} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 md:p-8 space-y-8">
-          {/* Section 1: Dados Pessoais */}
-          <div className="space-y-4">
-            <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base sm:text-lg border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center space-x-2">
-              <User className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-              <span>Dados Pessoais e Contato</span>
-            </h3>
+          {error && (
+            <div className="bg-red-500/10 border border-red-500/30 rounded-xl px-3.5 py-2.5 flex items-center gap-2.5 text-red-600 dark:text-red-400 text-xs font-medium">
+              <AlertCircle className="w-4 h-4 shrink-0" />
+              <span>{error}</span>
+            </div>
+          )}
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-              <div className="md:col-span-2">
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">
-                  Nome Completo do Paciente *
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  placeholder="Ex: Maria das Dores Silva"
-                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none transition-all"
-                />
-              </div>
-
-              {/* Fisioterapeuta Responsável */}
-              <div className="md:col-span-2">
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">
-                  Fisioterapeuta Responsável *
-                </label>
-                {therapists.length === 0 ? (
-                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400">
-                    {loadingTherapists ? 'Carregando profissionais da clínica...' : 'Nenhum profissional disponível.'}
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {/* Layout em 2 Colunas: Esquerda (Identificação + Contato) | Direita (Plano de Atendimento) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              {/* Coluna Esquerda: Identificação e Contato */}
+              <div className="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden divide-y divide-slate-100 dark:divide-slate-800/80">
+                {/* Identificação */}
+                <section className="p-4 sm:p-5 space-y-3.5">
+                  <div className="flex items-center gap-2">
+                    <div className="w-6 h-6 rounded-md bg-blue-50 dark:bg-blue-500/10 border border-blue-200/70 dark:border-blue-500/20 flex items-center justify-center text-blue-600 dark:text-cyan-400">
+                      <User className="w-3.5 h-3.5" />
+                    </div>
+                    <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                      Identificação
+                    </h3>
                   </div>
-                ) : (
-                  <CustomSelect
-                    value={selectedTherapistId}
-                    onChange={(val) => setSelectedTherapistId(Number(val))}
-                    options={therapists.map((t) => ({
-                      value: t.id,
-                      label: `${t.fullName || t.name || t.email}${t.crefito ? ` (CREFITO: ${t.crefito})` : ''} - ${t.role === 'clinic_admin' ? 'Administrador(a)' : 'Fisioterapeuta'}`,
-                    }))}
-                  />
-                )}
-                <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">
-                  O paciente será vinculado ao profissional selecionado e também ficará visível para a administração da clínica.
-                </p>
-              </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">
-                  CPF (com formatação) *
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={cpf}
-                  onChange={handleCpfChange}
-                  maxLength={14}
-                  placeholder="000.000.000-00"
-                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none transition-all font-mono"
-                />
-              </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                    <div className="sm:col-span-7">
+                      <label className={LABEL_CLASS}>
+                        Nome completo <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={fullName}
+                        onChange={(e) => setFullName(e.target.value)}
+                        placeholder="Ex: Maria das Dores Silva"
+                        className={INPUT_CLASS}
+                      />
+                    </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">
-                  Data de Nascimento *
-                </label>
-                <input
-                  type="date"
-                  required
-                  value={birthDate}
-                  onChange={(e) => setBirthDate(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none transition-all"
-                />
-              </div>
+                    <div className="sm:col-span-5">
+                      <label className={LABEL_CLASS}>
+                        Fisioterapeuta responsável <span className="text-red-500">*</span>
+                      </label>
+                      {therapists.length === 0 ? (
+                        <div className="h-9 px-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400 flex items-center">
+                          {loadingTherapists ? 'Carregando...' : 'Nenhum disponível'}
+                        </div>
+                      ) : (
+                        <CustomSelect
+                          value={selectedTherapistId}
+                          onChange={(val) => setSelectedTherapistId(Number(val))}
+                          options={therapists.map((t) => ({
+                            value: t.id,
+                            label: t.fullName || t.name || t.email,
+                            sublabel: `${t.crefito ? `CREFITO ${t.crefito} · ` : ''}${t.role === 'clinic_admin' ? 'Admin' : 'Fisioterapeuta'}`,
+                          }))}
+                        />
+                      )}
+                    </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">
-                  Gênero *
-                </label>
-                <CustomSelect
-                  value={gender}
-                  onChange={(val) => setGender(String(val))}
-                  options={[
-                    { value: 'Feminino', label: 'Feminino' },
-                    { value: 'Masculino', label: 'Masculino' },
-                    { value: 'Outro', label: 'Outro' },
-                  ]}
-                />
-              </div>
+                    <div className="sm:col-span-6">
+                      <label className={LABEL_CLASS}>
+                        CPF <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={cpf}
+                        onChange={handleCpfChange}
+                        maxLength={14}
+                        placeholder="000.000.000-00"
+                        className={`${INPUT_CLASS} font-mono`}
+                      />
+                    </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">
-                  Estado Civil
-                </label>
-                <CustomSelect
-                  value={maritalStatus}
-                  onChange={(val) => setMaritalStatus(String(val))}
-                  options={[
-                    { value: 'Solteiro(a)', label: 'Solteiro(a)' },
-                    { value: 'Casado(a)', label: 'Casado(a)' },
-                    { value: 'Divorciado(a)', label: 'Divorciado(a)' },
-                    { value: 'Viúvo(a)', label: 'Viúvo(a)' },
-                    { value: 'União Estável', label: 'União Estável' },
-                  ]}
-                />
-              </div>
+                    <div className="sm:col-span-6">
+                      <label className={LABEL_CLASS}>
+                        Data de nascimento <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="date"
+                        required
+                        value={birthDate}
+                        onChange={(e) => setBirthDate(e.target.value)}
+                        className={INPUT_CLASS}
+                      />
+                    </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">
-                  Telefone / WhatsApp *
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={phone}
-                  onChange={handlePhoneChange}
-                  maxLength={15}
-                  placeholder="(11) 99999-9999"
-                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none transition-all font-mono"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">
-                  Telefone de Emergência
-                </label>
-                <input
-                  type="text"
-                  value={emergencyContact}
-                  onChange={(e) => setEmergencyContact(formatPhone(e.target.value))}
-                  maxLength={15}
-                  placeholder="(11) 98888-8888"
-                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none transition-all font-mono"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">
-                  E-mail
-                </label>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="paciente@email.com"
-                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:outline-none transition-all"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">
-                  Valor por Sessão (R$) *
-                </label>
-                <CurrencyInput
-                  value={sessionRate}
-                  onChange={(val) => setSessionRate(val)}
-                  placeholder="R$ 150,00"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Section 3: NEW! Plano de Atendimento & Lançamento Recorrente na Agenda */}
-          <div className="bg-gradient-to-br from-blue-50/80 via-slate-50 to-indigo-50/50 dark:from-slate-800/70 dark:via-slate-900 dark:to-blue-950/30 border border-blue-200/80 dark:border-slate-700 rounded-2xl p-5 sm:p-6 space-y-5 shadow-2xs">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold shadow-md shadow-blue-500/20">
-                  <Calendar className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base sm:text-lg">
-                    Plano de Atendimento & Lançamento na Agenda
-                  </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Defina a quantidade de sessões e horários semanais para criar os agendamentos automaticamente
-                  </p>
-                </div>
-              </div>
-
-              {/* Toggle Switch */}
-              <label className="relative inline-flex items-center cursor-pointer shrink-0">
-                <input
-                  type="checkbox"
-                  checked={enableSchedulePlan}
-                  onChange={(e) => setEnableSchedulePlan(e.target.checked)}
-                  className="sr-only peer"
-                />
-                <div className="w-11 h-6 bg-slate-300 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-              </label>
-            </div>
-
-            {enableSchedulePlan && (() => {
-              const plan = calculatePlanDetails(startDate, endDate, selectedDays);
-              const formattedStartDate = startDate ? startDate.split('-').reverse().join('/') : '--/--/----';
-              const formattedEndDate = endDate ? endDate.split('-').reverse().join('/') : '--/--/----';
-
-              return (
-                <div className="space-y-5 pt-3 border-t border-blue-200/60 dark:border-slate-700 text-xs">
-                  {/* 3-Column Plan Inputs Grid */}
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    {/* 1. Quantidade por Semana (Select 1x a 7x) */}
-                    <div>
-                      <label className="block font-bold text-blue-900 dark:text-blue-300 uppercase tracking-wider mb-2 flex items-center justify-between">
-                        <span>Qtd. por Semana *</span>
-                        <span className="text-[10px] bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 px-1.5 py-0.2 rounded font-bold lowercase">até 7x/sem</span>
+                    <div className="sm:col-span-6">
+                      <label className={LABEL_CLASS}>
+                        Gênero <span className="text-red-500">*</span>
                       </label>
                       <CustomSelect
-                        value={plan.weeklyCount || 1}
-                        onChange={(val) => handleWeeklyCountChange(Number(val))}
-                        size="sm"
-                        options={[1, 2, 3, 4, 5, 6, 7].map((val) => ({
-                          value: val,
-                          label: `${val}x / semana (~${val * 4} atendimentos/mês)`,
-                        }))}
+                        value={gender}
+                        onChange={(val) => setGender(String(val))}
+                        options={[
+                          { value: 'Feminino', label: 'Feminino' },
+                          { value: 'Masculino', label: 'Masculino' },
+                          { value: 'Outro', label: 'Outro' },
+                        ]}
                       />
-                      <p className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold mt-1">~{plan.monthlyCount} atendimentos / mês</p>
                     </div>
 
-                    {/* 2. Data de Início do Tratamento */}
-                    <div>
-                      <label className="block font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-2">
-                        Data de Início *
+                    <div className="sm:col-span-6">
+                      <label className={LABEL_CLASS}>Estado civil</label>
+                      <CustomSelect
+                        value={maritalStatus}
+                        onChange={(val) => setMaritalStatus(String(val))}
+                        options={[
+                          { value: 'Solteiro(a)', label: 'Solteiro(a)' },
+                          { value: 'Casado(a)', label: 'Casado(a)' },
+                          { value: 'Divorciado(a)', label: 'Divorciado(a)' },
+                          { value: 'Viúvo(a)', label: 'Viúvo(a)' },
+                          { value: 'União Estável', label: 'União Estável' },
+                        ]}
+                      />
+                    </div>
+                  </div>
+                </section>
+
+                {/* Contato e Valor */}
+                <section className="p-4 sm:p-5 space-y-3.5">
+                  <div className="flex items-center gap-2">
+                    <div className="w-6 h-6 rounded-md bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/70 dark:border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+                      <Phone className="w-3.5 h-3.5" />
+                    </div>
+                    <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                      Contato e valor da sessão
+                    </h3>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                    <div className="sm:col-span-6">
+                      <label className={LABEL_CLASS}>
+                        WhatsApp / Telefone <span className="text-red-500">*</span>
                       </label>
                       <input
-                        type="date"
-                        required={enableSchedulePlan}
-                        value={startDate}
-                        onChange={(e) => setStartDate(e.target.value)}
-                        className="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-800 dark:text-slate-100 focus:border-blue-500 focus:outline-none"
+                        type="text"
+                        required
+                        value={phone}
+                        onChange={handlePhoneChange}
+                        maxLength={15}
+                        placeholder="(11) 99999-9999"
+                        className={`${INPUT_CLASS} font-mono`}
                       />
-                      <p className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold mt-1">Primeiro atendimento</p>
                     </div>
 
-                    {/* 3. Data Final do Tratamento */}
-                    <div>
-                      <label className="block font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-2">
-                        Data Final do Tratamento *
-                      </label>
+                    <div className="sm:col-span-6">
+                      <label className={LABEL_CLASS}>Telefone de emergência</label>
                       <input
-                        type="date"
-                        required={enableSchedulePlan}
-                        value={endDate}
-                        onChange={(e) => setEndDate(e.target.value)}
-                        className="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-900 dark:text-slate-100 focus:border-blue-500 focus:outline-none"
+                        type="text"
+                        value={emergencyContact}
+                        onChange={(e) => setEmergencyContact(formatPhone(e.target.value))}
+                        maxLength={15}
+                        placeholder="(11) 98888-8888"
+                        className={`${INPUT_CLASS} font-mono`}
                       />
-                      <p className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold mt-1">Período de agendamento</p>
+                    </div>
+
+                    <div className="sm:col-span-8">
+                      <label className={LABEL_CLASS}>E-mail</label>
+                      <input
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="paciente@email.com"
+                        className={INPUT_CLASS}
+                      />
+                    </div>
+
+                    <div className="sm:col-span-4">
+                      <label className={LABEL_CLASS}>
+                        Valor / sessão <span className="text-red-500">*</span>
+                      </label>
+                      <CurrencyInput
+                        value={sessionRate}
+                        onChange={(val) => setSessionRate(val)}
+                        placeholder="R$ 150,00"
+                      />
                     </div>
                   </div>
+                </section>
+              </div>
 
-                  {/* Summary Indicators Bar */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-white dark:bg-slate-900 p-4 rounded-xl border border-blue-200 dark:border-slate-700 shadow-sm text-xs">
-                    <div className="flex flex-col space-y-1.5 p-3 bg-blue-50/50 dark:bg-blue-950/40 rounded-xl border border-blue-100 dark:border-blue-900/60">
-                      <span className="text-slate-500 dark:text-slate-400 font-bold text-[10px] uppercase tracking-wider flex items-center space-x-1.5">
-                        <div className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></div>
-                        <span>Frequência Semanal</span>
-                      </span>
-                      <span className="font-extrabold text-blue-900 dark:text-blue-300 text-sm">
-                        {plan.weeklyCount} <span className="text-xs font-semibold text-blue-700/80 dark:text-blue-400/80">sessões/sem</span>
-                      </span>
+              {/* Coluna Direita: Plano de Atendimento Recorrente */}
+              <div
+                className={`lg:col-span-5 lg:sticky lg:top-4 rounded-2xl border shadow-xs overflow-hidden transition-colors ${
+                  enableSchedulePlan
+                    ? 'bg-white dark:bg-slate-900 border-blue-500/40 dark:border-blue-500/35'
+                    : 'bg-white dark:bg-slate-900 border-slate-200/90 dark:border-slate-800'
+                }`}
+              >
+                <div className="p-4 sm:p-5 space-y-4">
+                  {/* Cabeçalho do Plano */}
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div
+                        className={`w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${
+                          enableSchedulePlan
+                            ? 'bg-blue-600 border-blue-600 text-white'
+                            : 'bg-blue-50 dark:bg-blue-500/10 border-blue-200/70 dark:border-blue-500/20 text-blue-600 dark:text-cyan-400'
+                        }`}
+                      >
+                        <Calendar className="w-3.5 h-3.5" />
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100 leading-tight">
+                          Plano de atendimento
+                        </h3>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                          Lançamento recorrente na agenda
+                        </p>
+                      </div>
                     </div>
 
-                    <div className="flex flex-col space-y-1.5 p-3 bg-emerald-50/50 dark:bg-emerald-950/40 rounded-xl border border-emerald-100 dark:border-emerald-900/60">
-                      <span className="text-slate-500 dark:text-slate-400 font-bold text-[10px] uppercase tracking-wider flex items-center space-x-1.5">
-                        <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
-                        <span>Total no Período</span>
-                      </span>
-                      <span className="font-extrabold text-emerald-900 dark:text-emerald-300 text-sm">
-                        {plan.totalSessions} <span className="text-xs font-semibold text-emerald-700/80 dark:text-emerald-400/80">atendimentos</span>
-                      </span>
-                    </div>
-
-                    <div className="flex flex-col space-y-1.5 p-3 bg-slate-50/80 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700">
-                      <span className="text-slate-500 dark:text-slate-400 font-bold text-[10px] uppercase tracking-wider flex items-center space-x-1.5">
-                        <div className="w-2 h-2 rounded-full bg-slate-400"></div>
-                        <span>Duração Estimada</span>
-                      </span>
-                      <span className="font-extrabold text-slate-800 dark:text-slate-100 text-sm">
-                        ~{plan.durationWeeks} <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">semana(s)</span>
-                      </span>
-                    </div>
-                  </div>
-                  {/* Rule Banner */}
-                  <div className="bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/60 p-2.5 rounded-xl flex flex-wrap items-center justify-between gap-2 text-xs text-indigo-900 dark:text-indigo-200">
-                    <span className="font-medium flex items-center space-x-1">
-                      <span>📌</span>
-                      <span><strong>1ª Sessão:</strong> Avaliação Inicial | <strong>1º Atendimento do Mês:</strong> Reavaliação Mensal</span>
-                    </span>
-                    <span className="text-[10px] bg-indigo-100 dark:bg-indigo-900/70 text-indigo-800 dark:text-indigo-200 font-bold px-2 py-0.5 rounded-full uppercase">Regra do Sistema</span>
-                  </div>
-
-                  {/* Days of the Week & Time Selection */}
-                  <div className="space-y-3">
-                    <label className="block font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider">
-                      Dias da Semana & Horários Disponíveis *
+                    <label className="relative inline-flex items-center cursor-pointer shrink-0 mt-0.5">
+                      <input
+                        type="checkbox"
+                        checked={enableSchedulePlan}
+                        onChange={(e) => setEnableSchedulePlan(e.target.checked)}
+                        className="sr-only peer"
+                      />
+                      <div className="w-10 h-5 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-5 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600 dark:peer-checked:bg-blue-600" />
                     </label>
+                  </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-                      {WEEKDAYS.map((day) => {
-                        const dayConfig = selectedDays[day.id] || { enabled: false, startTime: '14:00', endTime: '15:00' };
-                        const isSelected = dayConfig.enabled;
-
-                        return (
-                          <div
-                            key={day.id}
-                            className={`p-3 rounded-xl border transition-all space-y-2 ${
-                              isSelected
-                                ? 'bg-white dark:bg-slate-900 border-blue-400 dark:border-blue-500 shadow-xs'
-                                : 'bg-white/60 dark:bg-slate-900/50 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400'
-                            }`}
-                          >
-                            <div
-                              onClick={() => toggleDaySelection(day.id)}
-                              className="flex items-center justify-between cursor-pointer select-none"
-                            >
-                              <span className={`font-bold text-xs ${isSelected ? 'text-blue-900 dark:text-blue-300' : 'text-slate-600 dark:text-slate-400'}`}>
-                                {day.label}
-                              </span>
-                              <input
-                                type="checkbox"
-                                checked={isSelected}
-                                onChange={() => {}}
-                                className="w-4 h-4 text-blue-600 rounded border-slate-300 dark:border-slate-600 focus:ring-blue-500 cursor-pointer"
-                              />
-                            </div>
-
-                            {isSelected && (
-                              <div className="grid grid-cols-2 gap-2 pt-1 border-t border-slate-100 dark:border-slate-800">
-                                <div>
-                                  <span className="text-[10px] text-slate-400 font-semibold uppercase">Início</span>
-                                  <input
-                                    type="time"
-                                    value={dayConfig.startTime}
-                                    onChange={(e) => updateDayTime(day.id, 'startTime', e.target.value)}
-                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-xs font-mono font-bold text-slate-800 dark:text-slate-100"
-                                  />
-                                </div>
-                                <div>
-                                  <span className="text-[10px] text-slate-400 font-semibold uppercase">Término</span>
-                                  <input
-                                    type="time"
-                                    value={dayConfig.endTime}
-                                    onChange={(e) => updateDayTime(day.id, 'endTime', e.target.value)}
-                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-xs font-mono font-bold text-slate-800 dark:text-slate-100"
-                                  />
-                                </div>
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })}
+                  {!enableSchedulePlan ? (
+                    <div className="rounded-xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-4 space-y-2.5">
+                      <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Opcional: ative para definir dias e horários fixos e gerar automaticamente todas as sessões do paciente na agenda.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setEnableSchedulePlan(true)}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-cyan-400 hover:text-blue-700 dark:hover:text-cyan-300 transition-colors cursor-pointer"
+                      >
+                        <Calendar className="w-3.5 h-3.5" />
+                        <span>Configurar plano agora</span>
+                      </button>
                     </div>
-                  </div>
+                  ) : (() => {
+                    const plan = calculatePlanDetails(startDate, endDate, selectedDays);
+                    const formattedStartDate = startDate ? startDate.split('-').reverse().join('/') : '--/--/----';
+                    const formattedEndDate = endDate ? endDate.split('-').reverse().join('/') : '--/--/----';
+                    const activeWeekdays = WEEKDAYS.filter((day) => selectedDays[day.id]?.enabled);
 
-                  {/* Summary Banner Preview */}
-                  <div className="bg-blue-600 text-white p-4 rounded-xl flex items-center space-x-3 shadow-sm">
-                    <Sparkles className="w-5 h-5 text-yellow-300 shrink-0" />
-                    <p className="text-xs leading-relaxed font-medium">
-                      Serão gerados <strong>{plan.totalSessions} atendimentos</strong> automaticamente na Agenda com frequência de{' '}
-                      <strong>{plan.weeklyCount}x/semana</strong> (~<strong>{plan.monthlyCount} atendimentos/mês</strong>) no período de{' '}
-                      <strong>{formattedStartDate}</strong> a <strong>{formattedEndDate}</strong>.
-                    </p>
-                  </div>
+                    return (
+                      <div className="space-y-3.5 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                        {/* Frequência */}
+                        <div>
+                          <label className={LABEL_CLASS}>
+                            Frequência semanal <span className="text-red-500">*</span>
+                          </label>
+                          <CustomSelect
+                            value={plan.weeklyCount || 1}
+                            onChange={(val) => handleWeeklyCountChange(Number(val))}
+                            options={[1, 2, 3, 4, 5, 6, 7].map((val) => ({
+                              value: val,
+                              label: `${val}x por semana (~${val * 4}/mês)`,
+                            }))}
+                          />
+                        </div>
+
+                        {/* Início e Término */}
+                        <div className="grid grid-cols-2 gap-3">
+                          <div>
+                            <label className={LABEL_CLASS}>
+                              Data de início <span className="text-red-500">*</span>
+                            </label>
+                            <input
+                              type="date"
+                              required={enableSchedulePlan}
+                              value={startDate}
+                              onChange={(e) => setStartDate(e.target.value)}
+                              className={INPUT_CLASS}
+                            />
+                          </div>
+
+                          <div>
+                            <label className={LABEL_CLASS}>
+                              Data final <span className="text-red-500">*</span>
+                            </label>
+                            <input
+                              type="date"
+                              required={enableSchedulePlan}
+                              value={endDate}
+                              onChange={(e) => setEndDate(e.target.value)}
+                              className={INPUT_CLASS}
+                            />
+                          </div>
+                        </div>
+
+                        {/* Dias da semana */}
+                        <div className="space-y-2">
+                          <label className="block text-xs font-medium text-slate-600 dark:text-slate-300">
+                            Dias e horários <span className="text-red-500">*</span>
+                          </label>
+
+                          <div className="grid grid-cols-7 gap-1">
+                            {WEEKDAYS.map((day) => {
+                              const isSelected = Boolean(selectedDays[day.id]?.enabled);
+                              return (
+                                <button
+                                  key={day.id}
+                                  type="button"
+                                  onClick={() => toggleDaySelection(day.id)}
+                                  className={`h-8 rounded-lg text-[11px] font-medium border transition-all cursor-pointer ${
+                                    isSelected
+                                      ? 'bg-blue-600 text-white border-blue-600 shadow-2xs'
+                                      : 'bg-slate-50/80 dark:bg-slate-950 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600'
+                                  }`}
+                                >
+                                  {day.short}
+                                </button>
+                              );
+                            })}
+                          </div>
+
+                          {activeWeekdays.length > 0 && (
+                            <div className="space-y-1.5 pt-1">
+                              {activeWeekdays.map((day) => {
+                                const dayConfig = selectedDays[day.id] || {
+                                  enabled: true,
+                                  startTime: '14:00',
+                                  endTime: '15:00',
+                                };
+                                return (
+                                  <div
+                                    key={day.id}
+                                    className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50/80 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800"
+                                  >
+                                    <span className="text-xs font-medium text-slate-700 dark:text-slate-200 flex items-center gap-1.5 shrink-0">
+                                      <Clock className="w-3 h-3 text-blue-500" />
+                                      {day.label}
+                                    </span>
+                                    <div className="flex items-center gap-1.5">
+                                      <input
+                                        type="time"
+                                        value={dayConfig.startTime}
+                                        onChange={(e) => updateDayTime(day.id, 'startTime', e.target.value)}
+                                        aria-label={`Início ${day.label}`}
+                                        className="h-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md px-1.5 text-xs font-mono text-slate-800 dark:text-slate-100 focus:border-blue-500 focus:outline-none"
+                                      />
+                                      <span className="text-[11px] text-slate-400">–</span>
+                                      <input
+                                        type="time"
+                                        value={dayConfig.endTime}
+                                        onChange={(e) => updateDayTime(day.id, 'endTime', e.target.value)}
+                                        aria-label={`Término ${day.label}`}
+                                        className="h-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md px-1.5 text-xs font-mono text-slate-800 dark:text-slate-100 focus:border-blue-500 focus:outline-none"
+                                      />
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </div>
+
+                        {/* Resumo compacto */}
+                        <div className="rounded-xl bg-blue-600/10 dark:bg-blue-500/10 border border-blue-500/20 px-3 py-2.5 space-y-1 text-xs text-blue-900 dark:text-blue-200">
+                          <div className="flex items-center gap-1.5 font-medium">
+                            <Sparkles className="w-3.5 h-3.5 text-blue-600 dark:text-cyan-400 shrink-0" />
+                            <span>
+                              <strong>{plan.totalSessions} sessões</strong> ({plan.weeklyCount}x/sem · ~{plan.durationWeeks} sem)
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-blue-800/80 dark:text-blue-300/80 pl-5">
+                            {formattedStartDate} a {formattedEndDate} · 1ª Avaliação / 1ª do mês Reavaliação
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })()}
                 </div>
-              );
-            })()}
-          </div>
+              </div>
+            </div>
 
-          {/* LGPD Compliance Notice */}
-          <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200/90 dark:border-slate-700 rounded-2xl p-4 flex items-start space-x-3 text-xs text-slate-600 dark:text-slate-300">
-            <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-            <p className="leading-relaxed">
-              <strong>Proteção de Dados (LGPD):</strong> Os dados cadastrais e clínicos registrados destinam-se exclusivamente à prestação de assistência fisioterapêutica e cumprimento de obrigação legal de guarda de prontuário (Resolução COFFITO nº 414/2012 e Lei nº 13.787/2018), com acesso restrito aos profissionais autorizados.
-            </p>
-          </div>
+            {/* Rodapé de Ações + LGPD */}
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs px-4 py-3 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <span>Dados protegidos pela LGPD e Resolução COFFITO nº 414/2012.</span>
+              </div>
 
-          {/* Form Actions */}
-          <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-3 sm:space-x-4">
-            <Link
-              href="/pacientes"
-              className="px-6 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-semibold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-center"
-            >
-              Cancelar
-            </Link>
+              <div className="flex items-center justify-end gap-2 shrink-0">
+                <Link
+                  href="/pacientes"
+                  className="h-9 px-4 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-medium text-[13px] hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors inline-flex items-center justify-center"
+                >
+                  Cancelar
+                </Link>
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2.5 rounded-xl text-sm shadow-sm flex items-center justify-center space-x-2 transition-all disabled:opacity-50"
-            >
-              {loading ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
-                <>
-                  <CheckCircle2 className="w-4 h-4" />
-                  <span>Salvar</span>
-                </>
-              )}
-            </button>
-          </div>
-        </form>
+                <button
+                  type="submit"
+                  disabled={loading || !isFormValid}
+                  title={!isFormValid ? 'Preencha todos os campos obrigatórios (incluindo CPF com 11 dígitos e telefone com DDD)' : 'Salvar paciente'}
+                  className="h-9 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-medium text-[13px] shadow-2xs inline-flex items-center justify-center gap-1.5 transition-all disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+                >
+                  {loading ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <>
+                      <CheckCircle2 className="w-4 h-4" />
+                      <span>Salvar paciente</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
       </main>
     </>
   );

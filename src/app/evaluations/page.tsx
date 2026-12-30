@@ -104,7 +104,7 @@ export default function AllEvaluationsPage() {
         subtitle="Histórico de escalas, diagnósticos e avaliações aplicadas aos pacientes"
       />
 
-      <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 overflow-y-auto max-w-7xl mx-auto w-full">
+      <main className="flex-1 p-4 sm:p-6 md:p-8 pb-20 space-y-6 overflow-y-auto w-full">
         {/* Action & Filter Bar */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
           <div data-tour="evaluations-search" className="relative w-full sm:w-80 md:w-96">
@@ -150,7 +150,7 @@ export default function AllEvaluationsPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[650px]">
                 <thead>
-                  <tr className="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 font-bold uppercase text-[10px] sm:text-xs tracking-wider">
+                  <tr className="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-300 font-bold uppercase text-[10px] sm:text-xs tracking-wider">
                     <th className="py-3.5 px-4">Paciente</th>
                     <th className="py-3.5 px-4">Modelo / Escalas</th>
                     <th className="py-3.5 px-4">Data</th>
@@ -171,10 +171,10 @@ export default function AllEvaluationsPage() {
                           </div>
                         </div>
                       </td>
-                      <td className="py-3.5 px-4 text-slate-600 dark:text-slate-300 font-medium">
+                      <td className="py-3.5 px-4 text-slate-600 dark:text-slate-200 font-medium">
                         <span className="line-clamp-1 text-xs">{item.templateTitle}</span>
                       </td>
-                      <td className="py-3.5 px-4 text-slate-500 dark:text-slate-400 text-xs whitespace-nowrap">
+                      <td className="py-3.5 px-4 text-slate-500 dark:text-slate-300 text-xs whitespace-nowrap font-mono">
                         {formatDate(item.recordDate)}
                       </td>
                       <td className="py-3.5 px-4">

@@ -10,7 +10,6 @@ import {
   Mail,
   Calendar,
   ClipboardCheck,
-  ArrowLeft,
   Activity,
   PlusCircle,
   FileText,
@@ -22,6 +21,7 @@ import {
 } from 'lucide-react';
 import { useToast } from '@/components/toast-context';
 import { formatCurrency } from '@/components/currency-input';
+import { BackButton } from '@/components/back-button';
 
 interface Evaluation {
   id: number | string;
@@ -117,14 +117,9 @@ export default function PatientDetailPage({ params }: { params: Promise<{ id: st
         subtitle={`Prontuário e Histórico de Avaliações (ID #${id})`}
       />
 
-      <main className="flex-1 p-4 sm:p-6 md:p-8 pb-20 space-y-6 overflow-y-auto max-w-5xl max-w-full">
-        <Link
-          href="/pacientes"
-          className="inline-flex items-center space-x-2 text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Voltar para Pacientes</span>
-        </Link>
+      <main className="flex-1 p-4 sm:p-6 md:p-8 pb-20 space-y-6 overflow-y-auto">
+        <div className="max-w-5xl mx-auto w-full space-y-6">
+        <BackButton href="/pacientes" label="Voltar para pacientes" />
 
         {/* Patient Profile Header Card */}
         <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 sm:gap-6">
@@ -341,6 +336,7 @@ export default function PatientDetailPage({ params }: { params: Promise<{ id: st
               ))}
             </div>
           )}
+        </div>
         </div>
       </main>
     </>
