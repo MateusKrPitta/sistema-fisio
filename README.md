@@ -24,22 +24,30 @@ O **`sistema-fisio`** é o frontend oficial do **FisMovie — Portal de Fisioter
 
 ## ✨ Funcionalidades
 
-- **📊 Dashboard Clínico**: Indicadores em tempo real e gráficos interativos com **Recharts**.
-- **👥 Gestão de Pacientes & Prontuário**: Cadastro completo, histórico clínico, aniversariantes e **mapa corporal** interativo.
-- **📅 Agenda & Evoluções**: Controle de atendimentos, registro de evoluções por sessão e acompanhamento contínuo do paciente.
+- **📊 Dashboard Clínico**: Indicadores em grade 2×2 responsiva, gráficos interativos com **Recharts**, evoluções pendentes com paginação e aniversariantes do mês.
+- **📱 Experiência Mobile-First & PWA**:
+  - **Barra de navegação inferior (`MobileBottomNav`)** na zona do polegar adaptada por perfil (`clinic_admin`, `physiotherapist`, `secretary`, `superadmin`) com suporte a `safe-area` (iOS/Android).
+  - Cabeçalho mobile limpo, cards responsivos dedicados em todas as tabelas (Financeiro, Folha, Evoluções, Pacientes e Equipe), modais sem corte lateral e proteção contra zoom automático no Safari.
+  - **PWA instalável** com Service Worker (`sw.js` v5), suporte offline e **notificações Push nativas na tela de bloqueio** (Android Chrome e iOS 16.4+ via Tela de Início).
+- **🔔 Central de Notificações & Novidades da Versão**:
+  - Sininho no cabeçalho com badge leve sob demanda, filtros por categoria/perfil e página completa paginada (`/notifications`).
+  - Ativação e teste rápido de **alertas na tela de bloqueio** (`PushToggleButton`) para lembretes 30 min antes da consulta, resumo matinal, assinaturas, NPS e pagamentos.
+  - Modal de **Novidades da Versão (`WhatsNewModal`)** exibido uma única vez para releases elegíveis.
+- **👥 Gestão de Pacientes & Prontuário**: Cadastro em 2 colunas (Identificação + Plano de Atendimento), edição completa em modal responsivo, histórico clínico, aniversariantes e **mapa corporal** interativo.
+- **📅 Agenda & Evoluções**:
+  - Visão **Dia** padrão no celular com **faixa semanal rápida clicável**, confirmação de presença pelo **WhatsApp em 1 toque** com mensagem personalizada da clínica, drawer lateral de detalhes/evolução e baixa/estorno rápido.
 - **📝 Avaliações & Fichas Dinâmicas**:
   - Criação de módulos personalizados e modelos de fichas técnicas.
-  - Suporte a escalas clínicas estruturadas (como **MoCA** com ilustrações, **TC6** e **TSL 1min**).
+  - Suporte a escalas clínicas estruturadas (como **MoCA**, **TC6**, **TSL 1min**, **NIHSS**, **PREP2**, **MRC** e **FPM**).
 - **✍️ Assinatura Digital & Pesquisa NPS (LGPD)**:
   - Páginas públicas seguras por token para assinatura digital de laudos (`/assinar/[token]`) e avaliação de satisfação (`/avaliacao/[token]`).
 - **📄 Relatórios com IA & Exportação em PDF**:
-  - Geração de relatórios clínicos e evolutivos assistidos por IA.
+  - Geração de relatórios clínicos e evolutivos assistidos por IA (com foco configurável e carregamento sob demanda via `next/dynamic`).
   - Download de laudos em **PDF** (`jsPDF` + `jspdf-autotable`) com identificação de **CREFITO** e assinatura digital.
-- **💰 Financeiro, Equipe & Assinaturas**:
-  - Fluxo financeiro da clínica, gestão de equipe com cotas por plano, painel de assinatura/faturas (PIX/Checkout) e painel administrativo (`superadmin`).
-- **🎨 Experiência do Usuário**:
-  - Tema claro/escuro (`next-themes`), animações fluidas (`framer-motion`), tour interativo e tutoriais contextuais por módulo.
-  - **PWA instalável** com Service Worker (`sw.js`) e tela dedicada para modo offline.
+- **💰 Financeiro, Paginação, Estorno & Equipe**:
+  - Fluxo financeiro paginado com **estorno de baixa** via modal de confirmação, folha de pagamento com cópia rápida de PIX, gestão de equipe com cotas por plano, painel de assinatura/faturas (PIX/Checkout) e painel `superadmin`.
+- **🎨 Design System Light + Dark**:
+  - Padronizado em [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md) com escala `slate` (WCAG AA), animações via `framer-motion`, `<CustomSelect />`, `<CurrencyInput />`, `<PaginationBar />` e `<BackButton />`.
 
 ---
 
@@ -50,8 +58,8 @@ O **`sistema-fisio`** é o frontend oficial do **FisMovie — Portal de Fisioter
 | **Framework & UI** | Next.js 15 (App Router), React 19, TypeScript 5 |
 | **Estilização & Animações** | Tailwind CSS 4, Framer Motion, Lucide React, `next-themes` |
 | **Gráficos & Documentos** | Recharts, jsPDF, jsPDF AutoTable |
-| **PWA** | Web App Manifest (`manifest.json`), Service Worker (`sw.js`) |
-| **Qualidade** | ESLint (`eslint-config-next`) |
+| **PWA & Push** | Web App Manifest (`manifest.ts` / `manifest.json`), Service Worker (`sw.js`), Web Push API (VAPID) |
+| **Qualidade** | TypeScript (`tsc --noEmit`), ESLint (`eslint-config-next`) |
 
 ---
 
@@ -63,12 +71,13 @@ sistema-fisio/
 │   ├── body-map/         # Recursos visuais do mapa corporal
 │   ├── icons/            # Ícones PWA e favicon
 │   ├── manifest.json     # Manifesto PWA
-│   └── sw.js             # Service Worker (suporte offline)
+│   └── sw.js             # Service Worker (offline + Web Push na tela de bloqueio)
 ├── src/
-│   ├── app/              # Páginas App Router (dashboard, pacientes, agenda, avaliações, financeiro, admin, etc.)
-│   ├── components/       # Componentes reutilizáveis, layout shell, PWA manager, tour e modais
+│   ├── app/              # Páginas App Router (dashboard, pacientes, agenda, notificações, financeiro, admin, etc.)
+│   ├── components/       # Componentes reutilizáveis (MobileBottomNav, Header, Sidebar, NotificationBell, PushToggleButton, PaginationBar, modais)
 │   ├── context/          # Contexto de autenticação e sessão
-│   └── lib/              # Cliente HTTP (api.ts) e utilitários
+│   └── lib/              # Cliente HTTP (api.ts), Web Push (web-push.ts), sanitização e máscaras
+├── DESIGN_SYSTEM.md      # Guia oficial de regras de UI, Light/Dark, formulários, modais e mobile
 ├── next.config.ts        # Rewrites e redirects para URLs amigáveis em português
 └── .npmrc                # Configuração legacy-peer-deps=true
 ```
@@ -88,7 +97,8 @@ O projeto configura rewrites amigáveis em português no [next.config.ts](./next
 | `/avaliacoes/modulos` | Módulos personalizados de avaliação |
 | `/avaliacoes/modelos` | Modelos de fichas técnicas |
 | `/relatorios` | Relatórios clínicos e laudos em PDF/IA |
-| `/financeiro` | Gestão financeira e folha da equipe |
+| `/financeiro` | Gestão financeira paginada, estorno de baixa e folha da equipe |
+| `/notificacoes` (`/notifications`) | Central de notificações e ativação de alertas Push |
 | `/aniversariantes` | Acompanhamento de aniversariantes |
 | `/equipe` | Gestão de profissionais e acessos |
 | `/assinatura` | Plano e faturas da clínica |
@@ -159,6 +169,12 @@ O projeto está pronto para deploy na **Vercel** (ou qualquer hospedagem compat�
 1. Importe o repositório `sistema-fisio` na Vercel.
 2. Configure a variável de ambiente `NEXT_PUBLIC_API_URL` apontando para a URL da sua `api-fisio`.
 3. Faça o deploy.
+
+---
+
+## 📚 Padrões de Interface
+
+Antes de criar ou alterar telas, formulários, tabelas ou modais, consulte o guia oficial [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md) (paleta Light/Dark, validação de obrigatoriedade, `overflow-clip`, `framer-motion` e ergonomia mobile/PWA).
 
 ---
 
