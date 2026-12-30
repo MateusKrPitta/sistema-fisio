@@ -62,7 +62,9 @@ export function PushToggleButton({ variant = 'compact' }: PushToggleButtonProps)
         if (res.ok) {
           setSubscribed(true);
           setPermission('granted');
-          toast.success('Notificações ativadas neste dispositivo!');
+          toast.success('Notificações na tela de bloqueio ativadas!');
+          // Dispara um aviso imediato para confirmar entrega na barra/tela de bloqueio do celular
+          sendTestWebPush().catch(() => {});
         } else {
           setPermission(typeof Notification !== 'undefined' ? Notification.permission : 'default');
           toast.error(res.error || 'Não foi possível ativar as notificações.');
@@ -121,7 +123,7 @@ export function PushToggleButton({ variant = 'compact' }: PushToggleButtonProps)
 
   if (variant === 'compact') {
     return (
-      <div className="px-4 py-2 border-t border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 flex items-center justify-between gap-2">
+      <div className="px-4 py-2.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           {subscribed ? (
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
@@ -130,25 +132,38 @@ export function PushToggleButton({ variant = 'compact' }: PushToggleButtonProps)
           )}
           <span className="text-[11px] font-medium text-slate-600 dark:text-slate-300 truncate">
             {subscribed
-              ? 'Alertas push ativos neste dispositivo'
+              ? 'Alertas na tela de bloqueio ativos'
               : permission === 'denied'
               ? 'Push bloqueado no navegador'
-              : 'Receber alertas no celular/dispositivo'}
+              : 'Alertas na tela de bloqueio'}
           </span>
         </div>
 
-        <button
-          type="button"
-          disabled={busy || permission === 'denied'}
-          onClick={handleToggle}
-          className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer shrink-0 disabled:opacity-45 disabled:cursor-not-allowed ${
-            subscribed
-              ? 'border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800'
-              : 'bg-blue-600 hover:bg-blue-700 text-white shadow-2xs'
-          }`}
-        >
-          {busy ? '...' : subscribed ? 'Desativar' : 'Ativar'}
-        </button>
+        <div className="flex items-center gap-1.5 shrink-0">
+          {subscribed && (
+            <button
+              type="button"
+              disabled={testing}
+              onClick={handleTest}
+              className="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-cyan-400 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+              title="Enviar notificação de teste para a tela de bloqueio"
+            >
+              {testing ? '...' : 'Testar'}
+            </button>
+          )}
+          <button
+            type="button"
+            disabled={busy || permission === 'denied'}
+            onClick={handleToggle}
+            className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer shrink-0 disabled:opacity-45 disabled:cursor-not-allowed ${
+              subscribed
+                ? 'border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800'
+                : 'bg-blue-600 hover:bg-blue-700 text-white shadow-2xs'
+            }`}
+          >
+            {busy ? '...' : subscribed ? 'Desativar' : 'Ativar'}
+          </button>
+        </div>
       </div>
     );
   }
@@ -168,15 +183,15 @@ export function PushToggleButton({ variant = 'compact' }: PushToggleButtonProps)
         <div className="min-w-0">
           <h3 className="text-[13px] sm:text-sm font-semibold text-slate-900 dark:text-slate-100">
             {subscribed
-              ? 'Notificações no celular / dispositivo ativadas'
-              : 'Ativar notificações neste celular ou computador'}
+              ? 'Notificações na tela de bloqueio ativadas'
+              : 'Ativar notificações na tela de bloqueio do celular'}
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             {subscribed
-              ? 'Você receberá avisos em tempo real mesmo com o FisMovie em segundo plano.'
+              ? 'Você receberá avisos de consultas próximas (30 min antes), resumo matinal, assinaturas e pagamentos mesmo com o celular bloqueado.'
               : permission === 'denied'
               ? 'A permissão está bloqueada nas configurações deste navegador.'
-              : 'Receba avisos instantâneos de assinaturas, pesquisas NPS, agendamentos e pagamentos.'}
+              : 'Receba avisos na tela de bloqueio 30 min antes dos atendimentos, resumo do dia, assinaturas e pagamentos.'}
           </p>
         </div>
       </div>

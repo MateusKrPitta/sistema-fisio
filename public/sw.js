@@ -1,5 +1,5 @@
-// Service Worker para FisMovie PWA (Lightweight, Safe & Web Push)
-const CACHE_NAME = 'fismovie-pwa-v4';
+// Service Worker para FisMovie PWA (Lightweight, Safe & Lock-Screen Web Push)
+const CACHE_NAME = 'fismovie-pwa-v5';
 const OFFLINE_URL = '/offline';
 
 const PRECACHE_ASSETS = [
@@ -73,7 +73,7 @@ self.addEventListener('fetch', (event) => {
   }
 });
 
-// Web Push: Exibe notificação nativa no celular/desktop mesmo em segundo plano
+// Web Push: Exibe notificação nativa na tela de bloqueio do celular/desktop mesmo com o app fechado
 self.addEventListener('push', (event) => {
   if (!event.data) return;
 
@@ -81,7 +81,8 @@ self.addEventListener('push', (event) => {
     title: 'FisMovie',
     body: 'Você recebeu uma nova notificação.',
     url: '/notifications',
-    tag: 'fismovie-general',
+    tag: 'fismovie-general-' + Date.now(),
+    timestamp: Date.now(),
   };
 
   try {
@@ -91,6 +92,7 @@ self.addEventListener('push', (event) => {
       body: parsed.body || payload.body,
       url: parsed.url || payload.url,
       tag: parsed.tag || payload.tag,
+      timestamp: parsed.timestamp || Date.now(),
     };
   } catch {
     try {
@@ -107,6 +109,9 @@ self.addEventListener('push', (event) => {
       badge: '/icons/icon-192x192.png',
       tag: payload.tag,
       renotify: true,
+      silent: false,
+      vibrate: [200, 100, 200],
+      timestamp: payload.timestamp,
       data: { url: payload.url },
     })
   );
