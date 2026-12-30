@@ -37,9 +37,9 @@ body {
   padding-top: env(safe-area-inset-top, 0px);
 }
 
-/* Prevent iOS Safari auto-zoom when focusing inputs < 16px on phones */
+/* Prevent iOS Safari auto-zoom when focusing text inputs < 16px on phones */
 @media (max-width: 639px) {
-  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="date"]):not([type="time"]),
   textarea {
     font-size: 16px;
   }

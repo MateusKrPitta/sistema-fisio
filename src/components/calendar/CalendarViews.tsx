@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { ChevronLeft, ChevronRight, ChevronDown, Clock, User, Users, CheckCircle2, FileText, LayoutGrid, List, AlertCircle, XCircle, HelpCircle, X, Eye } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ChevronDown, Clock, User, Users, CheckCircle2, FileText, LayoutGrid, List, AlertCircle, XCircle, HelpCircle, X, Eye, Send } from 'lucide-react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -189,6 +189,7 @@ interface CalendarViewsProps {
   onDateChange: (date: Date) => void;
   onEventClick: (event: CalendarEvent) => void;
   onEventReschedule?: (eventId: number | string, newDate: string, newTime: string) => Promise<void> | void;
+  getWhatsappUrl?: (event: CalendarEvent) => string | null;
 }
 
 export function CalendarViews({
@@ -198,6 +199,7 @@ export function CalendarViews({
   onDateChange,
   onEventClick,
   onEventReschedule,
+  getWhatsappUrl,
 }: CalendarViewsProps) {
   const [mounted, setMounted] = useState(false);
   const [clientNow, setClientNow] = useState<Date>(() => new Date());
@@ -772,11 +774,26 @@ export function CalendarViews({
             <div className="space-y-2.5 sm:space-y-3">
               {dayEvents.map((ev) => {
                 const statusStyle = getAppointmentStatusStyle(ev.status, ev.hasEvolution);
+                const statusLower = (ev.status || 'pendente').toLowerCase();
+                const isConfirmable =
+                  statusLower === 'pendente' ||
+                  statusLower === 'agendado' ||
+                  statusLower === 'confirmado' ||
+                  statusLower === 'presença confirmada';
+                const whatsappHref = isConfirmable && getWhatsappUrl ? getWhatsappUrl(ev) : null;
+
                 return (
-                  <button
+                  <div
                     key={ev.id}
-                    type="button"
+                    role="button"
+                    tabIndex={0}
                     onClick={() => onEventClick(ev)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        onEventClick(ev);
+                      }
+                    }}
                     className={`w-full text-left flex items-center gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-2xl border cursor-pointer transition-all active:scale-[0.99] sm:hover:-translate-y-0.5 sm:hover:shadow-md ${statusStyle.cardClass} ${statusStyle.barClass}`}
                   >
                     <div className="text-base sm:text-xl font-extrabold font-mono tabular-nums shrink-0 w-13 sm:w-16 text-center text-slate-900 dark:text-white">
@@ -802,11 +819,25 @@ export function CalendarViews({
                         </p>
                       )}
                     </div>
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                      {whatsappHref && (
+                        <a
+                          href={whatsappHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          title="Confirmar presença via WhatsApp"
+                          aria-label={`Confirmar atendimento de ${ev.patientName} via WhatsApp`}
+                          className="w-9 h-9 sm:w-auto sm:h-9 sm:px-3 inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs active:scale-95 transition-all"
+                        >
+                          <Send className="w-3.5 h-3.5 shrink-0" />
+                          <span className="hidden sm:inline">Confirmar</span>
+                        </a>
+                      )}
                       <span className={`hidden sm:block w-3 h-3 rounded-full shadow-xs ${statusStyle.dotClass}`} />
                       <ChevronRight className="w-4 h-4 text-slate-400 dark:text-slate-400 sm:hidden" />
                     </div>
-                  </button>
+                  </div>
                 );
               })}
             </div>

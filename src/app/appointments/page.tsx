@@ -206,23 +206,25 @@ const normalizeTime = (t?: string) => {
   return t;
 };
 
-const generateWhatsappConfirmationMessage = (app: Appointment) => {
+const generateWhatsappConfirmationMessage = (app: Appointment, clinicName?: string) => {
   const pName = app.patientName || 'Paciente';
   const dateInfo = getWeekdayLabel(app.date || '');
   const timeStr = app.time || '--:--';
   const serviceType = app.type || 'atendimento de fisioterapia';
+  const senderLabel = clinicName || 'FisMovie Fisioterapia';
 
   return `Olá ${pName}! 👋
 
-Aqui é da equipe FisMovie Fisioterapia. Gostaria de confirmar seu atendimento agendado para *${dateInfo.weekdayName} (${dateInfo.shortDate}) às ${timeStr} hrs* (${serviceType}).
+Aqui é da equipe ${senderLabel}. Gostaria de confirmar seu atendimento agendado para *${dateInfo.weekdayName} (${dateInfo.shortDate}) às ${timeStr} hrs* (${serviceType}).
 
 Por favor, responda com *SIM* para confirmar ou nos avise caso precise remarcar. Obrigado! 😊`;
 };
 
-const getWhatsappUrl = (app: Appointment) => {
+const getWhatsappUrl = (app: Appointment, clinicName?: string) => {
   if (!app.patientPhone) return '#';
   const cleanPhone = app.patientPhone.replace(/\D/g, '');
-  const message = generateWhatsappConfirmationMessage(app);
+  if (cleanPhone.length < 10) return '#';
+  const message = generateWhatsappConfirmationMessage(app, clinicName);
   return `https://wa.me/55${cleanPhone}?text=${encodeURIComponent(message)}`;
 };
 
@@ -1366,6 +1368,10 @@ export default function AppointmentsPage() {
               onDateChange={setCurrentDate}
               onEventClick={(ev: any) => openDetails(ev)}
               onEventReschedule={handleEventReschedule}
+              getWhatsappUrl={(ev) => {
+                const url = getWhatsappUrl(ev as Appointment, user?.company?.name);
+                return url && url !== '#' ? url : null;
+              }}
             />
           </div>
         )}

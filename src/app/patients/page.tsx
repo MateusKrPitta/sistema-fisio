@@ -1123,7 +1123,7 @@ export default function PatientsListPage() {
       {/* ========================================================================= */}
       <AnimatePresence>
         {detailsModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4 overflow-clip">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -1133,37 +1133,40 @@ export default function PatientsListPage() {
             />
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 15 }}
+              initial={{ opacity: 0, scale: 0.98, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="relative z-10 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 w-full max-w-4xl space-y-6 max-h-[92vh] overflow-y-auto"
+              exit={{ opacity: 0, scale: 0.98, y: 8 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
+              className="relative z-10 bg-white dark:bg-slate-900 rounded-none sm:rounded-2xl border-0 sm:border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-[100vw] sm:max-w-4xl min-w-0 h-full sm:h-auto max-h-[100dvh] sm:max-h-[92dvh] flex flex-col overflow-clip"
             >
               {/* Modal Header */}
-              <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
-                <div className="flex items-center space-x-3">
-                  <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-lg">
+              <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0 bg-white dark:bg-slate-900">
+                <div className="flex items-center space-x-3 min-w-0">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-cyan-400 flex items-center justify-center font-bold shrink-0">
                     <User className="w-5 h-5" />
                   </div>
-                  <div>
-                    <h3 className="font-bold text-slate-800 dark:text-slate-100 text-lg leading-tight">
+                  <div className="min-w-0">
+                    <h3 className="font-bold text-slate-800 dark:text-slate-100 text-sm sm:text-lg leading-tight truncate">
                       Prontuário & Edição do Paciente
                     </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Visualize e edite informações pessoais, financeiro e agenda diretamente aqui
+                    <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
+                      Edite informações pessoais, financeiro e agenda
                     </p>
                   </div>
                 </div>
 
                 <button
+                  type="button"
                   onClick={() => setDetailsModalOpen(false)}
-                  className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+                  aria-label="Fechar modal"
+                  className="w-10 h-10 sm:w-9 sm:h-9 inline-flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               {/* Modal Body */}
+              <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain p-4 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-5">
               {loadingDetails ? (
                 <div className="py-16 flex flex-col items-center justify-center space-y-3 text-slate-500">
                   <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
@@ -1205,23 +1208,23 @@ export default function PatientsListPage() {
                       onClick={handleSaveModalPatient}
                       disabled={savingDetails || !isModalPatientValid}
                       title={!isModalPatientValid ? 'Preencha Nome, CPF (11 dígitos) e Telefone para salvar' : 'Salvar alterações'}
-                      className="bg-emerald-600 hover:bg-emerald-700 disabled:opacity-45 disabled:cursor-not-allowed text-white px-4 py-2.5 rounded-xl font-bold text-xs shadow-md transition-all shrink-0 flex items-center space-x-2 cursor-pointer"
+                      className="w-full sm:w-auto min-h-[40px] sm:min-h-0 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-45 disabled:cursor-not-allowed text-white px-4 py-2 rounded-xl font-bold text-xs shadow-md transition-all shrink-0 flex items-center justify-center space-x-2 cursor-pointer"
                     >
                       {savingDetails ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
                       ) : (
                         <Save className="w-4 h-4" />
                       )}
-                      <span>Salvar</span>
+                      <span>Salvar alterações</span>
                     </button>
                   </div>
 
                   {/* Concise Navigation Tabs Bar */}
                   <div className="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl grid grid-cols-3 gap-1 border border-slate-200 dark:border-slate-700">
                     {[
-                      { id: 'personal', label: 'Dados Pessoais', icon: User },
-                      { id: 'financial', label: 'Financeiro', icon: DollarSign },
-                      { id: 'appointments', label: 'Agenda', icon: Calendar },
+                      { id: 'personal', label: 'Dados Pessoais', shortLabel: 'Pessoais', icon: User },
+                      { id: 'financial', label: 'Financeiro', shortLabel: 'Financeiro', icon: DollarSign },
+                      { id: 'appointments', label: 'Agenda', shortLabel: 'Agenda', icon: Calendar },
                     ].map((tab) => {
                       const Icon = tab.icon;
                       const isActive = detailsTab === tab.id;
@@ -1230,14 +1233,15 @@ export default function PatientsListPage() {
                           key={tab.id}
                           type="button"
                           onClick={() => setDetailsTab(tab.id as any)}
-                          className={`px-3 py-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center space-x-1.5 cursor-pointer whitespace-nowrap ${
+                          className={`min-h-[38px] px-2 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center space-x-1.5 cursor-pointer whitespace-nowrap ${
                             isActive
                               ? 'bg-blue-600 text-white shadow-xs'
                               : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-700/60'
                           }`}
                         >
                           <Icon className="w-4 h-4 shrink-0" />
-                          <span>{tab.label}</span>
+                          <span className="sm:hidden">{tab.shortLabel}</span>
+                          <span className="hidden sm:inline">{tab.label}</span>
                         </button>
                       );
                     })}
@@ -2020,6 +2024,7 @@ export default function PatientsListPage() {
                   </button>
                 </div>
               )}
+              </div>
             </motion.div>
           </div>
         )}

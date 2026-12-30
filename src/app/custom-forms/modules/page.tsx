@@ -1402,39 +1402,41 @@ export default function CustomModulesPage() {
             <p className="text-xs sm:text-sm text-slate-400 max-w-sm mx-auto">Tente alterar o termo de busca ou crie uma nova avaliação para um paciente.</p>
           </div>
         ) : (
-          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden flex flex-col">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-clip flex flex-col">
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse whitespace-nowrap text-xs sm:text-sm">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
                 <thead>
-                  <tr className="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-[10px] sm:text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold">
-                    <th className="py-3.5 px-6">Nome do Paciente</th>
-                    <th className="py-3.5 px-6 text-right">Ações</th>
+                  <tr className="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-[10px] sm:text-xs uppercase tracking-wider text-slate-500 dark:text-slate-300 font-bold">
+                    <th className="py-3.5 px-4 sm:px-6">Nome do Paciente</th>
+                    <th className="py-3.5 px-4 sm:px-6 text-right">Ações</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {paginatedPatients.map((patient) => (
                     <tr key={patient.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition-colors">
-                      <td className="py-3.5 px-6">
-                        <p className="font-bold text-slate-800 dark:text-slate-100 truncate max-w-[200px] sm:max-w-xs">{patient.fullName || patient.name}</p>
+                      <td className="py-3.5 px-4 sm:px-6 min-w-0">
+                        <p className="font-bold text-slate-800 dark:text-slate-100 truncate max-w-[180px] sm:max-w-xs">{patient.fullName || patient.name}</p>
                       </td>
-                      <td className="py-3.5 px-6">
-                        <div className="flex items-center justify-end space-x-2">
+                      <td className="py-3.5 px-4 sm:px-6 shrink-0">
+                        <div className="flex items-center justify-end space-x-1.5 sm:space-x-2">
                           <button
                             type="button"
                             onClick={() => {
                               setFillingPatient(patient);
                               setShowFillModal(true);
                             }}
-                            className="p-2 text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-xl hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1.5 h-9 px-2.5 sm:px-3 text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 border border-emerald-200/80 dark:border-emerald-800/70 rounded-lg text-xs font-semibold transition-colors cursor-pointer active:scale-95"
                             title="Preencher Avaliação"
                           >
-                            <ClipboardCheck className="w-5 h-5" />
+                            <ClipboardCheck className="w-4 h-4 shrink-0" />
+                            <span>Avaliar</span>
                           </button>
 
                           <button
                             type="button"
                             onClick={() => handleDeleteModule(patient)}
-                            className="p-2 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
+                            aria-label="Excluir Avaliação"
+                            className="w-9 h-9 inline-flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer active:scale-95"
                             title="Excluir Avaliação"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -1477,7 +1479,7 @@ export default function CustomModulesPage() {
         {/* Modal Construtor de Escala & Testes */}
         <AnimatePresence>
           {showModal && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4 overflow-clip">
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -1487,11 +1489,11 @@ export default function CustomModulesPage() {
               />
 
               <motion.div
-                initial={{ opacity: 0, scale: 0.95, y: 15 }}
+                initial={{ opacity: 0, scale: 0.98, y: 8 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95, y: 10 }}
-                transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-                className="relative z-10 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-6 w-full max-w-3xl space-y-5 max-h-[92vh] overflow-y-auto"
+                exit={{ opacity: 0, scale: 0.98, y: 8 }}
+                transition={{ duration: 0.18, ease: 'easeOut' }}
+                className="relative z-10 bg-white dark:bg-slate-900 rounded-none sm:rounded-2xl border-0 sm:border border-slate-200 dark:border-slate-800 shadow-2xl p-4 sm:p-6 w-full max-w-[100vw] sm:max-w-3xl min-w-0 space-y-5 max-h-[100dvh] sm:max-h-[92dvh] overflow-y-auto overflow-x-hidden"
               >
                 <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                   <div>

@@ -468,7 +468,7 @@ export function EvolutionReportModal({
         initial={{ opacity: 0, scale: 0.98, y: 6 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.18, ease: 'easeOut' }}
-        className={`bg-white dark:bg-slate-900 rounded-none sm:rounded-2xl border-0 sm:border border-slate-200/80 dark:border-slate-800 shadow-2xl w-full max-w-5xl max-h-screen sm:max-h-[92dvh] ${
+        className={`bg-white dark:bg-slate-900 rounded-none sm:rounded-2xl border-0 sm:border border-slate-200/80 dark:border-slate-800 shadow-2xl w-full max-w-[100vw] sm:max-w-5xl min-w-0 max-h-[100dvh] sm:max-h-[92dvh] ${
           hasGenerated ? 'h-full sm:h-[92dvh]' : 'h-auto'
         } flex flex-col overflow-clip my-auto`}
       >
@@ -506,9 +506,9 @@ export function EvolutionReportModal({
         </div>
 
         {/* MODAL BODY */}
-        <div className="p-6 overflow-y-auto space-y-6 flex-1 text-slate-800 dark:text-slate-200">
+        <div className="p-4 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] overflow-y-auto overflow-x-hidden space-y-4 sm:space-y-6 flex-1 min-w-0 text-slate-800 dark:text-slate-200">
           {/* 1. SELEÇÃO DE PACIENTE & CAMPO ÚNICO DE PERÍODO ENTRE DATAS */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 dark:bg-slate-950 p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 dark:bg-slate-950 p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 min-w-0">
             {/* Patient Selector */}
             <div className="space-y-1.5">
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
@@ -545,31 +545,31 @@ export function EvolutionReportModal({
             </div>
 
             {/* Single Period Field between dates */}
-            <div className="space-y-1.5">
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-indigo-500" />
-                <span>Período das Evoluções (Entre Datas)</span>
+            <div className="space-y-1.5 min-w-0">
+              <label className="text-xs font-medium text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                <Calendar className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+                <span>Período das evoluções (entre datas)</span>
               </label>
-              <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-1.5 sm:p-2 flex items-center gap-2 shadow-2xs">
-                <div className="flex-1 flex items-center gap-1.5 bg-slate-50 dark:bg-slate-900/60 px-2.5 py-1.5 rounded-lg border border-slate-200/60 dark:border-slate-750">
-                  <span className="text-[11px] font-bold text-slate-400">De:</span>
+              <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2 flex flex-col sm:flex-row sm:items-center gap-2 shadow-2xs min-w-0">
+                <div className="flex-1 min-w-0 flex items-center gap-2 bg-slate-50 dark:bg-slate-900/60 px-2.5 h-9 rounded-lg border border-slate-200/70 dark:border-slate-700/80">
+                  <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 shrink-0">De:</span>
                   <input
                     type="date"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
-                    className="w-full bg-transparent text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none cursor-pointer"
+                    className="w-full min-w-0 bg-transparent text-[13px] font-mono font-semibold text-slate-800 dark:text-slate-100 focus:outline-none cursor-pointer"
                   />
                 </div>
 
-                <span className="text-slate-400 font-bold text-xs">até</span>
+                <span className="hidden sm:inline text-slate-400 font-semibold text-xs shrink-0">até</span>
 
-                <div className="flex-1 flex items-center gap-1.5 bg-slate-50 dark:bg-slate-900/60 px-2.5 py-1.5 rounded-lg border border-slate-200/60 dark:border-slate-750">
-                  <span className="text-[11px] font-bold text-slate-400">Até:</span>
+                <div className="flex-1 min-w-0 flex items-center gap-2 bg-slate-50 dark:bg-slate-900/60 px-2.5 h-9 rounded-lg border border-slate-200/70 dark:border-slate-700/80">
+                  <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 shrink-0">Até:</span>
                   <input
                     type="date"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
-                    className="w-full bg-transparent text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none cursor-pointer"
+                    className="w-full min-w-0 bg-transparent text-[13px] font-mono font-semibold text-slate-800 dark:text-slate-100 focus:outline-none cursor-pointer"
                   />
                 </div>
               </div>
@@ -577,45 +577,45 @@ export function EvolutionReportModal({
           </div>
 
           {/* 2. IDENTIFICAÇÃO DA FISIOTERAPEUTA RESPONSÁVEL E CREFITO */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 dark:bg-slate-950 p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800">
-            <div className="space-y-1.5">
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
-                <User className="w-3.5 h-3.5 text-indigo-500" />
-                <span>Fisioterapeuta Responsável</span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 bg-slate-50 dark:bg-slate-950 p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 min-w-0">
+            <div className="space-y-1.5 min-w-0">
+              <label className="text-xs font-medium text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                <User className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+                <span>Fisioterapeuta responsável</span>
               </label>
               <input
                 type="text"
                 value={professionalName}
                 onChange={(e) => setProfessionalName(e.target.value)}
                 placeholder="Ex: Dra. Milene Salmazo"
-                className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 shadow-2xs"
+                className="w-full h-9 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-[13px] font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 shadow-2xs"
               />
             </div>
-            <div className="space-y-1.5">
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
-                <FileText className="w-3.5 h-3.5 text-indigo-500" />
-                <span>Nº CREFITO / Registro Profissional</span>
+            <div className="space-y-1.5 min-w-0">
+              <label className="text-xs font-medium text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                <FileText className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+                <span>Nº CREFITO / Registro profissional</span>
               </label>
               <input
                 type="text"
                 value={professionalCrefito}
                 onChange={(e) => setProfessionalCrefito(e.target.value)}
                 placeholder="Ex: 123456-F"
-                className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 shadow-2xs"
+                className="w-full h-9 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-[13px] font-mono font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 shadow-2xs"
               />
             </div>
           </div>
 
           {/* 3. TOM DA IA E BOTÃO DE GERAÇÃO */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/40">
-            <div className="flex items-center space-x-2">
-              <span className="text-xs font-bold text-slate-700 dark:text-slate-300">Foco do Laudo:</span>
-              <div className="flex bg-white dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 p-3.5 sm:p-4 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/40 min-w-0">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 min-w-0">
+              <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 shrink-0">Foco do laudo:</span>
+              <div className="grid grid-cols-3 sm:flex bg-white dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 text-[11px] sm:text-xs gap-1">
                 <button
                   type="button"
                   onClick={() => setTone('clinical')}
-                  className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
-                    tone === 'clinical' ? 'bg-indigo-600 text-white shadow-2xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
+                  className={`px-2 sm:px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer text-center leading-tight ${
+                    tone === 'clinical' ? 'bg-indigo-600 text-white shadow-2xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   Técnico / Prontuário
@@ -623,8 +623,8 @@ export function EvolutionReportModal({
                 <button
                   type="button"
                   onClick={() => setTone('patient_friendly')}
-                  className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
-                    tone === 'patient_friendly' ? 'bg-rose-600 text-white shadow-2xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
+                  className={`px-2 sm:px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer text-center leading-tight ${
+                    tone === 'patient_friendly' ? 'bg-rose-600 text-white shadow-2xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   Paciente e Família
@@ -632,8 +632,8 @@ export function EvolutionReportModal({
                 <button
                   type="button"
                   onClick={() => setTone('goals')}
-                  className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
-                    tone === 'goals' ? 'bg-amber-600 text-white shadow-2xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
+                  className={`px-2 sm:px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer text-center leading-tight ${
+                    tone === 'goals' ? 'bg-amber-600 text-white shadow-2xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   Metas e Condutas
@@ -645,7 +645,7 @@ export function EvolutionReportModal({
               type="button"
               onClick={fetchEvolutionsAndGenerate}
               disabled={loadingAi || !selectedPatient}
-              className="inline-flex items-center justify-center space-x-2 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 disabled:opacity-50 text-white px-6 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer hover:shadow-lg"
+              className="w-full lg:w-auto inline-flex items-center justify-center space-x-2 min-h-[42px] sm:min-h-[38px] bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 disabled:opacity-45 disabled:cursor-not-allowed text-white px-5 py-2 rounded-xl font-semibold text-[13px] shadow-sm transition-all cursor-pointer shrink-0"
             >
               {loadingAi ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
               <span>{hasGenerated ? 'Atualizar Análise IA' : 'Gerar Relatório com IA'}</span>

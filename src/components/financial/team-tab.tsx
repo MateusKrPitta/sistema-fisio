@@ -417,44 +417,44 @@ export function TeamTab({ companyIdFilter = null }: TeamTabProps) {
       )}
 
       {/* KPI Cards */}
-      <div data-tour="team-stats" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-          <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
-            <Users className="w-6 h-6" />
+      <div data-tour="team-stats" className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+        <div className="bg-white dark:bg-slate-900 p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center space-x-3 sm:space-x-4 min-w-0">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+            <Users className="w-5 h-5 sm:w-6 sm:h-6" />
           </div>
-          <div>
-            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total da Equipe</p>
-            <h3 className="text-2xl font-bold text-slate-800 dark:text-slate-100">{members.length}</h3>
-          </div>
-        </div>
-
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-          <div className="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-            <Activity className="w-6 h-6" />
-          </div>
-          <div>
-            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Fisioterapeutas</p>
-            <h3 className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">{totalPhysios}</h3>
+          <div className="min-w-0">
+            <p className="text-[10px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Equipe</p>
+            <h3 className="text-xl sm:text-2xl font-extrabold font-mono tabular-nums text-slate-800 dark:text-slate-100">{members.length}</h3>
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-          <div className="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-            <UserCheck className="w-6 h-6" />
+        <div className="bg-white dark:bg-slate-900 p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center space-x-3 sm:space-x-4 min-w-0">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+            <Activity className="w-5 h-5 sm:w-6 sm:h-6" />
           </div>
-          <div>
-            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Secretárias</p>
-            <h3 className="text-2xl font-bold text-amber-600 dark:text-amber-400">{totalSecretaries}</h3>
+          <div className="min-w-0">
+            <p className="text-[10px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Fisios</p>
+            <h3 className="text-xl sm:text-2xl font-extrabold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">{totalPhysios}</h3>
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center space-x-4">
-          <div className="w-12 h-12 rounded-xl bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
-            <ShieldCheck className="w-6 h-6" />
+        <div className="bg-white dark:bg-slate-900 p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center space-x-3 sm:space-x-4 min-w-0">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+            <UserCheck className="w-5 h-5 sm:w-6 sm:h-6" />
           </div>
-          <div>
-            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Gestores / Admins</p>
-            <h3 className="text-2xl font-bold text-purple-600 dark:text-purple-400">{totalAdmins}</h3>
+          <div className="min-w-0">
+            <p className="text-[10px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Secretárias</p>
+            <h3 className="text-xl sm:text-2xl font-extrabold font-mono tabular-nums text-amber-600 dark:text-amber-400">{totalSecretaries}</h3>
+          </div>
+        </div>
+
+        <div className="bg-white dark:bg-slate-900 p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center space-x-3 sm:space-x-4 min-w-0">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+            <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6" />
+          </div>
+          <div className="min-w-0">
+            <p className="text-[10px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Admins</p>
+            <h3 className="text-xl sm:text-2xl font-extrabold font-mono tabular-nums text-purple-600 dark:text-purple-400">{totalAdmins}</h3>
           </div>
         </div>
       </div>
@@ -534,8 +534,9 @@ export function TeamTab({ companyIdFilter = null }: TeamTabProps) {
           </button>
         </div>
       ) : (
-        <div data-tour="team-table" className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
-          <div className="overflow-x-auto">
+        <div data-tour="team-table" className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-clip">
+          {/* Desktop Table */}
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -707,6 +708,7 @@ export function TeamTab({ companyIdFilter = null }: TeamTabProps) {
 
                           {m.id !== user?.id && (
                             <button
+                              type="button"
                               onClick={() => handleDeleteMember(m.id, memberName)}
                               title="Remover Membro"
                               className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-rose-950/50 rounded-lg transition-colors cursor-pointer"
@@ -721,6 +723,102 @@ export function TeamTab({ companyIdFilter = null }: TeamTabProps) {
                 })}
               </tbody>
             </table>
+          </div>
+
+          {/* Mobile Team Cards View */}
+          <div className="md:hidden divide-y divide-slate-100 dark:divide-slate-800">
+            {paginatedMembers.map((m) => {
+              const memberName = m.fullName || (m as any).full_name || (m as any).name || m.email || 'Profissional';
+              const initial = (memberName || 'P').charAt(0).toUpperCase();
+              const cType = m.compensationType || (m.role === 'secretary' ? 'fixed' : m.role === 'clinic_admin' ? 'pro_labore' : 'per_session');
+              const bSalary = m.baseSalary !== null && m.baseSalary !== undefined ? Number(m.baseSalary) : 0;
+              const sRate = m.sessionRate !== null && m.sessionRate !== undefined ? Number(m.sessionRate) : 0;
+              const cPct = m.commissionPercentage !== null && m.commissionPercentage !== undefined ? Number(m.commissionPercentage) : 0;
+
+              const compSummary =
+                cType === 'fixed'
+                  ? bSalary > 0 ? `${formatCurrency(bSalary)}/mês` : 'Fixo a definir'
+                  : cType === 'pro_labore'
+                  ? bSalary > 0 ? `${formatCurrency(bSalary)} pró-labore` : 'Pró-labore a definir'
+                  : cType === 'per_session'
+                  ? sRate > 0 ? `${formatCurrency(sRate)}/sessão` : 'Sessão a definir'
+                  : cType === 'percentage'
+                  ? cPct > 0 ? `${cPct}%/sessão` : 'Comissão a definir'
+                  : `${formatCurrency(bSalary)} + ${sRate > 0 ? formatCurrency(sRate) : `${cPct}%`}`;
+
+              return (
+                <div key={m.id} className="p-4 space-y-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0 overflow-hidden">
+                        {m.avatarUrl || (m as any).avatar_url ? (
+                          <img src={m.avatarUrl || (m as any).avatar_url} alt={memberName} className="w-full h-full object-cover" />
+                        ) : (
+                          <div className="w-full h-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs">
+                            {initial}
+                          </div>
+                        )}
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-bold text-slate-900 dark:text-slate-100 text-sm truncate">{memberName}</p>
+                        <div className="flex flex-wrap items-center gap-1.5 mt-1">
+                          {getRoleBadge(m.role)}
+                          <span
+                            className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold ${
+                              m.active !== false
+                                ? 'bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800'
+                                : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700'
+                            }`}
+                          >
+                            {m.active !== false ? 'Ativo' : 'Bloqueado'}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-1 text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/50 rounded-xl p-2.5 border border-slate-100 dark:border-slate-800">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-slate-500 dark:text-slate-400">Remuneração:</span>
+                      <span className="font-semibold font-mono text-slate-900 dark:text-slate-100">{compSummary}</span>
+                    </div>
+                    {m.email && (
+                      <div className="flex items-center gap-1.5 text-[11px] truncate">
+                        <Mail className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                        <span className="truncate">{m.email}</span>
+                      </div>
+                    )}
+                    {(m.phone || m.crefito) && (
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                        {m.phone && <span>{m.phone}</span>}
+                        {m.crefito && <span>CREFITO {m.crefito}</span>}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-2 pt-0.5">
+                    <button
+                      type="button"
+                      onClick={() => handleOpenEditModal(m)}
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-cyan-400 border border-blue-200/70 dark:border-blue-800/70 text-xs font-semibold active:scale-[0.98] transition-all cursor-pointer"
+                    >
+                      <Edit3 className="w-3.5 h-3.5" />
+                      <span>Editar membro</span>
+                    </button>
+                    {m.id !== user?.id && (
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteMember(m.id, memberName)}
+                        aria-label="Remover membro"
+                        className="w-9 h-9 inline-flex items-center justify-center rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800/60 active:scale-95 transition-all cursor-pointer shrink-0"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
           </div>
 
           {/* Pagination Controls & Footer Summary */}
