@@ -395,13 +395,13 @@ export default function DashboardPage() {
                       const isConcluded = ['finalizado', 'concluido', 'concluído', 'atendido'].includes(statusLower);
 
                       return (
-                        <div key={app.id} className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 rounded-2xl p-4 flex flex-col space-y-3 shadow-xs">
-                          <div className="flex items-start justify-between gap-3">
-                            <div className="flex items-center space-x-3">
+                        <div key={app.id} className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 rounded-2xl p-3.5 sm:p-4 flex flex-col space-y-3 shadow-xs overflow-clip">
+                          <div className="flex items-start justify-between gap-2.5 min-w-0">
+                            <div className="flex items-center space-x-3 min-w-0 flex-1">
                               <div className="w-9 h-9 rounded-full bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-cyan-300 font-bold text-xs flex items-center justify-center shrink-0 border border-blue-200 dark:border-blue-800">
                                 {patientName.charAt(0).toUpperCase()}
                               </div>
-                              <div className="min-w-0">
+                              <div className="min-w-0 flex-1">
                                 <p className="font-bold text-sm text-slate-900 dark:text-slate-100 truncate">{patientName}</p>
                                 <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                                   {app.specialty || 'Atendimento Clínico'}
@@ -421,8 +421,8 @@ export default function DashboardPage() {
                           
                           <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-700/80">
                             <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-700 dark:text-slate-200 font-medium">
-                              <span className="bg-white dark:bg-slate-900 px-2 py-1 rounded-lg shadow-2xs border border-slate-200 dark:border-slate-700 font-semibold">{formattedDate}</span>
-                              {appTime && <span className="text-slate-400 dark:text-slate-500 font-normal">às {appTime}</span>}
+                              <span className="bg-white dark:bg-slate-900 px-2 py-1 rounded-lg shadow-2xs border border-slate-200 dark:border-slate-700 font-mono font-semibold">{formattedDate}</span>
+                              {appTime && <span className="text-slate-600 dark:text-slate-300 font-mono font-normal">às {appTime}</span>}
                               {isTodayApp && (
                                 <span className="px-2 py-0.5 text-[10px] font-extrabold bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 rounded-full border border-rose-200 dark:border-rose-900/50">
                                   Hoje
@@ -465,18 +465,22 @@ export default function DashboardPage() {
                   de <span className="font-bold text-slate-800 dark:text-slate-200">{pendingEvolutions.length}</span> atendimentos
                 </div>
 
-                <div className="flex items-center space-x-1.5">
+                <div className="flex items-center justify-between sm:justify-end w-full sm:w-auto space-x-1.5">
                   <button
                     type="button"
                     disabled={evolutionPage === 1}
                     onClick={() => setEvolutionPage(p => Math.max(1, p - 1))}
-                    className="inline-flex items-center px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer text-xs font-semibold shadow-2xs"
+                    className="inline-flex items-center h-9 sm:h-auto px-3 sm:px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer text-xs font-semibold shadow-2xs"
                   >
                     <ChevronLeft className="w-3.5 h-3.5 mr-1" />
                     Anterior
                   </button>
 
-                  <div className="flex items-center space-x-1">
+                  <span className="sm:hidden text-xs font-mono font-semibold tabular-nums text-slate-700 dark:text-slate-200 px-2">
+                    {evolutionPage} / {totalEvolutionPages}
+                  </span>
+
+                  <div className="hidden sm:flex items-center space-x-1">
                     {Array.from({ length: totalEvolutionPages }).map((_, idx) => {
                       const pageNum = idx + 1;
                       const isActive = pageNum === evolutionPage;
@@ -501,7 +505,7 @@ export default function DashboardPage() {
                     type="button"
                     disabled={evolutionPage === totalEvolutionPages}
                     onClick={() => setEvolutionPage(p => Math.min(totalEvolutionPages, p + 1))}
-                    className="inline-flex items-center px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer text-xs font-semibold shadow-2xs"
+                    className="inline-flex items-center h-9 sm:h-auto px-3 sm:px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer text-xs font-semibold shadow-2xs"
                   >
                     Próximo
                     <ChevronRight className="w-3.5 h-3.5 ml-1" />
