@@ -16,14 +16,25 @@ import {
   Sparkles,
   FileSpreadsheet,
 } from 'lucide-react';
+import dynamic from 'next/dynamic';
 import {
   PatientItem,
   EvaluationRecord,
   parseScaleGroupsFromRecords,
 } from '@/lib/clinical-report-engine';
-import { ClinicalReportModal } from '@/components/reports/clinical-report-modal';
-import { SatisfactionModal } from '@/components/reports/satisfaction-modal';
-import { EvolutionReportModal } from '@/components/reports/evolution-report-modal';
+
+const ClinicalReportModal = dynamic(
+  () => import('@/components/reports/clinical-report-modal').then((m) => m.ClinicalReportModal),
+  { ssr: false }
+);
+const SatisfactionModal = dynamic(
+  () => import('@/components/reports/satisfaction-modal').then((m) => m.SatisfactionModal),
+  { ssr: false }
+);
+const EvolutionReportModal = dynamic(
+  () => import('@/components/reports/evolution-report-modal').then((m) => m.EvolutionReportModal),
+  { ssr: false }
+);
 
 export default function ReportsPage() {
   const [patients, setPatients] = useState<PatientItem[]>([]);

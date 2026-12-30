@@ -56,6 +56,12 @@ import { useToast } from '@/components/toast-context';
 import { useAuth } from '@/context/auth-context';
 import { CurrencyInput, formatCurrency } from '@/components/currency-input';
 import { CustomSelect, SelectOption } from '@/components/custom-select';
+import { PaginationBar } from '@/components/pagination-bar';
+import { FinancialSummaryCards } from '@/components/financial/financial-summary-cards';
+import {
+  FinancialConfirmModal,
+  type FinancialConfirmPayload,
+} from '@/components/financial/financial-confirm-modal';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
@@ -182,13 +188,7 @@ export default function FinancialPage() {
   const [loading, setLoading] = useState(true);
   const [showNewModal, setShowNewModal] = useState(false);
   const [showFilterModal, setShowFilterModal] = useState(false);
-  const [confirmAction, setConfirmAction] = useState<{
-    mode: 'estornar' | 'excluir';
-    id: number;
-    title: string;
-    amount: number;
-    type: 'receita' | 'despesa';
-  } | null>(null);
+  const [confirmAction, setConfirmAction] = useState<FinancialConfirmPayload | null>(null);
   const [confirmingAction, setConfirmingAction] = useState(false);
 
   // Active Applied Filters
@@ -701,20 +701,6 @@ export default function FinancialPage() {
     { value: '50', label: '50 por página' },
   ];
 
-  const getPaginationPages = (current: number, totalPages: number): (number | 'ellipsis')[] => {
-    if (totalPages <= 7) {
-      return Array.from({ length: totalPages }, (_, i) => i + 1);
-    }
-    const pages: (number | 'ellipsis')[] = [1];
-    if (current > 3) pages.push('ellipsis');
-    const start = Math.max(2, current - 1);
-    const end = Math.min(totalPages - 1, current + 1);
-    for (let i = start; i <= end; i++) pages.push(i);
-    if (current < totalPages - 2) pages.push('ellipsis');
-    pages.push(totalPages);
-    return pages;
-  };
-
   return (
     <div className="flex-1 flex flex-col min-w-0 bg-slate-50 dark:bg-slate-950 overflow-y-auto">
       <Header
@@ -1179,138 +1165,8 @@ export default function FinancialPage() {
           /* OVERVIEW / RECEITAS / DESPESAS LIST VIEW                                  */
           /* ========================================================================= */
           <>
-            {/* Metric Summary Cards */}
-            {isPlanAllowed ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {/* Saldo Líquido */}
-                <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                      Saldo Líquido
-                    </span>
-                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${summary.saldoLiquido >= 0 ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400' : 'bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400'}`}>
-                      <DollarSign className="w-4 h-4" />
-                    </div>
-                  </div>
-                  <p className={`text-2xl font-extrabold tabular-nums ${summary.saldoLiquido >= 0 ? 'text-slate-900 dark:text-slate-100' : 'text-rose-600 dark:text-rose-400'}`}>
-                    {formatCurrency(summary.saldoLiquido)}
-                  </p>
-                  <span className="text-xs text-slate-500 dark:text-slate-400 block">
-                    Receitas baixadas (-) despesas
-                  </span>
-                </div>
-
-                {/* Total Receitas Baixadas */}
-                <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
-                      Receitas Recebidas
-                    </span>
-                    <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                      <TrendingUp className="w-4 h-4" />
-                    </div>
-                  </div>
-                  <p className="text-2xl font-extrabold tabular-nums text-emerald-600 dark:text-emerald-400">
-                    {formatCurrency(summary.totalBaixado)}
-                  </p>
-                  <span className="text-xs text-slate-500 dark:text-slate-400 block">
-                    {summary.sessoesBaixadasCount} atendimento(s) pagos
-                  </span>
-                </div>
-
-                {/* Total Despesas Baixadas */}
-                <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-semibold text-rose-600 dark:text-rose-400 uppercase tracking-wider">
-                      Despesas Pagas
-                    </span>
-                    <div className="w-8 h-8 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center">
-                      <TrendingDown className="w-4 h-4" />
-                    </div>
-                  </div>
-                  <p className="text-2xl font-extrabold tabular-nums text-rose-600 dark:text-rose-400">
-                    {formatCurrency(summary.totalDespesas)}
-                  </p>
-                  <span className="text-xs text-slate-500 dark:text-slate-400 block">
-                    Custos operacionais e salários
-                  </span>
-                </div>
-
-                {/* Receitas Pendentes */}
-                <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-semibold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
-                      Receitas a Receber
-                    </span>
-                    <div className="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-                      <Clock className="w-4 h-4" />
-                    </div>
-                  </div>
-                  <p className="text-2xl font-extrabold tabular-nums text-amber-600 dark:text-amber-400">
-                    {formatCurrency(summary.totalPendente)}
-                  </p>
-                  <span className="text-xs text-slate-500 dark:text-slate-400 block">
-                    Aguardando confirmação de baixa
-                  </span>
-                </div>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                {/* Total Receitas Baixadas */}
-                <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
-                      Receitas Recebidas
-                    </span>
-                    <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                      <TrendingUp className="w-4 h-4" />
-                    </div>
-                  </div>
-                  <p className="text-2xl font-extrabold tabular-nums text-emerald-600 dark:text-emerald-400">
-                    {formatCurrency(summary.totalBaixado)}
-                  </p>
-                  <span className="text-xs text-slate-500 dark:text-slate-400 block">
-                    {summary.sessoesBaixadasCount} atendimento(s) pagos
-                  </span>
-                </div>
-
-                {/* Receitas Pendentes */}
-                <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-semibold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
-                      Receitas a Receber
-                    </span>
-                    <div className="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-                      <Clock className="w-4 h-4" />
-                    </div>
-                  </div>
-                  <p className="text-2xl font-extrabold tabular-nums text-amber-600 dark:text-amber-400">
-                    {formatCurrency(summary.totalPendente)}
-                  </p>
-                  <span className="text-xs text-slate-500 dark:text-slate-400 block">
-                    Aguardando confirmação de baixa
-                  </span>
-                </div>
-
-                {/* Faturamento Previsto Total */}
-                <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-semibold text-blue-600 dark:text-cyan-400 uppercase tracking-wider">
-                      Total Previsto
-                    </span>
-                    <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-cyan-400 flex items-center justify-center">
-                      <DollarSign className="w-4 h-4" />
-                    </div>
-                  </div>
-                  <p className="text-2xl font-extrabold tabular-nums text-blue-600 dark:text-cyan-400">
-                    {formatCurrency(summary.totalBaixado + summary.totalPendente)}
-                  </p>
-                  <span className="text-xs text-slate-500 dark:text-slate-400 block">
-                    Recebidas + a receber no período
-                  </span>
-                </div>
-              </div>
-            )}
+            {/* Metric Summary Cards (Memoized Component) */}
+            <FinancialSummaryCards isPlanAllowed={isPlanAllowed} summary={summary} />
 
             {/* Filter & Period Bar */}
             <div className="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
@@ -1693,95 +1549,23 @@ export default function FinancialPage() {
                 </div>
               )}
 
-              {/* Pagination Bar */}
-              {!loading && meta.total > 0 && (() => {
-                const startItem = (meta.currentPage - 1) * meta.perPage + 1;
-                const endItem = Math.min(meta.currentPage * meta.perPage, meta.total);
-                const pageNumbers = getPaginationPages(meta.currentPage, meta.lastPage);
-
-                return (
-                  <div className="px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40 rounded-b-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-300">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span className="tabular-nums">
-                        Mostrando{' '}
-                        <strong className="font-mono text-slate-900 dark:text-slate-100">
-                          {startItem}–{endItem}
-                        </strong>{' '}
-                        de{' '}
-                        <strong className="font-mono text-slate-900 dark:text-slate-100">
-                          {meta.total}
-                        </strong>{' '}
-                        {meta.total === 1 ? 'lançamento' : 'lançamentos'}
-                      </span>
-
-                      <div className="w-36">
-                        <CustomSelect
-                          size="sm"
-                          placement="top"
-                          value={String(perPage)}
-                          onChange={(val) => {
-                            const nextLimit = Number(val) || 10;
-                            setPerPage(nextLimit);
-                            setPage(1);
-                          }}
-                          options={perPageOptions}
-                        />
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-end gap-1">
-                      <button
-                        type="button"
-                        onClick={() => setPage((prev) => Math.max(1, prev - 1))}
-                        disabled={meta.currentPage <= 1}
-                        className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-medium transition-colors cursor-pointer"
-                        aria-label="Página anterior"
-                      >
-                        <ChevronLeft className="w-3.5 h-3.5" />
-                        <span className="hidden sm:inline">Anterior</span>
-                      </button>
-
-                      <div className="flex items-center gap-1">
-                        {pageNumbers.map((item, idx) =>
-                          item === 'ellipsis' ? (
-                            <span
-                              key={`ellipsis-${idx}`}
-                              className="px-1.5 text-slate-400 dark:text-slate-500 select-none"
-                            >
-                              …
-                            </span>
-                          ) : (
-                            <button
-                              key={item}
-                              type="button"
-                              onClick={() => setPage(item)}
-                              aria-current={item === meta.currentPage ? 'page' : undefined}
-                              className={`min-w-8 h-8 px-2 rounded-lg text-xs font-mono font-semibold tabular-nums transition-colors cursor-pointer ${
-                                item === meta.currentPage
-                                  ? 'bg-blue-600 text-white shadow-2xs border border-blue-600'
-                                  : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
-                              }`}
-                            >
-                              {item}
-                            </button>
-                          )
-                        )}
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => setPage((prev) => Math.min(meta.lastPage, prev + 1))}
-                        disabled={meta.currentPage >= meta.lastPage}
-                        className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-medium transition-colors cursor-pointer"
-                        aria-label="Próxima página"
-                      >
-                        <span className="hidden sm:inline">Próxima</span>
-                        <ChevronRight className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  </div>
-                );
-              })()}
+              {/* Pagination Bar (Memoized Reusable Component) */}
+              {!loading && (
+                <PaginationBar
+                  total={meta.total}
+                  perPage={meta.perPage}
+                  currentPage={meta.currentPage}
+                  lastPage={meta.lastPage}
+                  singularLabel="lançamento"
+                  pluralLabel="lançamentos"
+                  perPageOptions={perPageOptions}
+                  onPageChange={setPage}
+                  onPerPageChange={(nextLimit) => {
+                    setPerPage(nextLimit);
+                    setPage(1);
+                  }}
+                />
+              )}
             </div>
           </>
         )}
@@ -2271,122 +2055,13 @@ export default function FinancialPage() {
           </div>
         )}
       </AnimatePresence>
-      {/* Modal: Confirmação de Estorno / Exclusão */}
-      <AnimatePresence>
-        {confirmAction && (
-          <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs overflow-clip">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 8 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xl max-w-md w-full overflow-clip flex flex-col"
-            >
-              <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
-                <div className="flex items-center gap-3">
-                  <div
-                    className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                      confirmAction.mode === 'estornar'
-                        ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800/80'
-                        : 'bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800/80'
-                    }`}
-                  >
-                    {confirmAction.mode === 'estornar' ? (
-                      <RotateCcw className="w-4 h-4" />
-                    ) : (
-                      <Trash2 className="w-4 h-4" />
-                    )}
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                      {confirmAction.mode === 'estornar' ? 'Estornar baixa financeira?' : 'Excluir lançamento financeiro?'}
-                    </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      {confirmAction.mode === 'estornar'
-                        ? 'O status voltará para Pendente'
-                        : 'Esta ação não pode ser desfeita'}
-                    </p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  disabled={confirmingAction}
-                  onClick={() => setConfirmAction(null)}
-                  className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer disabled:opacity-45"
-                  aria-label="Fechar"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              <div className="p-5 space-y-3.5 text-[13px] text-slate-600 dark:text-slate-300">
-                <div className="bg-slate-50/80 dark:bg-slate-950/90 border border-slate-200/80 dark:border-slate-800 rounded-xl p-3.5 flex items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
-                      {confirmAction.title}
-                    </p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                      {confirmAction.type === 'receita' ? 'Entrada (Receita)' : 'Saída (Despesa)'}
-                    </p>
-                  </div>
-                  <span
-                    className={`text-sm font-bold font-mono tabular-nums shrink-0 ${
-                      confirmAction.type === 'receita'
-                        ? 'text-emerald-700 dark:text-emerald-400'
-                        : 'text-rose-600 dark:text-rose-400'
-                    }`}
-                  >
-                    {confirmAction.type === 'receita' ? '+' : '-'} {formatCurrency(confirmAction.amount)}
-                  </span>
-                </div>
-
-                {confirmAction.mode === 'estornar' ? (
-                  <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                    Ao confirmar, a data de pagamento será removida, o lançamento voltará para{' '}
-                    <strong className="text-amber-700 dark:text-amber-300">Pendente</strong> e os totais do caixa serão
-                    recalculados. O registro do atendimento na agenda permanece preservado.
-                  </p>
-                ) : (
-                  <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                    O lançamento será removido permanentemente do fluxo de caixa. Se o objetivo for apenas reabrir o
-                    pagamento, prefira usar <strong className="text-slate-900 dark:text-slate-100">Estornar</strong>.
-                  </p>
-                )}
-              </div>
-
-              <div className="px-5 py-3.5 bg-slate-50/70 dark:bg-slate-950/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2 shrink-0">
-                <button
-                  type="button"
-                  disabled={confirmingAction}
-                  onClick={() => setConfirmAction(null)}
-                  className="h-9 px-4 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-[13px] font-medium transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
-                >
-                  Cancelar
-                </button>
-                <button
-                  type="button"
-                  disabled={confirmingAction}
-                  onClick={handleConfirmAction}
-                  className={`h-9 px-4 rounded-lg text-white text-[13px] font-medium inline-flex items-center gap-1.5 shadow-2xs transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
-                    confirmAction.mode === 'estornar'
-                      ? 'bg-amber-600 hover:bg-amber-700'
-                      : 'bg-rose-600 hover:bg-rose-700'
-                  }`}
-                >
-                  {confirmingAction ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  ) : confirmAction.mode === 'estornar' ? (
-                    <RotateCcw className="w-3.5 h-3.5" />
-                  ) : (
-                    <Trash2 className="w-3.5 h-3.5" />
-                  )}
-                  <span>{confirmAction.mode === 'estornar' ? 'Confirmar estorno' : 'Excluir lançamento'}</span>
-                </button>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+      {/* Modal: Confirmação de Estorno / Exclusão (Memoized Component) */}
+      <FinancialConfirmModal
+        action={confirmAction}
+        confirming={confirmingAction}
+        onClose={() => setConfirmAction(null)}
+        onConfirm={handleConfirmAction}
+      />
     </div>
   );
 }

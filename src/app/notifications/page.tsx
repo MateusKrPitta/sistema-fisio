@@ -3,7 +3,7 @@
 import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import { Header } from '@/components/header';
 import { BackButton } from '@/components/back-button';
-import { CustomSelect, SelectOption } from '@/components/custom-select';
+import { PaginationBar } from '@/components/pagination-bar';
 import {
   NotificationItem,
   formatRelativeTime,
@@ -18,8 +18,6 @@ import { motion } from 'framer-motion';
 import {
   Bell,
   CheckCheck,
-  ChevronLeft,
-  ChevronRight,
   Loader2,
   Trash2,
   ExternalLink,
@@ -82,12 +80,6 @@ export default function NotificationsPage() {
     ];
     return allTabs.filter((t) => t.show);
   }, [user?.role]);
-
-  const perPageOptions: SelectOption[] = [
-    { value: '10', label: '10 por página' },
-    { value: '20', label: '20 por página' },
-    { value: '50', label: '50 por página' },
-  ];
 
   const fetchNotifications = useCallback(async () => {
     setLoading(true);
@@ -181,18 +173,6 @@ export default function NotificationsPage() {
     } catch {
       toast.error('Erro ao excluir notificação.');
     }
-  };
-
-  const getPaginationPages = (current: number, totalPages: number): (number | 'ellipsis')[] => {
-    if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1);
-    const pages: (number | 'ellipsis')[] = [1];
-    if (current > 3) pages.push('ellipsis');
-    const start = Math.max(2, current - 1);
-    const end = Math.min(totalPages - 1, current + 1);
-    for (let i = start; i <= end; i++) pages.push(i);
-    if (current < totalPages - 2) pages.push('ellipsis');
-    pages.push(totalPages);
-    return pages;
   };
 
   const getCategoryLabel = (cat: NotificationItem['category']) => {
@@ -427,88 +407,21 @@ export default function NotificationsPage() {
           )}
 
           {/* Pagination Footer */}
-          {!loading && meta.total > 0 && (() => {
-            const startItem = (meta.currentPage - 1) * meta.perPage + 1;
-            const endItem = Math.min(meta.currentPage * meta.perPage, meta.total);
-            const pageNumbers = getPaginationPages(meta.currentPage, meta.lastPage);
-
-            return (
-              <div className="px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40 rounded-b-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-300">
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="tabular-nums">
-                    Mostrando{' '}
-                    <strong className="font-mono text-slate-900 dark:text-slate-100">
-                      {startItem}–{endItem}
-                    </strong>{' '}
-                    de{' '}
-                    <strong className="font-mono text-slate-900 dark:text-slate-100">
-                      {meta.total}
-                    </strong>{' '}
-                    {meta.total === 1 ? 'notificação' : 'notificações'}
-                  </span>
-
-                  <div className="w-36">
-                    <CustomSelect
-                      size="sm"
-                      placement="top"
-                      value={String(perPage)}
-                      onChange={(val) => {
-                        setPerPage(Number(val) || 10);
-                        setPage(1);
-                      }}
-                      options={perPageOptions}
-                    />
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-end gap-1">
-                  <button
-                    type="button"
-                    onClick={() => setPage((prev) => Math.max(1, prev - 1))}
-                    disabled={meta.currentPage <= 1}
-                    className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-medium transition-colors cursor-pointer"
-                  >
-                    <ChevronLeft className="w-3.5 h-3.5" />
-                    <span className="hidden sm:inline">Anterior</span>
-                  </button>
-
-                  <div className="flex items-center gap-1">
-                    {pageNumbers.map((p, idx) =>
-                      p === 'ellipsis' ? (
-                        <span key={`e-${idx}`} className="px-1.5 text-slate-400 select-none">
-                          …
-                        </span>
-                      ) : (
-                        <button
-                          key={p}
-                          type="button"
-                          onClick={() => setPage(p)}
-                          aria-current={p === meta.currentPage ? 'page' : undefined}
-                          className={`min-w-8 h-8 px-2 rounded-lg text-xs font-mono font-semibold tabular-nums transition-colors cursor-pointer ${
-                            p === meta.currentPage
-                              ? 'bg-blue-600 text-white shadow-2xs border border-blue-600'
-                              : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
-                          }`}
-                        >
-                          {p}
-                        </button>
-                      )
-                    )}
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setPage((prev) => Math.min(meta.lastPage, prev + 1))}
-                    disabled={meta.currentPage >= meta.lastPage}
-                    className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-medium transition-colors cursor-pointer"
-                  >
-                    <span className="hidden sm:inline">Próxima</span>
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-            );
-          })()}
+          {!loading && (
+            <PaginationBar
+              total={meta.total}
+              perPage={meta.perPage}
+              currentPage={meta.currentPage}
+              lastPage={meta.lastPage}
+              singularLabel="notificação"
+              pluralLabel="notificações"
+              onPageChange={setPage}
+              onPerPageChange={(nextLimit) => {
+                setPerPage(nextLimit);
+                setPage(1);
+              }}
+            />
+          )}
         </div>
       </main>
     </div>

@@ -1158,43 +1158,43 @@ export default function AppointmentsPage() {
     return 'pendente';
   };
 
-  // Filter appointments by search query, physio, and advanced filters
-  const filteredAppointments = appointments.filter((app) => {
-    // Quick physio filter (from the header dropdown)
-    if (selectedPhysioFilter !== 'todos') {
-      if ((app.physioName || '').trim() !== selectedPhysioFilter) {
-        return false;
+  // Filter appointments by search query, physio, and advanced filters (memoized with O(1) Set lookups)
+  const filteredAppointments = React.useMemo(() => {
+    const statusSet = filterStatuses.length > 0 ? new Set(filterStatuses) : null;
+    const physioSet = filterPhysios.length > 0 ? new Set(filterPhysios) : null;
+    const q = searchQuery.trim().toLowerCase();
+
+    return appointments.filter((app) => {
+      if (selectedPhysioFilter !== 'todos') {
+        if ((app.physioName || '').trim() !== selectedPhysioFilter) return false;
       }
-    }
 
-    // Advanced: Date range
-    if (filterStartDate || filterEndDate) {
-      const appDate = normalizeDate(app.date);
-      if (filterStartDate && appDate < filterStartDate) return false;
-      if (filterEndDate && appDate > filterEndDate) return false;
-    }
+      if (filterStartDate || filterEndDate) {
+        const appDate = normalizeDate(app.date);
+        if (filterStartDate && appDate < filterStartDate) return false;
+        if (filterEndDate && appDate > filterEndDate) return false;
+      }
 
-    // Advanced: Status filter
-    if (filterStatuses.length > 0) {
-      const appStatusInternal = statusApiToInternal(app.status);
-      if (!filterStatuses.includes(appStatusInternal)) return false;
-    }
+      if (statusSet && !statusSet.has(statusApiToInternal(app.status))) return false;
+      if (physioSet && !physioSet.has((app.physioName || '').trim())) return false;
 
-    // Advanced: Physio filter (multi-select)
-    if (filterPhysios.length > 0) {
-      if (!filterPhysios.includes((app.physioName || '').trim())) return false;
-    }
-
-
-    // Text search
-    if (!searchQuery.trim()) return true;
-    const q = searchQuery.toLowerCase();
-    const matchName = (app.patientName || '').toLowerCase().includes(q);
-    const matchType = (app.type || '').toLowerCase().includes(q);
-    const matchDate = (app.date || '').includes(q);
-    const matchPhysio = (app.physioName || '').toLowerCase().includes(q);
-    return matchName || matchType || matchDate || matchPhysio;
-  });
+      if (!q) return true;
+      return (
+        (app.patientName || '').toLowerCase().includes(q) ||
+        (app.type || '').toLowerCase().includes(q) ||
+        (app.date || '').includes(q) ||
+        (app.physioName || '').toLowerCase().includes(q)
+      );
+    });
+  }, [
+    appointments,
+    selectedPhysioFilter,
+    filterStartDate,
+    filterEndDate,
+    filterStatuses,
+    filterPhysios,
+    searchQuery,
+  ]);
 
   return (
     <>
