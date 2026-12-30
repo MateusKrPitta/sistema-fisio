@@ -212,10 +212,16 @@ function LoginForm() {
         </button>
       </form>
 
-      {/* System Access Notice & Version */}
-      <div className="text-center pt-2 border-t border-slate-800/80 flex flex-col items-center space-y-1.5">
-        <p className="text-[11px] text-slate-500">
-          Acesso restrito a profissionais e clínicas cadastradas.
+      {/* Trial Signup CTA & Version */}
+      <div className="text-center pt-3 border-t border-slate-800/80 flex flex-col items-center space-y-2.5">
+        <p className="text-xs text-slate-400">
+          Ainda não usa o FisMovie?{' '}
+          <Link
+            href="/register"
+            className="text-blue-400 hover:text-blue-300 font-semibold transition-colors"
+          >
+            Teste grátis por 7 dias
+          </Link>
         </p>
         <span className="inline-flex items-center space-x-1.5 text-[10px] font-mono text-slate-400 bg-slate-900/90 px-2.5 py-0.5 rounded-full border border-slate-800 shadow-2xs">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />

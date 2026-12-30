@@ -11,6 +11,9 @@ export interface CompanyInfo {
   email?: string | null;
   phone?: string | null;
   address?: string | null;
+  referralSource?: string | null;
+  teamSize?: string | null;
+  primaryGoal?: string | null;
   logoUrl?: string | null;
   status: 'active' | 'inactive' | 'suspended';
   plan?: 'bronze' | 'silver' | 'gold';
@@ -131,6 +134,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           console.error('Erro ao ler usuário salvo no storage:', e);
         }
       }
+      // Atualiza status da assinatura/trial em segundo plano sem bloquear a UI
+      void refreshProfile();
     }
     setIsLoading(false);
   }, []);

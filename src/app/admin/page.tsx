@@ -39,12 +39,15 @@ import {
   ChevronDown,
   Plus,
   Check,
-  Edit2
+  Edit2,
+  MessageCircle,
+  BarChart3,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { maskPhone, maskCpfCnpj, maskCnpj, maskCrefito, maskCurrency, parseCurrencyToNumber } from '@/lib/masks';
 import { SubscriptionsTab } from '@/components/admin/subscriptions-tab';
 import { MercadoPagoSettingsTab } from '@/components/admin/mercadopago-settings-tab';
+import { AcquisitionAnalyticsTab } from '@/components/admin/acquisition-analytics-tab';
 import { CustomSelect, SelectOption } from '@/components/custom-select';
 
 const invoiceStatusOptions: SelectOption[] = [
@@ -62,6 +65,37 @@ const subscriptionStatusOptions: SelectOption[] = [
   { value: 'suspended', label: 'Suspensa', sublabel: 'Acesso bloqueado', colorDot: 'bg-red-600' },
   { value: 'canceled', label: 'Cancelada', sublabel: 'Contrato cancelado', colorDot: 'bg-slate-400' },
 ];
+
+function buildTrialFollowUpWhatsappUrl(comp: CompanyWithStats): string | null {
+  const digits = (comp.phone || '').replace(/\D/g, '');
+  if (digits.length < 10) return null;
+  const fullDigits = digits.startsWith('55') ? digits : `55${digits}`;
+
+  const clinicLabel = comp.name || 'sua clínica';
+  const goalChunk = comp.primaryGoal
+    ? ` buscando facilitar "${comp.primaryGoal.toLowerCase()}"`
+    : '';
+
+  let message = `Olá, equipe da ${clinicLabel}! Tudo bem por aí? Passando para saber se precisam de algum apoio com o FisMovie.`;
+
+  if (comp.subscriptionStatus === 'trial') {
+    const endMs = comp.trialEndsAt ? new Date(comp.trialEndsAt).getTime() : NaN;
+    const daysLeft = Number.isNaN(endMs)
+      ? 7
+      : Math.ceil((endMs - Date.now()) / (1000 * 60 * 60 * 24));
+
+    if (daysLeft <= 0) {
+      message = `Olá, equipe da ${clinicLabel}! Vi que o período de teste grátis de 7 dias no FisMovie encerrou. Todos os seus pacientes e evoluções continuam salvos — quer que eu ative o plano Bronze (R$ 99) ou Prata (R$ 149) via PIX para retomarem hoje?`;
+    } else if (daysLeft <= 4) {
+      const dayLabel = daysLeft === 1 ? 'falta 1 dia' : `faltam ${daysLeft} dias`;
+      message = `Olá, equipe da ${clinicLabel}! Como está sendo o teste grátis do FisMovie (${dayLabel})? Se quiserem já ativar o plano no PIX para continuar com tudo salvo sem interromper os atendimentos, estou à disposição!`;
+    } else {
+      message = `Olá, equipe da ${clinicLabel}! Tudo bem? Vi que vocês começaram os 7 dias grátis no FisMovie${goalChunk}. Posso ajudar a configurar a agenda ou ativar os alertas no celular?`;
+    }
+  }
+
+  return `https://wa.me/${fullDigits}?text=${encodeURIComponent(message)}`;
+}
 
 interface InitialPhysio {
   fullName: string;
@@ -110,8 +144,16 @@ export default function AdminCompaniesPage() {
   const { user } = useAuth();
   const { toast } = useToast();
 
-  // Main Page Tabs: companies | subscriptions | settings
-  const [mainTab, setMainTab] = useState<'companies' | 'subscriptions' | 'settings'>('companies');
+  // Main Page Tabs: companies | acquisition | subscriptions | settings
+  const [mainTab, setMainTab] = useState<'companies' | 'acquisition' | 'subscriptions' | 'settings'>('companies');
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const urlTab = new URLSearchParams(window.location.search).get('tab');
+    if (urlTab === 'acquisition' || urlTab === 'subscriptions' || urlTab === 'settings') {
+      setMainTab(urlTab);
+    }
+  }, []);
 
   const [companies, setCompanies] = useState<CompanyWithStats[]>([]);
   const [loading, setLoading] = useState(true);
@@ -873,6 +915,19 @@ export default function AdminCompaniesPage() {
 
           <button
             type="button"
+            onClick={() => setMainTab('acquisition')}
+            className={`inline-flex items-center space-x-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+              mainTab === 'acquisition'
+                ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
+                : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-800'
+            }`}
+          >
+            <BarChart3 className="w-4 h-4" />
+            <span>Leads e Aquisição</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setMainTab('subscriptions')}
             className={`inline-flex items-center space-x-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
               mainTab === 'subscriptions'
@@ -1022,6 +1077,26 @@ export default function AdminCompaniesPage() {
                               >
                                 {comp.status === 'active' ? '● Ativa' : comp.status === 'suspended' ? '● Suspensa' : '● Inativa'}
                               </span>
+                              {(comp.referralSource || comp.teamSize || comp.primaryGoal) && (
+                                <p
+                                  className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate max-w-[260px]"
+                                  title={[
+                                    comp.referralSource && `Origem: ${comp.referralSource}`,
+                                    comp.teamSize,
+                                    comp.primaryGoal,
+                                  ]
+                                    .filter(Boolean)
+                                    .join(' · ')}
+                                >
+                                  {[
+                                    comp.referralSource && `Origem: ${comp.referralSource}`,
+                                    comp.teamSize,
+                                    comp.primaryGoal,
+                                  ]
+                                    .filter(Boolean)
+                                    .join(' · ')}
+                                </p>
+                              )}
                             </div>
                           </div>
                         </td>
@@ -1082,6 +1157,30 @@ export default function AdminCompaniesPage() {
                         {/* Ações */}
                         <td className="py-4 px-4 sm:px-6 text-right whitespace-nowrap">
                           <div className="flex items-center justify-end space-x-1.5">
+                            {(() => {
+                              const waUrl = buildTrialFollowUpWhatsappUrl(comp);
+                              if (!waUrl) return null;
+                              const isTrialComp = comp.subscriptionStatus === 'trial';
+                              return (
+                                <a
+                                  href={waUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center space-x-1 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-colors shadow-2xs"
+                                  title={
+                                    isTrialComp
+                                      ? 'Enviar mensagem personalizada de boas-vindas/acompanhamento do trial no WhatsApp'
+                                      : 'Conversar com a clínica no WhatsApp'
+                                  }
+                                >
+                                  <MessageCircle className="w-3.5 h-3.5" />
+                                  <span className="hidden xl:inline">
+                                    {isTrialComp ? 'Boas-vindas' : 'WhatsApp'}
+                                  </span>
+                                </a>
+                              );
+                            })()}
+
                             <button
                               onClick={() => handleOpenEditModal(comp, 'team')}
                               className="inline-flex items-center space-x-1.5 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer shadow-2xs"
@@ -1169,7 +1268,10 @@ export default function AdminCompaniesPage() {
       </div>
     )}
 
-        {/* TAB 2: MENSALIDADES & FATURAS */}
+        {/* TAB 2: LEADS & AQUISIÇÃO (BI) */}
+        {mainTab === 'acquisition' && <AcquisitionAnalyticsTab />}
+
+        {/* TAB 3: MENSALIDADES & FATURAS */}
         {mainTab === 'subscriptions' && (
           <SubscriptionsTab
             companies={companies.map((c) => ({

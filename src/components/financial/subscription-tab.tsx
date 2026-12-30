@@ -22,6 +22,8 @@ import {
   ExternalLink,
   Layers,
   Users,
+  Gift,
+  Share2,
 } from 'lucide-react';
 
 export interface Invoice {
@@ -364,6 +366,40 @@ export function SubscriptionTab() {
             </table>
           </div>
         )}
+      </div>
+
+      {/* Programa Indique um Colega Fisio (50% OFF) */}
+      <div className="rounded-2xl bg-gradient-to-r from-blue-50 via-white to-cyan-50/70 dark:from-blue-950/40 dark:via-slate-900 dark:to-cyan-950/30 border border-blue-200/80 dark:border-blue-800/70 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+        <div className="flex items-start gap-3.5">
+          <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+            <Gift className="w-5 h-5" />
+          </div>
+          <div className="space-y-1">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-blue-700 dark:text-cyan-400">
+              Programa Indique um Colega
+            </p>
+            <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100">
+              Indique um colega fisioterapeuta e ganhem 50% OFF juntos
+            </h4>
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+              Compartilhe o FisMovie com uma clínica ou colega. Quando ele assinar após os 7 dias grátis, vocês dois ganham 50% de desconto na próxima mensalidade.
+            </p>
+          </div>
+        </div>
+
+        <a
+          href={`https://wa.me/?text=${encodeURIComponent(
+            `Oi! Estou usando o FisMovie aqui na ${company?.name || 'minha clínica'} para agenda, escalas clínicas, laudos com IA e financeiro. Dá para testar grátis por 7 dias sem cartão — se você assinar, nós dois ganhamos 50% de desconto na mensalidade! Olha aqui: ${
+              process.env.NEXT_PUBLIC_SITE_URL || 'https://fismovie.com.br'
+            }`
+          )}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="h-9 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[13px] font-medium inline-flex items-center justify-center gap-2 shrink-0 transition-colors shadow-2xs"
+        >
+          <Share2 className="w-4 h-4" />
+          <span>Convidar pelo WhatsApp</span>
+        </a>
       </div>
 
       {/* PIX Modal for Client */}

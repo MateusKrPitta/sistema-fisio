@@ -707,9 +707,23 @@ export default function SignEvaluationPublicPage() {
           )}
         </div>
 
-        {/* Footer */}
-        <footer className="text-center text-xs text-slate-400 py-4">
-          FisMovie Clinic • Plataforma de Avaliações Fisioterapêuticas &copy; {new Date().getFullYear()}
+        {/* Footer — Discreet Viral Product Badge */}
+        <footer className="py-5 text-center space-y-1.5">
+          <a
+            href={process.env.NEXT_PUBLIC_SITE_URL || 'https://fismovie.com.br'}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 hover:border-blue-300 shadow-2xs text-xs text-slate-600 hover:text-blue-700 transition-colors"
+          >
+            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            <span>
+              Documento protegido por assinatura digital · Criado com{' '}
+              <strong className="font-semibold text-slate-900">FisMovie</strong>
+            </span>
+          </a>
+          <p className="text-[11px] text-slate-400">
+            Plataforma de fisioterapia e gestão clínica &copy; {new Date().getFullYear()}
+          </p>
         </footer>
       </div>
 

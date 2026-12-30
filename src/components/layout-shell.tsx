@@ -4,6 +4,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useAuth } from '@/context/auth-context';
 import { Sidebar } from './sidebar';
 import { MobileBottomNav } from './mobile-bottom-nav';
+import { TrialBanner, TrialExpiredGate, getTrialState } from './trial-banner';
 import { usePathname, useRouter } from 'next/navigation';
 import { Loader2, Activity } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -141,6 +142,14 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
     );
   }
 
+  const trialState = getTrialState(user);
+  const isAllowedWhenTrialExpired =
+    pathname?.startsWith('/subscription') ||
+    pathname?.startsWith('/assinatura') ||
+    pathname?.startsWith('/support') ||
+    pathname?.startsWith('/suporte');
+  const shouldShowTrialExpiredGate = trialState.isExpired && !isAllowedWhenTrialExpired;
+
   return (
     <LayoutContext.Provider
       value={{
@@ -153,19 +162,24 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
       <div className="flex h-[100dvh] max-h-[100dvh] bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-50 font-sans overflow-hidden transition-colors duration-300">
         <Sidebar />
         <div className="flex-1 flex flex-col min-w-0 max-w-full h-full overflow-hidden">
+          <TrialBanner />
           <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={pathname}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
-                transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                className="flex-1 flex flex-col min-w-0 min-h-0 h-full overflow-hidden"
-              >
-                {children}
-              </motion.div>
-            </AnimatePresence>
+            {shouldShowTrialExpiredGate ? (
+              <TrialExpiredGate />
+            ) : (
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={pathname}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                  className="flex-1 flex flex-col min-w-0 min-h-0 h-full overflow-hidden"
+                >
+                  {children}
+                </motion.div>
+              </AnimatePresence>
+            )}
           </div>
           <MobileBottomNav />
         </div>

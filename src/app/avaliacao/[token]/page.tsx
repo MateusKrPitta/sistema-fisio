@@ -452,6 +452,22 @@ export default function PublicSatisfactionSurveyPage() {
           </form>
         )}
 
+        {/* Footer — Discreet Viral Product Badge */}
+        <footer className="mt-6 text-center">
+          <a
+            href={process.env.NEXT_PUBLIC_SITE_URL || 'https://fismovie.com.br'}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200/90 hover:border-blue-300 shadow-2xs text-xs text-slate-600 hover:text-blue-700 transition-colors"
+          >
+            <span className="w-2 h-2 rounded-full bg-blue-600" />
+            <span>
+              Pesquisa clínica protegida · Criado com{' '}
+              <strong className="font-semibold text-slate-900">FisMovie</strong>
+            </span>
+          </a>
+        </footer>
+
       </div>
     </div>
   );
